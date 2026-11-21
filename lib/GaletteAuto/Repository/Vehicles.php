@@ -247,6 +247,7 @@ class Vehicles
             )->where->in('a.' . Auto::PK, $ids);
 
             $infos = '';
+            $pictures = [];
             foreach ($this->zdb->execute($select) as $vehicle) {
                 $str_v = $vehicle[Auto::PK] . ' - ' . $vehicle['car_name']
                     . ' (' . $vehicle[Brand::FIELD] . ' ' . $vehicle[Model::FIELD] . ')';
@@ -254,16 +255,14 @@ class Vehicles
 
                 $picture = new Picture($this->plugins, (int)$vehicle[Auto::PK]);
                 if ($picture->hasPicture()) {
-                    //file may be gone if the transaction is rolled back: it
-                    //will be written again from the database when displayed
-                    if (!$picture->delete(transaction: false)) {
-                        throw new \RuntimeException('Unable to delete picture for vehicle ' . $str_v);
-                    }
-                    $this->history->add(
-                        _T("Vehicle picture deleted", "auto"),
-                        $str_v
-                    );
+                    $pictures[$str_v] = $picture;
                 }
+            }
+
+            //a rolled back transaction cannot restore files: remove them once changes are committed,
+            //unless the transaction belongs to the caller - such as a member removal
+            if (!$transaction) {
+                $this->removePictures($pictures);
             }
 
             $delete = $this->zdb->delete(AUTO_PREFIX . History::TABLE);
@@ -281,6 +280,7 @@ class Vehicles
 
             if ($transaction) {
                 $this->zdb->commit();
+                $this->removePictures($pictures);
             }
         } catch (\Throwable $e) {
             if ($transaction) {
@@ -291,6 +291,25 @@ class Vehicles
                 Analog::ERROR
             );
             throw $e;
+        }
+    }
+
+    /**
+     * Remove vehicles pictures files
+     *
+     * @param array<string, Picture> $pictures Pictures, indexed by vehicle description
+     */
+    private function removePictures(array $pictures): void
+    {
+        foreach ($pictures as $str_v => $picture) {
+            if (!$picture->delete()) {
+                Analog::log('Unable to delete picture for vehicle ' . $str_v, Analog::ERROR);
+                continue;
+            }
+            $this->history->add(
+                _T("Vehicle picture deleted", "auto"),
+                $str_v
+            );
         }
     }
 

@@ -362,6 +362,10 @@ class Controller extends GaletteRoutingTestCase
         $member_two = $this->getMemberTwo();
         $own_id = $this->createVehicle($member_two->id, 'Mine');
         $other_id = $this->createVehicle($this->getMemberOne()->id);
+        $this->storePicture($own_id);
+        $this->storePicture($other_id);
+        $own_file = GALETTE_PHOTOS_PATH . '/auto_photos/' . $own_id . '.png';
+        $other_file = GALETTE_PHOTOS_PATH . '/auto_photos/' . $other_id . '.png';
 
         $this->logMember($this->dataAdherentTwo());
         $request = $this->createRequest('doRemoveVehicle', [], 'POST')->withParsedBody([
@@ -374,6 +378,7 @@ class Controller extends GaletteRoutingTestCase
             'Trying to remove vehicles #' . $own_id . ', #' . $other_id
         );
         $this->assertSame(2, $this->countVehicles());
+        $this->assertFileExists($own_file);
 
         //own vehicle can be removed
         $request = $this->createRequest('doRemoveVehicle', ['id' => (string)$own_id], 'POST')->withParsedBody([
@@ -385,6 +390,10 @@ class Controller extends GaletteRoutingTestCase
         $this->assertSame(301, $test_response->getStatusCode());
         $this->expectFlashData(['success_detected' => ['1 vehicles have been successfully deleted.']]);
         $this->assertSame(1, $this->countVehicles());
+        //its picture goes along
+        $this->assertFileDoesNotExist($own_file);
+        $this->assertFileExists($other_file);
+        unlink($other_file);
     }
 
     /**
@@ -508,18 +517,11 @@ class Controller extends GaletteRoutingTestCase
     private function storePicture(int $car_id): string
     {
         $content = file_get_contents(GALETTE_ROOT . '../tests/fixtures/galette_pro.png');
-        $insert = $this->zdb->insert(AUTO_PREFIX . \GaletteAuto\Picture::TABLE);
-        $insert->values([
-            Auto::PK => ':' . Auto::PK,
-            'picture' => ':picture',
-            'format' => ':format',
-        ]);
-        //binary content must be sent as a LOB for PostgreSQL
-        $stmt = $this->zdb->sql->prepareStatementForSqlObject($insert);
-        $container = $stmt->getParameterContainer();
-        $container->offsetSet('picture', ':picture', $container::TYPE_LOB);
-        $stmt->setParameterContainer($container);
-        $stmt->execute([Auto::PK => $car_id, 'picture' => $content, 'format' => 'png']);
+        $dir = GALETTE_PHOTOS_PATH . '/auto_photos/';
+        if (!is_dir($dir)) {
+            mkdir($dir, 0o755, true);
+        }
+        file_put_contents($dir . $car_id . '.png', $content);
         return md5($content);
     }
 
