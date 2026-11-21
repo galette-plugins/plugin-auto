@@ -175,16 +175,6 @@ CREATE TABLE galette_auto_history (
   PRIMARY KEY (id_car,id_adh,history_date)
 );
 
--- Table structure for table galette_auto_pictures
-DROP TABLE IF EXISTS galette_auto_pictures CASCADE;
-CREATE TABLE galette_auto_pictures (
-  id_car integer NOT NULL
-    CONSTRAINT galette_auto_pictures_id_car_fkey REFERENCES galette_auto_cars (id_car) ON DELETE CASCADE ON UPDATE CASCADE,
-  picture bytea NOT NULL,
-  format character varying(10) NOT NULL DEFAULT '',
-  PRIMARY KEY (id_car)
-);
-
 -- Foreign keys are not indexed by PostgreSQL
 CREATE INDEX galette_auto_models_id_brand_idx ON galette_auto_models (id_brand);
 CREATE INDEX galette_auto_cars_id_model_idx ON galette_auto_cars (id_model);

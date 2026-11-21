@@ -125,15 +125,4 @@ CREATE TABLE galette_auto_history (
     REFERENCES galette_auto_states (id_state) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 
--- Table structure for table galette_auto_pictures
-DROP TABLE IF EXISTS galette_auto_pictures;
-CREATE TABLE galette_auto_pictures (
-  id_car int(10) unsigned NOT NULL,
-  picture mediumblob NOT NULL,
-  format varchar(10) NOT NULL DEFAULT '',
-  PRIMARY KEY (id_car),
-  CONSTRAINT galette_auto_pictures_id_car_fkey FOREIGN KEY (id_car)
-    REFERENCES galette_auto_cars (id_car) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
-
 SET FOREIGN_KEY_CHECKS=1;

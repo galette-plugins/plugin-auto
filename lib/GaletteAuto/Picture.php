@@ -20,9 +20,6 @@ use Galette\Core\Plugins;
  */
 class Picture extends GalettePicture
 {
-    protected string $tbl_prefix = AUTO_PREFIX;
-    public const string PK = Auto::PK;
-
     /**
      * Default constructor.
      *
