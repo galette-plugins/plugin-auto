@@ -65,7 +65,8 @@ jobs:
           repository: galette/galette
           path: galette-core
           fetch-depth: 1
-          ref: develop
+          #TEMPORARY: needs plugin dynamic forms (galette/galette#1271); back to develop once merged
+          ref: feature/plugin-dynamic-fields
 
       - name: Checkout plugin
         uses: actions/checkout@v7
@@ -189,7 +190,8 @@ jobs:
         uses: galette/.github/actions/build-galette@main
         with:
           php-version: ${{ matrix.php-version }}
-          galette-ref: develop
+          #TEMPORARY: needs plugin dynamic forms (galette/galette#1271); back to develop once merged
+          galette-ref: feature/plugin-dynamic-fields
 
       - name: Checkout plugin
         uses: actions/checkout@v7
@@ -276,7 +278,8 @@ jobs:
         uses: galette/.github/actions/build-galette@main
         with:
           php-version: '8.4'
-          galette-ref: develop
+          #TEMPORARY: needs plugin dynamic forms (galette/galette#1271); back to develop once merged
+          galette-ref: feature/plugin-dynamic-fields
 
       - name: Checkout plugin
         uses: actions/checkout@v7
