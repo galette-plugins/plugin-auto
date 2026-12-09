@@ -30,10 +30,8 @@ msgid "Cars preferences"
 msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:76
-#, fuzzy
-#| msgid "%count vehicles have been successfully deleted."
 msgid "Preferences have been successfully stored!"
-msgstr "%count Fahrzeuge wurden erfolgreich entfernt."
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:74
 msgid "You do not have enough privileges."
@@ -103,12 +101,11 @@ msgid "Remove vehicles"
 msgstr "Entferne Farhzeuge"
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:709
-#, fuzzy, php-format
-#| msgid "You are about to remove %count vehicles."
+#, php-format
 msgid "You are about to remove %count vehicle."
 msgid_plural "You are about to remove %count vehicles."
-msgstr[0] "Sie sind im Begriff, %count Fahrzeuge zu löschen."
-msgstr[1] "Sie sind im Begriff, %count Fahrzeuge zu löschen."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:751
 msgid "An error occurred trying to remove vehicles :/"
@@ -227,10 +224,8 @@ msgstr "Modell"
 #: ../lib/GaletteAuto/Auto.php:114 ../templates/default/history.html.twig:21
 #: ../templates/default/history.html.twig:48
 #: ../templates/default/vehicles.html.twig:193
-#, fuzzy
-#| msgid "first registration date"
 msgid "Registration number"
-msgstr "Datum der Erstzulassung"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:115 ../templates/default/vehicles.html.twig:67
 msgid "First registration date"
@@ -345,10 +340,8 @@ msgid "- you must attach an owner to this car"
 msgstr "- Sie müssen diesem Auto einen Eigentümer zuordnen"
 
 #: ../lib/GaletteAuto/Auto.php:442
-#, fuzzy
-#| msgid "- you must attach an owner to this car"
 msgid "- you cannot attach this car to this member"
-msgstr "- Sie müssen diesem Auto einen Eigentümer zuordnen"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:455
 msgid "An error occurred while trying to delete car's photo"
@@ -370,22 +363,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../lib/GaletteAuto/Color.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s color has been successfully deleted."
 msgid_plural "%1$s colors have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Color.php:81
 msgid "This color is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 
 #: ../lib/GaletteAuto/Color.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove vehicles :/"
 msgid "An error occurred trying to remove color :/"
-msgstr "Beim Löschen der Fahrzeuge ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/Finition.php:38
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:72
@@ -404,22 +394,19 @@ msgstr[0] "%count finition"
 msgstr[1] "%count finitions"
 
 #: ../lib/GaletteAuto/Finition.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s finition has been successfully deleted."
 msgid_plural "%1$s finitions have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Finition.php:81
 msgid "This finition is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 
 #: ../lib/GaletteAuto/Finition.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove vehicles :/"
 msgid "An error occurred trying to remove finition :/"
-msgstr "Beim Löschen der Fahrzeuge ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/Transmission.php:38
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:80
@@ -438,12 +425,11 @@ msgstr[0] "%count Getriebe"
 msgstr[1] "%count Getriebe"
 
 #: ../lib/GaletteAuto/Transmission.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s transmission has been successfully deleted."
 msgid_plural "%1$s transmissions have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Transmission.php:81
 msgid ""
@@ -451,10 +437,8 @@ msgid ""
 msgstr ""
 
 #: ../lib/GaletteAuto/Transmission.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove vehicles :/"
 msgid "An error occurred trying to remove transmission :/"
-msgstr "Beim Löschen der Fahrzeuge ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/Body.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:76
 msgid "Bodies list"
@@ -472,22 +456,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../lib/GaletteAuto/Body.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s body has been successfully deleted."
 msgid_plural "%1$s bodies have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Body.php:81
 msgid "This body is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 
 #: ../lib/GaletteAuto/Body.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove models :/"
 msgid "An error occurred trying to remove body :/"
-msgstr "Beim Entfernen der Modelle ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/State.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:68
 msgid "States list"
@@ -505,22 +486,19 @@ msgstr[0] "%count Status"
 msgstr[1] "%count Status"
 
 #: ../lib/GaletteAuto/State.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s state has been successfully deleted."
 msgid_plural "%1$s states have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/State.php:81
 msgid "This state is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 
 #: ../lib/GaletteAuto/State.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove vehicles :/"
 msgid "An error occurred trying to remove state :/"
-msgstr "Beim Löschen der Fahrzeuge ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/Brand.php:30 ../templates/default/model.html.twig:34
 #: ../templates/default/vehicles_list.html.twig:12
@@ -550,22 +528,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../lib/GaletteAuto/Brand.php:71
-#, fuzzy, php-format
-#| msgid "%count models have been successfully deleted."
+#, php-format
 msgid "%1$s brand has been successfully deleted."
 msgid_plural "%1$s brands have been successfully deleted."
-msgstr[0] "%count Modelle wurden erfolgreich entfernt."
-msgstr[1] "%count Modelle wurden erfolgreich entfernt."
+msgstr[0] ""
+msgstr[1] ""
 
 #: ../lib/GaletteAuto/Brand.php:81
 msgid "This brand is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 
 #: ../lib/GaletteAuto/Brand.php:89
-#, fuzzy
-#| msgid "An error occurred trying to remove models :/"
 msgid "An error occurred trying to remove brand :/"
-msgstr "Beim Entfernen der Modelle ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:174
 msgid "New car added"
@@ -576,10 +551,8 @@ msgid "Car updated"
 msgstr "Auto aktualisiert"
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:263
-#, fuzzy
-#| msgid "New vehicle"
 msgid "Vehicle picture deleted"
-msgstr "Neues Fahrzeug"
+msgstr ""
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:278
 msgid "Delete vehicles cards"
@@ -595,10 +568,8 @@ msgstr ""
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
-#, fuzzy
-#| msgid "Vehicle"
 msgid "Vehicles"
-msgstr "Fahrzeuge"
+msgstr ""
 
 #: ../lib/GaletteAuto/Model.php:180
 msgid "- You must select a brand!"
@@ -631,10 +602,8 @@ msgid "Owner"
 msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:108
-#, fuzzy
-#| msgid "New vehicle"
 msgid "No vehicle selected"
-msgstr "Neues Fahrzeug"
+msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:108
 msgid ""
@@ -655,10 +624,8 @@ msgid "Add new vehicle"
 msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:69
-#, fuzzy
-#| msgid "New vehicle"
 msgid "Edit %vehicle"
-msgstr "Neues Fahrzeug"
+msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:74
 msgid "%vehiclename: remove from database"
@@ -701,10 +668,8 @@ msgstr ""
 
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:70
-#, fuzzy
-#| msgid "registration"
 msgid "Description"
-msgstr "Zulassung"
+msgstr ""
 
 #: ../templates/default/public_vehicles_list.html.twig:60
 #: ../templates/default/vehicles.html.twig:132
@@ -755,10 +720,8 @@ msgid "Car's history"
 msgstr ""
 
 #: ../templates/default/history_modal.js.twig:23
-#, fuzzy
-#| msgid "An error occurred trying to remove models :/"
 msgid "An error occurred displaying history :("
-msgstr "Beim Entfernen der Modelle ist ein Fehler aufgetreten :/"
+msgstr ""
 
 #: ../templates/default/vehicles.html.twig:24
 #: ../templates/default/vehicles.html.twig:52

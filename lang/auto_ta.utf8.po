@@ -28,10 +28,8 @@ msgid "Cars preferences"
 msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:76
-#, fuzzy
-#| msgid "%count vehicles have been successfully deleted."
 msgid "Preferences have been successfully stored!"
-msgstr "%count வாகனங்கள் வெற்றிகரமாக நீக்கப்பட்டுள்ளன."
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:74
 msgid "You do not have enough privileges."
@@ -220,10 +218,8 @@ msgstr "மாதிரியுரு"
 #: ../lib/GaletteAuto/Auto.php:114 ../templates/default/history.html.twig:21
 #: ../templates/default/history.html.twig:48
 #: ../templates/default/vehicles.html.twig:193
-#, fuzzy
-#| msgid "Registration"
 msgid "Registration number"
-msgstr "பதிவு"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:115 ../templates/default/vehicles.html.twig:67
 msgid "First registration date"
@@ -338,10 +334,8 @@ msgid "- you must attach an owner to this car"
 msgstr "- இந்த காரில் உரிமையாளரை நீங்கள் இணைக்க வேண்டும்"
 
 #: ../lib/GaletteAuto/Auto.php:442
-#, fuzzy
-#| msgid "- you must attach an owner to this car"
 msgid "- you cannot attach this car to this member"
-msgstr "- இந்த காரில் உரிமையாளரை நீங்கள் இணைக்க வேண்டும்"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:455
 msgid "An error occurred while trying to delete car's photo"
@@ -563,10 +557,8 @@ msgid "Car updated"
 msgstr "கார் புதுப்பிக்கப்பட்டது"
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:263
-#, fuzzy
-#| msgid "No vehicle selected"
 msgid "Vehicle picture deleted"
-msgstr "எந்த வாகனமும் தேர்ந்தெடுக்கப்படவில்லை"
+msgstr ""
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:278
 msgid "Delete vehicles cards"
@@ -685,10 +677,8 @@ msgstr "எந்த பதிவும் கிடைக்கவில்ல�
 
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:70
-#, fuzzy
-#| msgid "Registration"
 msgid "Description"
-msgstr "பதிவு"
+msgstr ""
 
 #: ../templates/default/public_vehicles_list.html.twig:60
 #: ../templates/default/vehicles.html.twig:132
@@ -739,10 +729,8 @@ msgid "Car's history"
 msgstr "காரின் வரலாறு"
 
 #: ../templates/default/history_modal.js.twig:23
-#, fuzzy
-#| msgid "An error occurred trying to remove body :/"
 msgid "An error occurred displaying history :("
-msgstr "உடலை அகற்ற முயற்சிக்கும் பிழை ஏற்பட்டது:/"
+msgstr ""
 
 #: ../templates/default/vehicles.html.twig:24
 #: ../templates/default/vehicles.html.twig:52

@@ -27,10 +27,8 @@ msgid "Cars preferences"
 msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:76
-#, fuzzy
-#| msgid "%count vehicles have been successfully deleted."
 msgid "Preferences have been successfully stored!"
-msgstr "%count veículos foram apagados com sucesso."
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:74
 msgid "You do not have enough privileges."
@@ -717,10 +715,8 @@ msgid "Car's history"
 msgstr ""
 
 #: ../templates/default/history_modal.js.twig:23
-#, fuzzy
-#| msgid "An error occurred trying to remove body :/"
 msgid "An error occurred displaying history :("
-msgstr "Ocorreu um erro ao tentar remover o corpo :/"
+msgstr ""
 
 #: ../templates/default/vehicles.html.twig:24
 #: ../templates/default/vehicles.html.twig:52

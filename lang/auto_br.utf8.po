@@ -172,15 +172,14 @@ msgstr ""
 
 #. TRANS: first parameter is the number of models
 #: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:333
-#, fuzzy, php-format
-#| msgid "Remove %1$s %2$s"
+#, php-format
 msgid "Remove %1$s model"
 msgid_plural "Remove %1$s models"
-msgstr[0] "Dilemel %1$s %2$s"
-msgstr[1] "Dilemel %1$s %2$s"
-msgstr[2] "Dilemel %1$s %2$s"
-msgstr[3] "Dilemel %1$s %2$s"
-msgstr[4] "Dilemel %1$s %2$s"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
 
 #. TRANS: first parameter is the model name
 #: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:341

@@ -430,16 +430,15 @@ msgid "Add new transmission"
 msgstr ""
 
 #: ../lib/GaletteAuto/Transmission.php:59
-#, fuzzy, php-format
-#| msgid "Transmission"
+#, php-format
 msgid "%count transmission"
 msgid_plural "%count transmissions"
-msgstr[0] "الانتقال"
-msgstr[1] "الانتقال"
-msgstr[2] "الانتقال"
-msgstr[3] "الانتقال"
-msgstr[4] "الانتقال"
-msgstr[5] "الانتقال"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
 
 #: ../lib/GaletteAuto/Transmission.php:71
 #, php-format
@@ -613,10 +612,8 @@ msgstr ""
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
-#, fuzzy
-#| msgid "Vehicles list"
 msgid "Vehicles"
-msgstr "لائحة المركبات"
+msgstr ""
 
 #: ../lib/GaletteAuto/Model.php:180
 msgid "- You must select a brand!"

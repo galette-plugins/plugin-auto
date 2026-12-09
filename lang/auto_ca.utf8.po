@@ -554,10 +554,8 @@ msgstr ""
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
-#, fuzzy
-#| msgid "Vehicle"
 msgid "Vehicles"
-msgstr "Vehicle"
+msgstr ""
 
 #: ../lib/GaletteAuto/Model.php:180
 msgid "- You must select a brand!"
@@ -612,10 +610,8 @@ msgid "Add new vehicle"
 msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:69
-#, fuzzy
-#| msgid "Vehicle"
 msgid "Edit %vehicle"
-msgstr "Vehicle"
+msgstr ""
 
 #: ../templates/default/vehicles_list.html.twig:74
 msgid "%vehiclename: remove from database"

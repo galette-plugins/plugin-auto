@@ -34,10 +34,8 @@ msgid "Cars preferences"
 msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:76
-#, fuzzy
-#| msgid "%count vehicles have been successfully deleted."
 msgid "Preferences have been successfully stored!"
-msgstr "Se han eliminado %count vehículos correctamente."
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:74
 msgid "You do not have enough privileges."
@@ -226,10 +224,8 @@ msgstr "Modelo"
 #: ../lib/GaletteAuto/Auto.php:114 ../templates/default/history.html.twig:21
 #: ../templates/default/history.html.twig:48
 #: ../templates/default/vehicles.html.twig:193
-#, fuzzy
-#| msgid "Registration"
 msgid "Registration number"
-msgstr "Inscripción"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:115 ../templates/default/vehicles.html.twig:67
 msgid "First registration date"
@@ -344,10 +340,8 @@ msgid "- you must attach an owner to this car"
 msgstr "- Debes asignar un dueño para este auto"
 
 #: ../lib/GaletteAuto/Auto.php:442
-#, fuzzy
-#| msgid "- you must attach an owner to this car"
 msgid "- you cannot attach this car to this member"
-msgstr "- Debes asignar un dueño para este auto"
+msgstr ""
 
 #: ../lib/GaletteAuto/Auto.php:455
 msgid "An error occurred while trying to delete car's photo"
@@ -562,10 +556,8 @@ msgid "Car updated"
 msgstr "Auto actualizado"
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:263
-#, fuzzy
-#| msgid "No vehicle selected"
 msgid "Vehicle picture deleted"
-msgstr "Ningún vehículo seleccionado"
+msgstr ""
 
 #: ../lib/GaletteAuto/Repository/Vehicles.php:278
 msgid "Delete vehicles cards"
@@ -685,10 +677,8 @@ msgstr "no ha encontrado ningún registro"
 
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:70
-#, fuzzy
-#| msgid "Registration"
 msgid "Description"
-msgstr "Inscripción"
+msgstr ""
 
 #: ../templates/default/public_vehicles_list.html.twig:60
 #: ../templates/default/vehicles.html.twig:132
@@ -739,10 +729,8 @@ msgid "Car's history"
 msgstr "Historial del vehículo"
 
 #: ../templates/default/history_modal.js.twig:23
-#, fuzzy
-#| msgid "An error occurred trying to remove body :/"
 msgid "An error occurred displaying history :("
-msgstr "Se ha producido un error al intentar eliminar el chasis :/"
+msgstr ""
 
 #: ../templates/default/vehicles.html.twig:24
 #: ../templates/default/vehicles.html.twig:52

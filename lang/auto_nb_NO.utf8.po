@@ -82,9 +82,8 @@ msgid "Remove vehicle %1$s"
 msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:655
-#, fuzzy
 msgid "No vehicle was selected, please check at least one name."
-msgstr "Ingen kjøretøy ble valgt, huk av minst ett av navnene."
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Controller.php:705
 msgid "Remove vehicles"
@@ -167,19 +166,17 @@ msgstr ""
 
 #. TRANS: first parameter is the number of models
 #: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:333
-#, fuzzy, php-format
-#| msgid "Remove %1$s %2$s"
+#, php-format
 msgid "Remove %1$s model"
 msgid_plural "Remove %1$s models"
-msgstr[0] "Fjern tittel %1$s %2$s"
-msgstr[1] "Fjern tittel %1$s %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. TRANS: first parameter is the model name
 #: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:341
-#, fuzzy, php-format
-#| msgid "Remove %1$s %2$s"
+#, php-format
 msgid "Remove model \"%1$s\""
-msgstr "Fjern tittel %1$s %2$s"
+msgstr ""
 
 #: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:370
 msgid "This model is used by one or more vehicles, it cannot be deleted."
