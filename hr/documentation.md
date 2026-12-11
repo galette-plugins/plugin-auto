@@ -26,7 +26,7 @@ Najprije preuzmite dodatak:
 * [Preuzmite najnoviji dodatak
   Auto!](https://github.com/galette-plugins/plugin-auto/releases/latest)
 * [Preuzmite noćnu razvojnu verziju dodatka
-  Auto!](https://github.com/galette-plugins/plugin-auto/releases/tag/nightly)
+  Auto!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
 
 Raspakirajte preuzetu arhivu u Galetteovu mapu `plugins`. Primjerice, na Linuxu
 (zamijenite `{url}` i `{version}` odgovarajućim vrijednostima):
