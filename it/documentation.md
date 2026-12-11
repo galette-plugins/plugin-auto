@@ -28,7 +28,7 @@ Prima di tutto, scaricare il plugin:
 * [Get latest Auto
   plugin!](https://github.com/galette-plugins/plugin-auto/releases/latest)
 * [Get Auto plugin nightly
-  build!](https://github.com/galette-plugins/plugin-auto/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
 
 Estrarre l'archivio scaricato nella directory `plugins` di Galette. Ad esempio,
 su Linux (sostituendo `{url}` e `{version}` con i valori corretti):

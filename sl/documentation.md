@@ -27,7 +27,7 @@ Najprej prenesite vtičnik:
 * [Pridobite najnovejši vtičnik
   Auto!](https://github.com/galette-plugins/plugin-auto/releases/latest)
 * [Pridobite najnovejši vtičnik
-  Auto!](https://github.com/galette-plugins/plugin-auto/releases/tag/nightly)
+  Auto!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
 
 Razširite prenesen arhiv v imenik Galette `plugins`. Na primer v Linuxu
 (zamenjajte `{url}` in `{version}` s pravilnimi vrednostmi):

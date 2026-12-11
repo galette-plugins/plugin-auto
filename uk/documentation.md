@@ -28,7 +28,7 @@ description: Plugin to manage Automobile clubs
 * [Get latest Auto
   plugin!](https://github.com/galette-plugins/plugin-auto/releases/latest)
 * [Get Auto plugin nightly
-  build!](https://github.com/galette-plugins/plugin-auto/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
 
 Розпакуйте завантажений архів у каталог Galette `plugins`. Наприклад, під Linux
 (замінивши `{url}` і `{version}` на правильні значення):
