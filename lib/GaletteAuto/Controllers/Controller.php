@@ -293,7 +293,7 @@ class Controller extends AbstractPluginController
         //the public page paginates on its own: a manager going there must not
         //land on the page, or the number of rows, of the management list
         $session_key = $public ? 'public_vehicles_filters' : 'vehicles_filters';
-        $afilters = $this->session->$session_key ?? new AutosList();
+        $afilters = $this->session->$session_key ?? new AutosList($this->preferences);
 
         // Simple filters
         if ($option !== null) {
@@ -416,7 +416,7 @@ class Controller extends AbstractPluginController
             ? _T("New vehicle", "auto")
             : str_replace('%s', $auto->getName(), _T("Change vehicle '%s'", "auto"));
 
-        $mfilters = new ModelsList();
+        $mfilters = new ModelsList($this->preferences);
         $models = new Models(
             zdb: $this->zdb,
             preferences: $this->preferences,
@@ -619,7 +619,7 @@ class Controller extends AbstractPluginController
             zdb: $this->zdb,
             preferences: $this->preferences,
             login: $this->login,
-            filters: new ModelsList()
+            filters: new ModelsList($this->preferences)
         );
 
         $id_brand = null;
@@ -825,7 +825,7 @@ class Controller extends AbstractPluginController
     {
         $post = $request->getParsedBody();
 
-        $filters = $this->session->vehicles_filters ?? new AutosList();
+        $filters = $this->session->vehicles_filters ?? new AutosList($this->preferences);
 
         if (isset($post['clear_filter'])) {
             $filters->reinit();

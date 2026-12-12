@@ -49,7 +49,7 @@ class Properties extends AbstractRepository
             preferences: $preferences,
             login: $login,
             entity: substr($class, strrpos($class, '\\') + 1),
-            filters: $filters ?? new PropertiesList()
+            filters: $filters ?? new PropertiesList($preferences)
         );
     }
 
