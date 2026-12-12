@@ -50,7 +50,7 @@ class Model extends GaletteTestCase
             zdb: $this->zdb,
             preferences: $this->preferences,
             login: $this->login,
-            filters: new \GaletteAuto\Filters\ModelsList()
+            filters: new \GaletteAuto\Filters\ModelsList($this->preferences)
         );
         $this->assertCount(0, $models->getList());
 

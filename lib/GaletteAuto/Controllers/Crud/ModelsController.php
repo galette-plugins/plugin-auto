@@ -75,7 +75,7 @@ class ModelsController extends AbstractPluginController
         if (isset($this->session->filter_automodels)) {
             $mfilters = $this->session->filter_automodels;
         } else {
-            $mfilters = new ModelsList();
+            $mfilters = new ModelsList($this->preferences);
         }
 
         $get = $request->getQueryParams();
@@ -134,7 +134,7 @@ class ModelsController extends AbstractPluginController
     public function filter(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
-        $filters = $this->session->filter_automodels ?? new ModelsList();
+        $filters = $this->session->filter_automodels ?? new ModelsList($this->preferences);
 
         if (isset($post['clear_filter'])) {
             $filters->reinit();
@@ -362,7 +362,7 @@ class ModelsController extends AbstractPluginController
             zdb: $this->zdb,
             preferences: $this->preferences,
             login: $this->login,
-            filters: new ModelsList()
+            filters: new ModelsList($this->preferences)
         );
 
         try {

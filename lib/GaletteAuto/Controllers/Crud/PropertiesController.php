@@ -444,7 +444,7 @@ class PropertiesController extends AbstractPluginController
                 zdb: $this->zdb,
                 preferences: $this->preferences,
                 login: $this->login,
-                filters: new ModelsList()
+                filters: new ModelsList($this->preferences)
             );
             $params['models'] = $models->getList($object->getId());
         }
@@ -595,7 +595,7 @@ class PropertiesController extends AbstractPluginController
     protected function getFilters(AbstractObject|string $class): PropertiesList
     {
         $filter_name = 'filter_auto' . $class::FIELD;
-        return $this->session->$filter_name ?? new PropertiesList();
+        return $this->session->$filter_name ?? new PropertiesList($this->preferences);
     }
 
     /**
