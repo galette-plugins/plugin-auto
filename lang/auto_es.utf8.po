@@ -13,13 +13,14 @@
 # gallegonovato <fran-carro@hotmail.es>, 2022, 2024.
 # Kamborio <Kamborio15@users.noreply.hosted.weblate.org>, 2024.
 # Francisco Serrador <fserrador@gmail.com>, 2026.
+# bracodev <brayan262@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: 2026-03-20 12:12+0000\n"
-"Last-Translator: Francisco Serrador <fserrador@gmail.com>\n"
+"PO-Revision-Date: 2026-12-13 10:57+0000\n"
+"Last-Translator: bracodev <brayan262@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/galette/auto-"
 "plugin/es/>\n"
 "Language: es\n"
@@ -27,7 +28,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:48
 msgid "Cars preferences"
@@ -569,7 +570,7 @@ msgstr "Vehículos"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:111
 msgid "Preferences"
-msgstr ""
+msgstr "Preferencias"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
@@ -678,7 +679,7 @@ msgstr "no ha encontrado ningún registro"
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:70
 msgid "Description"
-msgstr ""
+msgstr "Descripción"
 
 #: ../templates/default/public_vehicles_list.html.twig:60
 #: ../templates/default/vehicles.html.twig:132
