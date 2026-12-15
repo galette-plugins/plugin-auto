@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteAuto\Controllers\Crud;
 
+use Galette\Controllers\Attributes\Route;
 use DI\Attribute\Inject;
 use Galette\Controllers\Crud\AbstractPluginController;
 use GaletteAuto\Brand;
@@ -27,6 +28,23 @@ use Slim\Psr7\Response;
  * @author Johan Cwiklinski <johan@x-tnd.be>
  */
 
+#[Route(
+    name: 'removeModel',
+    pattern: '/model/remove/{id:\d+}',
+    handler: 'confirmDelete'
+)]
+#[Route(
+    name: 'removeModels',
+    pattern: '/models/remove',
+    methods: 'POST',
+    handler: 'confirmDelete'
+)]
+#[Route(
+    name: 'doRemoveModel',
+    pattern: '/model/remove[/{id:\d+}]',
+    methods: 'POST',
+    handler: 'delete'
+)]
 class ModelsController extends AbstractPluginController
 {
     /**
@@ -43,6 +61,10 @@ class ModelsController extends AbstractPluginController
      * @param Request  $request  PSR Request
      * @param Response $response PSR Response
      */
+    #[Route(
+        name: 'modelAdd',
+        pattern: '/models/add'
+    )]
     public function add(Request $request, Response $response): Response
     {
         return $this->edit(request: $request, response: $response, id: null, action: 'add');
@@ -54,6 +76,11 @@ class ModelsController extends AbstractPluginController
      * @param Request  $request  PSR Request
      * @param Response $response PSR Response
      */
+    #[Route(
+        name: 'doModelAdd',
+        pattern: '/models/add',
+        methods: 'POST'
+    )]
     public function doAdd(Request $request, Response $response): Response
     {
         return $this->doEdit(request: $request, response: $response, id: null, action: 'add');
@@ -70,6 +97,10 @@ class ModelsController extends AbstractPluginController
      * @param ?string         $option   One of 'page' or 'order'
      * @param string|int|null $value    Value of the option
      */
+    #[Route(
+        name: 'modelsList',
+        pattern: '/models[/{option:page|order}/{value:\d+}]'
+    )]
     public function list(Request $request, Response $response, ?string $option = null, string|int|null $value = null): Response
     {
         if (isset($this->session->filter_automodels)) {
@@ -131,6 +162,11 @@ class ModelsController extends AbstractPluginController
      * @param Request  $request  PSR Request
      * @param Response $response PSR Response
      */
+    #[Route(
+        name: 'modelsFilter',
+        pattern: '/models/filter',
+        methods: 'POST'
+    )]
     public function filter(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -162,6 +198,10 @@ class ModelsController extends AbstractPluginController
      * @param int|null $id       Model id
      * @param string   $action   Action
      */
+    #[Route(
+        name: 'modelEdit',
+        pattern: '/models/edit/{id:\d+}'
+    )]
     public function edit(Request $request, Response $response, ?int $id = null, string $action = 'edit'): Response
     {
         $model = new Model($this->zdb);
@@ -223,6 +263,11 @@ class ModelsController extends AbstractPluginController
      * @param null|int $id       Model id for edit
      * @param string   $action   Either add or edit
      */
+    #[Route(
+        name: 'doModelEdit',
+        pattern: '/models/edit/{id:\d+}',
+        methods: 'POST'
+    )]
     public function doEdit(Request $request, Response $response, ?int $id = null, string $action = 'edit'): Response
     {
         $post = $request->getParsedBody();

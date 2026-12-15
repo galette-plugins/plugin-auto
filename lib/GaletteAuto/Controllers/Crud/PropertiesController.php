@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteAuto\Controllers\Crud;
 
+use Galette\Controllers\Attributes\Route;
 use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
 use GaletteAuto\AbstractObject;
@@ -46,6 +47,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'brandsList',
+        pattern: '/brands[/{option:page|order}/{value:\d+}]'
+    )]
     public function brandsList(
         Request $request,
         Response $response,
@@ -67,6 +72,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'colorsList',
+        pattern: '/colors[/{option:page|order}/{value:\d+}]'
+    )]
     public function colorsList(
         Request $request,
         Response $response,
@@ -88,6 +97,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'statesList',
+        pattern: '/states[/{option:page|order}/{value:\d+}]'
+    )]
     public function statesList(
         Request $request,
         Response $response,
@@ -109,6 +122,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'finitionsList',
+        pattern: '/finitions[/{option:page|order}/{value:\d+}]'
+    )]
     public function finitionsList(
         Request $request,
         Response $response,
@@ -130,6 +147,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'bodiesList',
+        pattern: '/bodies[/{option:page|order}/{value:\d+}]'
+    )]
     public function bodiesList(
         Request $request,
         Response $response,
@@ -151,6 +172,10 @@ class PropertiesController extends AbstractPluginController
      * @param string|null     $option One of 'page' or 'order'
      * @param string|int|null $value  Value of the option
      */
+    #[Route(
+        name: 'transmissionsList',
+        pattern: '/transmissions[/{option:page|order}/{value:\d+}]'
+    )]
     public function transmissionsList(
         Request $request,
         Response $response,
@@ -226,6 +251,11 @@ class PropertiesController extends AbstractPluginController
      *
      * @param string $property Property name
      */
+    #[Route(
+        name: 'propertyFilter',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/filter',
+        methods: 'POST'
+    )]
     public function filter(Request $request, Response $response, string $property): Response
     {
         $post = $request->getParsedBody();
@@ -255,6 +285,10 @@ class PropertiesController extends AbstractPluginController
      *
      * @param string $property Property name
      */
+    #[Route(
+        name: 'propertyAdd',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/add'
+    )]
     public function propertyAdd(Request $request, Response $response, string $property): Response
     {
         return $this->propertyEdit(
@@ -273,6 +307,10 @@ class PropertiesController extends AbstractPluginController
      * @param ?int   $id       Property ID, if any
      * @param string $action   'add' or 'edit'
      */
+    #[Route(
+        name: 'propertyEdit',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/edit/{id:\d+}'
+    )]
     public function propertyEdit(
         Request $request,
         Response $response,
@@ -322,6 +360,11 @@ class PropertiesController extends AbstractPluginController
      *
      * @param string $property Property name
      */
+    #[Route(
+        name: 'doPropertyAdd',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/add',
+        methods: 'POST'
+    )]
     public function doPropertyAdd(
         Request $request,
         Response $response,
@@ -343,6 +386,11 @@ class PropertiesController extends AbstractPluginController
      * @param ?int   $id       Property ID, if any
      * @param string $action   'add' or 'edit'
      */
+    #[Route(
+        name: 'doPropertyEdit',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/edit/{id:\d+}',
+        methods: 'POST'
+    )]
     public function doPropertyEdit(
         Request $request,
         Response $response,
@@ -424,6 +472,10 @@ class PropertiesController extends AbstractPluginController
      * @param string $property Property name
      * @param int    $id       Property ID, if any
      */
+    #[Route(
+        name: 'propertyShow',
+        pattern: '/{property:brand}/show/{id:\d+}'
+    )]
     public function propertyShow(Request $request, Response $response, string $property, int $id): Response
     {
         $object = AbstractObject::fromPropertyName($this->zdb, $property);
@@ -464,6 +516,10 @@ class PropertiesController extends AbstractPluginController
      * @param string $property Property name
      * @param int    $id       Property id
      */
+    #[Route(
+        name: 'removeProperty',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/remove/{id:\d+}'
+    )]
     public function removeProperty(Request $request, Response $response, string $property, int $id): Response
     {
         $object = AbstractObject::fromPropertyName($this->zdb, $property);
@@ -506,6 +562,11 @@ class PropertiesController extends AbstractPluginController
      * @param string $property Property name
      * @param ?int   $id       Property id
      */
+    #[Route(
+        name: 'doRemoveProperty',
+        pattern: '/{property:brand|color|state|finition|body|transmission}/remove[/{id:\d+}]',
+        methods: 'POST'
+    )]
     public function doRemoveProperty(Request $request, Response $response, string $property, ?int $id = null): Response
     {
         $post = $request->getParsedBody();
