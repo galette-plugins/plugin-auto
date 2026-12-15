@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteAuto;
 
+use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins\FixturesContext;
 use Galette\Core\Plugins\FixturesProviderInterface;
 use Galette\Entity\Adherent;
@@ -137,6 +138,15 @@ class Fixtures implements FixturesProviderInterface
     private array $models = [];
 
     /**
+     * Constructor
+     *
+     * @param ObjectFactory $factory Object factory
+     */
+    public function __construct(private readonly ObjectFactory $factory)
+    {
+    }
+
+    /**
      * Create reference values and vehicles of fixture members
      *
      * @param FixturesContext $context Fixtures context
@@ -160,20 +170,21 @@ class Fixtures implements FixturesProviderInterface
             }
         }
 
-        $access = new VehicleAccess($zdb, $context->login, $context->preferences);
-        $preferences = new AutoPreferences($context->preferences);
-        $vehicles = new Vehicles(
-            plugins: $context->plugins,
-            zdb: $zdb,
-            login: $context->login,
-            history: $context->history
+        $access = $this->factory->make(
+            VehicleAccess::class,
+            ['login' => $context->login, 'preferences' => $context->preferences]
         );
+        $preferences = new AutoPreferences($context->preferences);
+        $vehicles = $this->getVehicles($context);
         $today = new \DateTimeImmutable('today');
 
         foreach (self::VEHICLES as $position => $data) {
             $registration = $today->modify(sprintf('-%d years', $data['years']))
                 ->modify(sprintf('-%d days', ($position * 47) % 300));
-            $vehicle = new Auto($context->plugins, $zdb);
+            $vehicle = $this->factory->make(
+                Auto::class,
+                ['plugins' => $context->plugins, 'zdb' => $zdb, 'preferences' => $context->preferences]
+            );
             $post = [
                 'name' => $data['name'],
                 'registration' => $data['registration'],
@@ -295,6 +306,24 @@ class Fixtures implements FixturesProviderInterface
     }
 
     /**
+     * Get vehicles repository, acting as the fixtures context user
+     *
+     * @param FixturesContext $context Fixtures context
+     */
+    private function getVehicles(FixturesContext $context): Vehicles
+    {
+        return $this->factory->make(
+            Vehicles::class,
+            [
+                'plugins' => $context->plugins,
+                'zdb' => $context->zdb,
+                'login' => $context->login,
+                'history' => $context->history
+            ]
+        );
+    }
+
+    /**
      * Remove fixture vehicles, then reference values nothing uses anymore
      *
      * @param FixturesContext $context Fixtures context
@@ -310,12 +339,7 @@ class Fixtures implements FixturesProviderInterface
             $ids[] = (int)$row[Auto::PK];
         }
         if ($ids !== []) {
-            (new Vehicles(
-                plugins: $context->plugins,
-                zdb: $zdb,
-                login: $context->login,
-                history: $context->history
-            ))->remove($ids);
+            $this->getVehicles($context)->remove($ids);
         }
 
         foreach (self::MODELS as $brand => $models) {

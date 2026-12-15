@@ -149,7 +149,7 @@ class PluginEventProvider extends GaletteTestCase
         $this->assertSame([$member->id, $other->id], $this->getHistoryOwners($sold_car));
 
         $this->logSuperAdmin();
-        $members = new \Galette\Repository\Members();
+        $members = $this->container->make(\Galette\Repository\Members::class);
         $this->assertTrue($members->removeMembers($member->id));
 
         $vehicles = $this->container->get(\GaletteAuto\Repository\Vehicles::class);

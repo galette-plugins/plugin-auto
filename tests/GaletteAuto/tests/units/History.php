@@ -26,7 +26,7 @@ class History extends GaletteTestCase
      */
     public function testGetFields(): void
     {
-        $history = new \GaletteAuto\History($this->zdb);
+        $history = $this->container->make(\GaletteAuto\History::class);
         $this->assertCount(6, $history->getFields());
     }
 
@@ -35,7 +35,7 @@ class History extends GaletteTestCase
      */
     public function testLoadError(): void
     {
-        $history = new \GaletteAuto\History($this->zdb);
+        $history = $this->container->make(\GaletteAuto\History::class);
         $this->assertTrue($history->load(999));
         $this->assertCount(0, $history->getEntries());
     }
