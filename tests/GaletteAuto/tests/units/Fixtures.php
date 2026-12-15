@@ -78,8 +78,8 @@ class Fixtures extends GaletteTestCase
         //vehicles are owned by context members, added before today
         $today = date('Y-m-d');
         foreach ($this->zdb->execute($this->zdb->select(AUTO_PREFIX . \GaletteAuto\Auto::TABLE)) as $row) {
-            $this->assertContains((int)$row->id_adh, [$member_one->id, $member_two->id]);
-            $this->assertLessThan($today, $row->car_creation_date);
+            $this->assertContains((int)$row['id_adh'], [$member_one->id, $member_two->id]);
+            $this->assertLessThan($today, $row['car_creation_date']);
         }
 
         //one history entry per vehicle, and a former owner for one of them
