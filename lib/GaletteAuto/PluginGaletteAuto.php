@@ -48,68 +48,71 @@ class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, 
         $menus = [];
 
         if ($login->isLogged()) {
-            if ($login->isAdmin() || $login->isStaff() || $login->isGroupManager()) {
-                $menus['plugin_auto'] = [
-                    'title' => _T("Cars", "auto"),
-                    'icon' => 'car',
-                    'items' => []
-                ];
-            }
-
             if ($login->isAdmin() || $login->isStaff()) {
-                $menus['plugin_auto']['items'] = array_merge(
-                    $menus['plugin_auto']['items'],
+                //reference lists go to the configuration menu, in a section of their own
+                $settings = [
                     [
+                        'label' => _T("Colors list", "auto"),
+                        'route' => ['name' => 'colorsList']
+                    ],
+                    [
+                        'label' => _T("States list", "auto"),
+                        'route' => ['name' => 'statesList']
+                    ],
+                    [
+                        'label' => _T("Finitions list", "auto"),
+                        'route' => ['name' => 'finitionsList']
+                    ],
+                    [
+                        'label' => _T("Bodies list", "auto"),
+                        'route' => ['name' => 'bodiesList']
+                    ],
+                    [
+                        'label' => _T("Transmissions list", "auto"),
+                        'route' => ['name' => 'transmissionsList']
+                    ],
+                    [
+                        'label' => _T("Brands list", "auto"),
+                        'route' => ['name' => 'brandsList']
+                    ],
+                ];
+                if ($login->isAdmin()) {
+                    $settings[] = [
+                        'label' => _T("Preferences", "auto"),
+                        'route' => ['name' => 'autoPreferences']
+                    ];
+                }
+                $menus['configuration'] = [
+                    'items' => [
                         [
-                            'label' => _T("Colors list", "auto"),
-                            'route' => ['name' => 'colorsList']
-                        ],
-                        [
-                            'label' => _T("States list", "auto"),
-                            'route' => ['name' => 'statesList']
-                        ],
-                        [
-                            'label' => _T("Finitions list", "auto"),
-                            'route' => ['name' => 'finitionsList']
-                        ],
-                        [
-                            'label' => _T("Bodies list", "auto"),
-                            'route' => ['name' => 'bodiesList']
-                        ],
-                        [
-                            'label' => _T("Transmissions list", "auto"),
-                            'route' => ['name' => 'transmissionsList']
-                        ],
-                        [
-                            'label' => _T("Brands list", "auto"),
-                            'route' => ['name' => 'brandsList']
-                        ],
+                            'label' => _T("Cars", "auto"),
+                            'children' => $settings
+                        ]
                     ]
-                );
+                ];
             }
 
             if ($login->isAdmin() || $login->isStaff() || $login->isGroupManager()) {
                 //group managers can manage models, but not other properties
-                $menus['plugin_auto']['items'][] = [
-                    'label' => _T("Models list", "auto"),
-                    'route' => [
-                        'name' => 'modelsList',
-                        'aliases' => ['modelAdd', 'modelEdit']
+                $menus['plugin_auto'] = [
+                    'title' => _T("Cars", "auto"),
+                    'icon' => 'car',
+                    'items' => [
+                        [
+                            'label' => _T("Models list", "auto"),
+                            'route' => [
+                                'name' => 'modelsList',
+                                'aliases' => ['modelAdd', 'modelEdit']
+                            ]
+                        ],
+                        [
+                            'label' => _T("Cars list", "auto"),
+                            'route' => [
+                                'name' => 'vehiclesList',
+                                'aliases' => ['vehicleAdd', 'vehicleEdit']
+                            ]
+                        ]
                     ]
-                ];
-                $menus['plugin_auto']['items'][] = [
-                    'label' => _T("Cars list", "auto"),
-                    'route' => [
-                        'name' => 'vehiclesList',
-                        'aliases' => ['vehicleAdd', 'vehicleEdit']
-                    ]
-                ];
-            }
-
-            if ($login->isAdmin()) {
-                $menus['plugin_auto']['items'][] = [
-                    'label' => _T("Preferences", "auto"),
-                    'route' => ['name' => 'autoPreferences']
                 ];
             }
 
@@ -128,6 +131,7 @@ class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, 
 
         return $menus;
     }
+
 
     /**
      * Get the preferences the plugin declares

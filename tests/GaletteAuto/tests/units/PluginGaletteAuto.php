@@ -31,7 +31,7 @@ class PluginGaletteAuto extends GaletteTestCase
     }
 
     /**
-     * Get menu items routes
+     * Get menu items routes: settings added to the configuration menu, then the plugin menu
      *
      * @return array<string>
      */
@@ -41,7 +41,10 @@ class PluginGaletteAuto extends GaletteTestCase
         $menus = $plugin->getMenus();
         return array_map(
             fn($item) => $item['route']['name'],
-            $menus['plugin_auto']['items'] ?? []
+            [
+                ...$menus['configuration']['items'][0]['children'] ?? [],
+                ...$menus['plugin_auto']['items'] ?? []
+            ]
         );
     }
 
@@ -59,9 +62,9 @@ class PluginGaletteAuto extends GaletteTestCase
                 'bodiesList',
                 'transmissionsList',
                 'brandsList',
+                'autoPreferences',
                 'modelsList',
                 'vehiclesList',
-                'autoPreferences',
             ],
             $this->getMenuRoutes()
         );
