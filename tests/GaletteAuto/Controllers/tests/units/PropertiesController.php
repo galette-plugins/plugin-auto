@@ -118,11 +118,11 @@ class PropertiesController extends GaletteRoutingTestCase
         );
         $this->expectFlashData(['error_detected' => ['- You must provide a value!']]);
         //posted value is kept in session, not the entity
-        $this->assertSame('', $this->session->auto_color_data);
+        $this->assertSame(['value' => ''], $this->session->form_values_auto_color_new);
 
         $test_response = $this->app->handle($this->createRequest('propertyAdd', ['property' => 'color']));
         $this->expectOK($test_response);
-        $this->assertFalse(isset($this->session->auto_color_data));
+        $this->assertFalse(isset($this->session->form_values_auto_color_new));
     }
 
     /**

@@ -333,10 +333,9 @@ class PropertiesController extends AbstractPluginController
         }
 
         //value from a failed submission
-        $session_oname = 'auto_' . $property . '_data';
-        if (isset($this->session->$session_oname)) {
-            $object->setValue((string)$this->session->$session_oname);
-            unset($this->session->$session_oname);
+        $values = $this->pullFormValues('auto_' . $property . '_' . ($object->getId() ?? 'new'));
+        if ($values !== null) {
+            $object->setValue((string)($values['value'] ?? ''));
         }
 
         $params = [
@@ -438,9 +437,10 @@ class PropertiesController extends AbstractPluginController
         $route = $object::getListRoute($this->routeparser);
 
         if (count($error_detected) > 0) {
-            //store entity in session
-            $session_oname = 'auto_' . $property . '_data';
-            $this->session->$session_oname = (string)($value ?? '');
+            $this->keepFormValues(
+                'auto_' . $property . '_' . ($is_new ? 'new' : (int)$id),
+                ['value' => (string)($value ?? '')]
+            );
             if ($is_new) {
                 $route = $this->routeparser->urlFor('propertyAdd', ['property' => $property]);
             } else {

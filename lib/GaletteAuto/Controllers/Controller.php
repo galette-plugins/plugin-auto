@@ -435,10 +435,13 @@ class Controller extends AbstractPluginController
             }
         }
 
-        if ($this->session->auto !== null) {
-            $auto->check($this->session->auto, $this->getAccess(), $this->getAutoPreferences());
-            $this->session->auto = null;
+        //values from a failed submission
+        $form = 'auto_vehicle_' . ($auto->getId() ?? 'new');
+        $values = $this->pullFormValues($form);
+        if ($values !== null) {
+            $auto->check($values, $this->getAccess(), $this->getAutoPreferences());
         }
+        $kept_files = $this->pullFormFiles($form);
 
         $title = ($is_new)
             ? _T("New vehicle", "auto")
@@ -467,7 +470,8 @@ class Controller extends AbstractPluginController
             'states'            => $this->getProperties(State::class),
             'fuels'             => $auto->listFuels(),
             'time'              => time(),
-            'required'          => $this->getAutoPreferences()->getRequired()
+            'required'          => $this->getAutoPreferences()->getRequired(),
+            'warning_detected'  => $this->keptFilesWarnings($kept_files)
         ];
 
         // members
@@ -575,8 +579,11 @@ class Controller extends AbstractPluginController
         }
 
         if (count($error_detected) > 0) {
-            //store entity in session
-            $this->session->auto = $post;
+            $this->keepFormValues(
+                'auto_vehicle_' . ($is_new ? 'new' : (int)$id),
+                $post,
+                $request->getUploadedFiles()
+            );
             if ($is_new) {
                 $route = $this->routeparser->urlFor('vehicleAdd');
             } else {
