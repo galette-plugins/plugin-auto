@@ -8,8 +8,9 @@
 
 declare(strict_types=1);
 
-/** @var \Galette\Core\Plugins $this */
-$this->register(
+use Galette\Core\Plugins\PluginDefinition;
+
+return new PluginDefinition(
     name: 'Galette Auto',                      //Name
     desc: 'Plugin to manage Automobile clubs', //Short description
     author: 'Johan Cwiklinski',                //Author
