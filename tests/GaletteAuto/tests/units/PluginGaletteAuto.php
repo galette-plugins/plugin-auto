@@ -72,7 +72,7 @@ class PluginGaletteAuto extends GaletteTestCase
 
         $member_one = $this->getMemberOne();
         $member_two = $this->getMemberTwo();
-        $group = new \Galette\Entity\Group();
+        $group = $this->container->make(\Galette\Entity\Group::class);
         $group->setName('Auto group');
         $this->assertTrue($group->store());
         $this->assertTrue($group->setManagers([$member_two]));
@@ -114,11 +114,11 @@ class PluginGaletteAuto extends GaletteTestCase
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Everyone->value);
         $this->assertSame(['publicVehiclesList'], array_map(
             fn($item) => $item['route']['name'],
-            $plugin->getPublicMenuItems()
+            $plugin->getPublicMenuItems($this->preferences, $this->login)
         ));
 
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Inherit->value);
-        $this->assertSame([], $plugin->getPublicMenuItems());
+        $this->assertSame([], $plugin->getPublicMenuItems($this->preferences, $this->login));
     }
 
     /**
