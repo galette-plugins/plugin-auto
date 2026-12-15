@@ -214,9 +214,9 @@ class ModelsController extends AbstractPluginController
         }
 
         //values from a failed submission
-        if (isset($this->session->auto_model)) {
-            $model->check($this->session->auto_model);
-            unset($this->session->auto_model);
+        $values = $this->pullFormValues('auto_model_' . ($model->getId() ?? 'new'));
+        if ($values !== null) {
+            $model->check($values);
         }
 
         // template variable declaration
@@ -301,8 +301,7 @@ class ModelsController extends AbstractPluginController
 
         $route = $this->routeparser->urlFor('modelsList');
         if (count($error_detected) > 0) {
-            //store entity in session
-            $this->session->auto_model = $post;
+            $this->keepFormValues('auto_model_' . ($is_new ? 'new' : (int)$id), $post);
             if (!$is_new) {
                 $route = $this->routeparser->urlFor(
                     'modelEdit',

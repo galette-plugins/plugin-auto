@@ -1157,6 +1157,33 @@ class Controller extends GaletteRoutingTestCase
     }
 
     /**
+     * Values of a failed submission are kept for the vehicle they were posted for
+     */
+    public function testFormValuesKeptPerVehicle(): void
+    {
+        $member_one = $this->getMemberOne();
+        $car_id = $this->createVehicle($member_one->id);
+        $other_id = $this->createVehicle($member_one->id, 'Other');
+        $this->logSuperAdmin();
+
+        $test_response = $this->app->handle(
+            $this->storeRequest(['name' => '', 'comment' => 'Kept comment'], $car_id)
+        );
+        $this->assertSame(
+            ['Location' => [$this->routeparser->urlFor('vehicleEdit', ['id' => (string)$car_id])]],
+            $test_response->getHeaders()
+        );
+        $this->assertSame('Kept comment', $this->session->{'form_values_auto_vehicle_' . $car_id}['comment']);
+        $this->expectFlashData(['error_detected' => ['- Mandatory field <a href="#name">name</a> empty.']]);
+
+        //another vehicle form does not get them
+        $test_response = $this->app->handle($this->createRequest('vehicleEdit', ['id' => (string)$other_id]));
+        $this->expectOK($test_response);
+        $this->assertStringNotContainsString('Kept comment', (string)$test_response->getBody());
+        $this->assertTrue(isset($this->session->{'form_values_auto_vehicle_' . $car_id}));
+    }
+
+    /**
      * Plugin permissions open vehicles of other members, models and reference lists
      */
     public function testPermissions(): void
