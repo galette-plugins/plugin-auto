@@ -259,7 +259,7 @@ class Fixtures implements FixturesProviderInterface
             ->limit(1);
         $row = $context->zdb->execute($select)->current();
         if ($row) {
-            return (int)$row->{$class::PK};
+            return (int)$row[$class::PK];
         }
 
         $object = new $class($context->zdb);
@@ -283,7 +283,7 @@ class Fixtures implements FixturesProviderInterface
             ->limit(1);
         $row = $context->zdb->execute($select)->current();
         if ($row) {
-            return (int)$row->{Model::PK};
+            return (int)$row[Model::PK];
         }
 
         $model = new Model($context->zdb);
@@ -307,7 +307,7 @@ class Fixtures implements FixturesProviderInterface
         $select->where->in('car_registration', array_column(self::VEHICLES, 'registration'));
         $ids = [];
         foreach ($zdb->execute($select) as $row) {
-            $ids[] = (int)$row->{Auto::PK};
+            $ids[] = (int)$row[Auto::PK];
         }
         if ($ids !== []) {
             (new Vehicles(
@@ -325,7 +325,7 @@ class Fixtures implements FixturesProviderInterface
                     context: $context,
                     table: Model::TABLE,
                     pk: Model::PK,
-                    where: [Model::FIELD => $models, Brand::PK => (int)$row->{Brand::PK}],
+                    where: [Model::FIELD => $models, Brand::PK => (int)$row[Brand::PK]],
                     referencers: [Auto::TABLE]
                 );
             }
@@ -374,7 +374,7 @@ class Fixtures implements FixturesProviderInterface
         foreach ($referencers as $referencer) {
             $select = $zdb->select(AUTO_PREFIX . $referencer)->columns([$pk])->quantifier('DISTINCT');
             foreach ($zdb->execute($select) as $row) {
-                $used[] = (int)$row->{$pk};
+                $used[] = (int)$row[$pk];
             }
         }
 
