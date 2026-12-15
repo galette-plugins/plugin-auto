@@ -58,8 +58,7 @@ class History
         private readonly Db $zdb,
         private readonly ObjectFactory $factory,
         ?int $id = null
-    )
-    {
+    ) {
         if ($id !== null) {
             $this->load($id);
         }
@@ -149,9 +148,7 @@ class History
 
             //associate member to current history entry, once per member
             $id_adh = (int)$entry[Adherent::PK];
-            if (!isset($owners[$id_adh])) {
-                $owners[$id_adh] = $this->factory->make(Adherent::class, ['args' => $id_adh, 'deps' => false]);
-            }
+            $owners[$id_adh] ??= $this->factory->make(Adherent::class, ['args' => $id_adh, 'deps' => false]);
             $entry['owner'] = $owners[$id_adh];
 
             $this->entries[] = $entry;
