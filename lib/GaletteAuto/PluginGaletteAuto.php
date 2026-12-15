@@ -331,16 +331,24 @@ class PluginGaletteAuto extends GalettePlugin implements
     /**
      * Version of tables installed before plugins versions were recorded
      *
-     * Vehicles of a removed member are removed along since 1.1.
+     * Vehicles of a removed member are removed along since 1.1; pictures
+     * table has been dropped in 1.2, when pictures were stored on disk only.
      */
     public function getLegacyDbVersion(): ?float
     {
         $metadata = Factory::createSourceFromAdapter($this->zdb->db);
         /** @var ConstraintObject $constraint */
         foreach ($metadata->getConstraints(PREFIX_DB . AUTO_PREFIX . Auto::TABLE) as $constraint) {
-            if ($constraint->isForeignKey() && $constraint->getColumns() === [Adherent::PK]) {
-                return $constraint->getDeleteRule() === 'CASCADE' ? null : 1.0;
+            if (
+                $constraint->isForeignKey()
+                && $constraint->getColumns() === [Adherent::PK]
+                && $constraint->getDeleteRule() !== 'CASCADE'
+            ) {
+                return 1.0;
             }
+        }
+        if ($this->zdb->tableExists(AUTO_PREFIX . 'pictures')) {
+            return 1.1;
         }
         return null;
     }
