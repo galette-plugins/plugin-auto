@@ -57,7 +57,6 @@ return new PluginDefinition(
         'propertyFilter'    => 'staff',
         'batch-propertieslist' => 'staff',
         'removeProperty'    => 'staff',
-        'removeProperties'  => 'staff',
         'doRemoveProperty'  => 'staff',
         'autoPreferences'   => 'admin',
         'storeAutoPreferences' => 'admin'

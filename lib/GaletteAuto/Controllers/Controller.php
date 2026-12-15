@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace GaletteAuto\Controllers;
 
+use Galette\Controllers\Attributes\Route;
+use Galette\Middleware\PublicPages;
 use Analog\Analog;
 use Galette\Repository\Members;
 use GaletteAuto\AbstractObject;
@@ -171,6 +173,11 @@ class Controller extends AbstractPluginController
      *
      * @param ?int $id Vehicle id
      */
+    #[Route(
+        name: 'vehiclePhoto',
+        pattern: '/vehicle/photo[/{id:\d+}]',
+        requiresAuth: false
+    )]
     public function vehiclePhoto(Request $request, Response $response, ?int $id = null): Response
     {
         if ($id !== null && !$this->canViewVehicle($id)) {
@@ -198,6 +205,12 @@ class Controller extends AbstractPluginController
      * @param string|null $option Either 'page' or 'order'
      * @param int|null    $value  Option value
      */
+    #[Route(
+        name: 'publicVehiclesList',
+        pattern: '/public/vehicles[/{option:page|order}/{value:\d+}]',
+        requiresAuth: false,
+        middleware: [PublicPages::class]
+    )]
     public function publicVehiclesList(Request $request, Response $response, ?string $option = null, ?int $value = null): Response
     {
         return $this->listVehicles(
@@ -215,6 +228,10 @@ class Controller extends AbstractPluginController
      * @param string|null $option Either 'page' or 'order'
      * @param int|null    $value  Option value
      */
+    #[Route(
+        name: 'myVehiclesList',
+        pattern: '/my-vehicles[/{option:page|order}/{value:\d+}]'
+    )]
     public function myVehiclesList(Request $request, Response $response, ?string $option = null, ?int $value = null): Response
     {
         return $this->listVehicles(
@@ -234,6 +251,10 @@ class Controller extends AbstractPluginController
      * @param string|null $option Either 'page' or 'order'
      * @param int|null    $value  Option value
      */
+    #[Route(
+        name: 'memberVehiclesList',
+        pattern: '/member/{id:\d+}/vehicles[/{option:page|order}/{value:\d+}]'
+    )]
     public function memberVehiclesList(Request $request, Response $response, int $id, ?string $option = null, ?int $value = null): Response
     {
         return $this->listVehicles(
@@ -251,6 +272,10 @@ class Controller extends AbstractPluginController
      * @param string|null $option Either 'page' or 'order'
      * @param int|null    $value  Option value
      */
+    #[Route(
+        name: 'vehiclesList',
+        pattern: '/vehicles[/{option:page|order}/{value:\d+}]'
+    )]
     public function vehiclesList(Request $request, Response $response, ?string $option = null, ?int $value = null): Response
     {
         return $this->listVehicles(request: $request, response: $response, option: $option, value: $value);
@@ -359,6 +384,10 @@ class Controller extends AbstractPluginController
     /**
      * Show add vehicle route
      */
+    #[Route(
+        name: 'vehicleAdd',
+        pattern: '/vehicle/add'
+    )]
     public function showAddVehicle(Request $request, Response $response): Response
     {
         return $this->showAddEditVehicle($request, $response, 'add');
@@ -369,6 +398,10 @@ class Controller extends AbstractPluginController
      *
      * @param int $id Vehicle id
      */
+    #[Route(
+        name: 'vehicleEdit',
+        pattern: '/vehicle/edit/{id:\d+}'
+    )]
     public function showEditVehicle(Request $request, Response $response, int $id): Response
     {
         return $this->showAddEditVehicle(request: $request, response: $response, action: 'edit', id: $id);
@@ -467,6 +500,11 @@ class Controller extends AbstractPluginController
     /**
      * Do add vehicle route
      */
+    #[Route(
+        name: 'doVehicleAdd',
+        pattern: '/vehicle/add',
+        methods: 'POST'
+    )]
     public function doAddVehicle(Request $request, Response $response): Response
     {
         return $this->doAddEditVehicle($request, $response, 'new');
@@ -477,6 +515,11 @@ class Controller extends AbstractPluginController
      *
      * @param int $id Vehicle id
      */
+    #[Route(
+        name: 'doVehicleEdit',
+        pattern: '/vehicle/edit/{id:\d+}',
+        methods: 'POST'
+    )]
     public function doEditVehicle(Request $request, Response $response, int $id): Response
     {
         return $this->doAddEditVehicle(request: $request, response: $response, action: 'edit', id: $id);
@@ -576,6 +619,10 @@ class Controller extends AbstractPluginController
      *
      * @param int $id Vehicle id
      */
+    #[Route(
+        name: 'vehicleHistory',
+        pattern: '/vehicle/history/{id:\d+}'
+    )]
     public function vehicleHistory(Request $request, Response $response, int $id): Response
     {
         $history = $this->factory->make(History::class, ['id' => $id]);
@@ -602,6 +649,11 @@ class Controller extends AbstractPluginController
     /**
      * List models from ajax call
      */
+    #[Route(
+        name: 'ajaxModels',
+        pattern: '/ajax/models',
+        methods: 'POST'
+    )]
     public function ajaxModels(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -627,6 +679,10 @@ class Controller extends AbstractPluginController
      *
      * @param int $id Vehicle ID
      */
+    #[Route(
+        name: 'removeVehicle',
+        pattern: '/vehicle/remove/{id:\d+}'
+    )]
     public function removeVehicle(Request $request, Response $response, int $id): Response
     {
         $auto = $this->factory->make(Auto::class);
@@ -662,6 +718,11 @@ class Controller extends AbstractPluginController
     /**
      * Batch actions on vehicles list
      */
+    #[Route(
+        name: 'batch-vehicleslist',
+        pattern: '/vehicles/batch',
+        methods: 'POST'
+    )]
     public function batch(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -696,6 +757,11 @@ class Controller extends AbstractPluginController
     /**
      * Remove vehicles confirmation page
      */
+    #[Route(
+        name: 'removeVehicles',
+        pattern: '/vehicles/remove',
+        methods: ['GET', 'POST']
+    )]
     public function removeVehicles(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -744,6 +810,11 @@ class Controller extends AbstractPluginController
     /**
      * Do remove vehicles
      */
+    #[Route(
+        name: 'doRemoveVehicle',
+        pattern: '/vehicle/remove[/{id:\d+}]',
+        methods: 'POST'
+    )]
     public function doRemoveVehicle(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -812,6 +883,11 @@ class Controller extends AbstractPluginController
     /**
      * Filtering
      */
+    #[Route(
+        name: 'vehiclesFilter',
+        pattern: '/vehicle/filter',
+        methods: 'POST'
+    )]
     public function filter(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();

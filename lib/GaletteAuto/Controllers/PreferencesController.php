@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteAuto\Controllers;
 
+use Galette\Controllers\Attributes\Route;
 use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
 use GaletteAuto\Auto;
@@ -33,6 +34,10 @@ class PreferencesController extends AbstractPluginController
     /**
      * Preferences page
      */
+    #[Route(
+        name: 'autoPreferences',
+        pattern: '/preferences'
+    )]
     public function preferences(Request $request, Response $response): Response
     {
         $auto = $this->factory->make(Auto::class);
@@ -59,6 +64,11 @@ class PreferencesController extends AbstractPluginController
      * Every preference is a yes/no one: a missing one is an unchecked box,
      * and is set off.
      */
+    #[Route(
+        name: 'storeAutoPreferences',
+        pattern: '/preferences',
+        methods: 'POST'
+    )]
     public function storePreferences(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
