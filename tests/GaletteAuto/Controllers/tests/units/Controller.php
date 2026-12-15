@@ -519,7 +519,7 @@ class Controller extends GaletteRoutingTestCase
         $content = file_get_contents(GALETTE_ROOT . '../tests/fixtures/galette_pro.png');
         $dir = GALETTE_PHOTOS_PATH . '/auto_photos/';
         if (!is_dir($dir)) {
-            mkdir($dir, 0o755, true);
+            mkdir($dir, 0o755, recursive: true);
         }
         file_put_contents($dir . $car_id . '.png', $content);
         return md5($content);

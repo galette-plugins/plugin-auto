@@ -110,8 +110,7 @@ class Auto
         private readonly ObjectFactory $factory,
         private readonly Preferences $preferences,
         ?ArrayObject $args = null
-    )
-    {
+    ) {
         $this->propnames = [
             'name'                      => mb_strtolower(_T("Name", "auto")),
             'model'                     => mb_strtolower(_T("Model", "auto")),
