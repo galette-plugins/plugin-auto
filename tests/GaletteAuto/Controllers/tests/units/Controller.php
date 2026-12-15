@@ -1155,4 +1155,47 @@ class Controller extends GaletteRoutingTestCase
             (string)$test_response->getBody()
         );
     }
+
+    /**
+     * Scripts of the vehicle form carry the Content Security Policy nonce
+     */
+    public function testVehicleFormScriptsHaveNonce(): void
+    {
+        $this->logSuperAdmin();
+        $this->expectScriptsNonce($this->createRequest('vehicleAdd'));
+    }
+
+    /**
+     * Scripts of the public vehicles list carry the Content Security Policy nonce
+     */
+    public function testPublicListScriptsHaveNonce(): void
+    {
+        $this->setPublicVehicles(\Galette\Enums\PublicPageVisibility::Everyone);
+        //public pages do not load plugins scripts files
+        $this->expectScriptsNonce($this->createRequest('publicVehiclesList'), with_files: false);
+    }
+
+    /**
+     * Check every script of a page, plugin ones included, carries the nonce
+     *
+     * Lists set Twig globals: one page per test.
+     *
+     * @param \Psr\Http\Message\ServerRequestInterface $request    Page request
+     * @param bool                                     $with_files Whether the page loads plugin scripts files
+     */
+    private function expectScriptsNonce(\Psr\Http\Message\ServerRequestInterface $request, bool $with_files = true): void
+    {
+        $test_response = $this->app->handle($request);
+        $this->assertSame(200, $test_response->getStatusCode());
+        $body = (string)$test_response->getBody();
+        if ($with_files) {
+            $this->assertStringContainsString('auto.js"', $body);
+        }
+        preg_match_all('/<script\b[^>]*>/', $body, $matches);
+        $this->assertGreaterThan(1, count($matches[0]));
+        foreach ($matches[0] as $tag) {
+            $this->assertMatchesRegularExpression('/\snonce="[^"]+"/', $tag);
+        }
+        $this->expectNoLogEntry();
+    }
 }
