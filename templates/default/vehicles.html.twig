@@ -305,7 +305,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script type="text/javascript">
+    <script type="text/javascript" nonce="{{ csp_nonce() }}">
     {% if can_change_owner %}
         {% include "elements/js/choose_adh.js.twig" with {"js_chosen_id": "#owner_id"} %}
     {% endif %}

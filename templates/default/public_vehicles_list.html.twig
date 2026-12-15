@@ -93,7 +93,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script type="text/javascript">
+    <script type="text/javascript" nonce="{{ csp_nonce() }}">
         {% include "@PluginGaletteAuto/history_modal.js.twig" %}
     </script>
 {% endblock %}
