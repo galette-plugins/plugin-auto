@@ -52,7 +52,9 @@
         <td class="center actions_row collapsing">
             {% set label = m.brand.getValue() ~ ' ' ~ m.model %}
             {{ macros.drawListAction(_T("Edit %property", "auto")|replace({"%property": label}), {'name': 'modelEdit', 'args': {'id': m.id}}, 'edit') }}
-            {{ macros.drawListAction(_T("%property: remove from database", "auto")|replace({"%property": label}), {'name': 'removeModel', 'args': {'id': m.id}}, 'red trash', 'delete') }}
+            {% if can('auto:configure') %}
+                {{ macros.drawListAction(_T("%property: remove from database", "auto")|replace({"%property": label}), {'name': 'removeModel', 'args': {'id': m.id}}, 'red trash', 'delete') }}
+            {% endif %}
         </td>
     </tr>
     {% else %}
