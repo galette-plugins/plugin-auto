@@ -55,7 +55,7 @@ class Controller extends AbstractPluginController
      */
     protected function getAccess(): VehicleAccess
     {
-        return new VehicleAccess($this->zdb, $this->login, $this->preferences);
+        return $this->factory->make(VehicleAccess::class);
     }
 
     /**
@@ -89,12 +89,7 @@ class Controller extends AbstractPluginController
      */
     protected function getVehicles(): Vehicles
     {
-        return new Vehicles(
-            plugins: $this->plugins,
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history
-        );
+        return $this->factory->make(Vehicles::class);
     }
 
     /**
@@ -389,7 +384,7 @@ class Controller extends AbstractPluginController
     {
         $is_new = ($action === 'add');
 
-        $auto = new Auto($this->plugins, $this->zdb);
+        $auto = $this->factory->make(Auto::class);
         if (!$is_new) {
             if (!$auto->load((int)$id) || !$this->getAccess()->canManageMember($auto->getOwnerId())) {
                 return $this->accessDenied($response, 'Trying to edit vehicle #' . $id);
@@ -443,16 +438,12 @@ class Controller extends AbstractPluginController
         ];
 
         // members
-        $m = new Members();
+        $m = $this->factory->make(Members::class);
         $oid = null;
         if ($auto->getOwnerId() > 0) {
             $oid = $auto->getOwnerId();
         }
-        $members = $m->getDropdownMembers(
-            $this->zdb,
-            $this->login,
-            $oid
-        );
+        $members = $m->getDropdownMembers($oid);
 
         $params['members'] = [
             'filters'   => $m->getFilters(),
@@ -508,7 +499,7 @@ class Controller extends AbstractPluginController
         $warning_detected = [];
         $success_detected = [];
 
-        $auto = new Auto($this->plugins, $this->zdb);
+        $auto = $this->factory->make(Auto::class);
         if (!$is_new) {
             if (!$auto->load((int)$id) || !$this->getAccess()->canManageMember($auto->getOwnerId())) {
                 return $this->accessDenied($response, 'Trying to store vehicle #' . $id);
@@ -587,8 +578,8 @@ class Controller extends AbstractPluginController
      */
     public function vehicleHistory(Request $request, Response $response, int $id): Response
     {
-        $history = new History($this->zdb, $id);
-        $auto = new Auto($this->plugins, $this->zdb);
+        $history = $this->factory->make(History::class, ['id' => $id]);
+        $auto = $this->factory->make(Auto::class);
         if (!$auto->load((int)$history->getCarId()) || !$this->getAccess()->canManageMember($auto->getOwnerId())) {
             return $this->accessDenied($response, 'Trying to show history of vehicle #' . $id);
         }
@@ -638,7 +629,7 @@ class Controller extends AbstractPluginController
      */
     public function removeVehicle(Request $request, Response $response, int $id): Response
     {
-        $auto = new Auto($this->plugins, $this->zdb);
+        $auto = $this->factory->make(Auto::class);
         if (!$auto->load($id) || !$this->getAccess()->canManageMember($auto->getOwnerId())) {
             return $this->accessDenied($response, 'Trying to remove vehicle #' . $id);
         }

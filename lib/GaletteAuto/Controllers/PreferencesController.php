@@ -35,7 +35,7 @@ class PreferencesController extends AbstractPluginController
      */
     public function preferences(Request $request, Response $response): Response
     {
-        $auto = new Auto($this->plugins, $this->zdb);
+        $auto = $this->factory->make(Auto::class);
         $fields = [];
         foreach (array_keys(AutoPreferences::OPTIONAL_FIELDS) as $field) {
             $fields[$field] = $auto->getPropName($field);

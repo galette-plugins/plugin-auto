@@ -14,7 +14,9 @@ use ArrayObject;
 use Analog\Analog;
 use Galette\Core\Db;
 use Galette\Core\Login;
+use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins;
+use Galette\Core\Preferences;
 use Galette\Entity\Adherent;
 use Psr\Http\Message\UploadedFileInterface;
 
@@ -96,11 +98,19 @@ class Auto
     /**
      * Default constructor
      *
-     * @param Plugins                     $plugins Plugins
-     * @param Db                          $zdb     Database instance
-     * @param ?ArrayObject<string, mixed> $args    A resultset row to load
+     * @param Plugins                     $plugins     Plugins
+     * @param Db                          $zdb         Database instance
+     * @param ObjectFactory               $factory     Object factory
+     * @param Preferences                 $preferences Preferences instance
+     * @param ?ArrayObject<string, mixed> $args        A resultset row to load
      */
-    public function __construct(private readonly Plugins $plugins, private readonly Db $zdb, ?ArrayObject $args = null)
+    public function __construct(
+        private readonly Plugins $plugins,
+        private readonly Db $zdb,
+        private readonly ObjectFactory $factory,
+        private readonly Preferences $preferences,
+        ?ArrayObject $args = null
+    )
     {
         $this->propnames = [
             'name'                      => mb_strtolower(_T("Name", "auto")),
@@ -472,7 +482,7 @@ class Auto
     {
         $this->errors = [];
         $this->picture = new Picture($this->plugins, (int)$this->id);
-        if (!$this->picture->upload(request_files: $files, key: 'photo')) {
+        if (!$this->picture->upload(request_files: $files, key: 'photo', preferences: $this->preferences)) {
             $this->errors = array_merge($this->errors, $this->picture->uploadErrors());
         }
 
@@ -667,8 +677,7 @@ class Auto
     public function getOwner(): Adherent
     {
         if ($this->owner === null) {
-            $this->owner = new Adherent($this->zdb);
-            $this->owner->disableAllDeps();
+            $this->owner = $this->factory->make(Adherent::class, ['deps' => false]);
             if ($this->owner_id !== null && $this->owner_id > 0) {
                 $this->owner->load($this->owner_id);
             }
@@ -738,7 +747,7 @@ class Auto
      */
     public function getHistory(): History
     {
-        $this->history ??= new History($this->zdb, $this->id);
+        $this->history ??= $this->factory->make(History::class, ['id' => $this->id]);
         return $this->history;
     }
 }

@@ -68,7 +68,7 @@ class Fixtures extends GaletteTestCase
             members: ['one' => $member_one->id, 'two' => $member_two->id]
         );
 
-        $fixtures = new \GaletteAuto\Fixtures();
+        $fixtures = $this->container->make(\GaletteAuto\Fixtures::class);
         $this->assertSame('Created 15 vehicles', $fixtures->seedFixtures($context));
         $this->assertSame(15, $this->countRows(\GaletteAuto\Auto::TABLE));
         //existing value is reused
@@ -111,7 +111,7 @@ class Fixtures extends GaletteTestCase
             history: $this->history,
             plugins: $this->plugins
         );
-        $this->assertSame('No member to give vehicles to', (new \GaletteAuto\Fixtures())->seedFixtures($context));
+        $this->assertSame('No member to give vehicles to', ($this->container->make(\GaletteAuto\Fixtures::class))->seedFixtures($context));
         $this->assertSame(0, $this->countRows(\GaletteAuto\Auto::TABLE));
     }
 }

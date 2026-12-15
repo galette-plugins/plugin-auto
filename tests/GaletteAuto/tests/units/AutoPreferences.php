@@ -134,9 +134,9 @@ class AutoPreferences extends GaletteTestCase
 
         //empty fields are checked accordingly
         $this->logSuperAdmin();
-        $auto = new \GaletteAuto\Auto($this->container->get(\Galette\Core\Plugins::class), $this->zdb);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
         $this->assertFalse(
-            $auto->check([], new \GaletteAuto\VehicleAccess($this->zdb, $this->login, $this->preferences), $prefs)
+            $auto->check([], $this->container->make(\GaletteAuto\VehicleAccess::class), $prefs)
         );
         $errors = $auto->getErrors();
         $this->assertContains('- Mandatory field <a href="#comment">comment</a> empty.', $errors);

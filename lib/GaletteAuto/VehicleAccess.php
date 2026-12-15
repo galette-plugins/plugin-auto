@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 namespace GaletteAuto;
 
-use Galette\Core\Db;
 use Galette\Core\Login;
+use Galette\Core\ObjectFactory;
 use Galette\Core\Preferences;
 use Galette\Entity\Adherent;
 
@@ -25,14 +25,14 @@ class VehicleAccess
     /**
      * Constructor
      *
-     * @param Db          $zdb         Database instance
-     * @param Login       $login       Login instance
-     * @param Preferences $preferences Preferences instance
+     * @param Login         $login       Login instance
+     * @param Preferences   $preferences Preferences instance
+     * @param ObjectFactory $factory     Object factory
      */
     public function __construct(
-        private readonly Db $zdb,
         private readonly Login $login,
-        private readonly Preferences $preferences
+        private readonly Preferences $preferences,
+        private readonly ObjectFactory $factory
     ) {
     }
 
@@ -76,8 +76,8 @@ class VehicleAccess
             return true;
         }
 
-        $member = new Adherent($this->zdb);
-        $member->disableAllDeps()->enableDep('groups')->enableDep('parent');
+        $member = $this->factory->make(Adherent::class, ['deps' => false]);
+        $member->enableDep('groups')->enableDep('parent');
         if (!$member->load($id_adh)) {
             return false;
         }

@@ -155,7 +155,7 @@ class Controller extends GaletteRoutingTestCase
      */
     private function makeMemberTwoManager(array $members): void
     {
-        $group = new \Galette\Entity\Group();
+        $group = $this->container->make(\Galette\Entity\Group::class);
         $group->setName('Auto group');
         $this->assertTrue($group->store());
         $this->assertTrue($group->setManagers([$this->getMemberTwo()]));
@@ -981,13 +981,13 @@ class Controller extends GaletteRoutingTestCase
         $this->expectFlashData(['success_detected' => ['Vehicle has been saved!']]);
         $select = $this->zdb->select(AUTO_PREFIX . Auto::TABLE);
         $car_id = (int)$this->zdb->execute($select)->current()[Auto::PK];
-        $history = new \GaletteAuto\History($this->zdb, $car_id);
+        $history = $this->container->make(\GaletteAuto\History::class, ['id' => $car_id]);
         $this->assertCount(1, $history->getEntries());
 
         //no tracked change: no new entry
         $this->app->handle($this->storeRequest(['comment' => 'A comment'], $car_id));
         $this->expectFlashData(['success_detected' => ['Vehicle has been saved!']]);
-        $history = new \GaletteAuto\History($this->zdb, $car_id);
+        $history = $this->container->make(\GaletteAuto\History::class, ['id' => $car_id]);
         $this->assertCount(1, $history->getEntries());
 
         //history primary key is on a date with seconds
@@ -996,7 +996,7 @@ class Controller extends GaletteRoutingTestCase
             $this->storeRequest(['owner_id' => (string)$member_two->id, 'change_owner' => '1'], $car_id)
         );
         $this->expectFlashData(['success_detected' => ['Vehicle has been saved!']]);
-        $history = new \GaletteAuto\History($this->zdb, $car_id);
+        $history = $this->container->make(\GaletteAuto\History::class, ['id' => $car_id]);
         $entries = $history->getEntries();
         $this->assertCount(2, $entries);
         $this->assertSame($member_one->id, (int)$entries[0]['id_adh']);

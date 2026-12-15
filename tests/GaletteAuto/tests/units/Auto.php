@@ -78,15 +78,10 @@ class Auto extends GaletteTestCase
         $model_id = $model->getId();
 
         $this->logSuperAdmin();
-        $access = new \GaletteAuto\VehicleAccess($this->zdb, $this->login, $this->preferences);
+        $access = $this->container->make(\GaletteAuto\VehicleAccess::class);
         $prefs = new \GaletteAuto\AutoPreferences($this->preferences);
-        $vehicles = new \GaletteAuto\Repository\Vehicles(
-            plugins: $this->plugins,
-            zdb: $this->zdb,
-            login: $this->login,
-            history: $this->history
-        );
-        $auto = new \GaletteAuto\Auto($this->plugins, $this->zdb);
+        $vehicles = $this->container->make(\GaletteAuto\Repository\Vehicles::class);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
 
         $data = [];
         $this->assertFalse($auto->check($data, $access, $prefs));
@@ -154,7 +149,7 @@ class Auto extends GaletteTestCase
         $auto_id = $auto->getId();
 
         //check history
-        $history = new \GaletteAuto\History($this->zdb);
+        $history = $this->container->make(\GaletteAuto\History::class);
         $this->assertTrue($history->load($auto->getId()));
         $this->assertCount(1, $history->getEntries());
 
@@ -182,7 +177,7 @@ class Auto extends GaletteTestCase
         $this->assertSame('Correct', $entry['state']);
 
         //update car - change owner and color
-        $auto = new \GaletteAuto\Auto($this->plugins, $this->zdb);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
         $this->assertTrue($auto->load($auto_id));
 
         $adh2 = $this->getMemberTwo();
@@ -215,7 +210,7 @@ class Auto extends GaletteTestCase
         $vehicles->store($auto);
 
         //check history
-        $history = new \GaletteAuto\History($this->zdb);
+        $history = $this->container->make(\GaletteAuto\History::class);
         $this->assertTrue($history->load($auto->getId()));
         $this->assertCount(2, $history->getEntries());
 
@@ -227,7 +222,7 @@ class Auto extends GaletteTestCase
         $this->assertSame('Correct', $entry['state']);
 
         //add another car
-        $auto = new \GaletteAuto\Auto($this->plugins, $this->zdb);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
         $data = [
             'registration' => 'AS-123-SO',
             'name' => 'My car',
@@ -274,7 +269,7 @@ class Auto extends GaletteTestCase
      */
     public function testListFuels(): void
     {
-        $auto = new \GaletteAuto\Auto($this->plugins, $this->zdb);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
         $this->assertCount(6, $auto->listFuels());
     }
 
@@ -283,7 +278,7 @@ class Auto extends GaletteTestCase
      */
     public function testLoadError(): void
     {
-        $auto = new \GaletteAuto\Auto($this->plugins, $this->zdb);
+        $auto = $this->container->make(\GaletteAuto\Auto::class);
         $this->expectNoLogEntry();
         $this->assertFalse($auto->load(999));
         $this->expectLogEntry(

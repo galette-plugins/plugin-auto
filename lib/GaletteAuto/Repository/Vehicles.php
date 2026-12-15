@@ -15,6 +15,7 @@ use ArrayObject;
 use Galette\Core\Db;
 use Galette\Core\History as CoreHistory;
 use Galette\Core\Login;
+use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins;
 use Galette\Entity\Adherent;
 use Galette\Entity\Status;
@@ -45,16 +46,18 @@ class Vehicles
     /**
      * Constructor
      *
-     * @param Plugins     $plugins Plugins instance
-     * @param Db          $zdb     Database instance
-     * @param Login       $login   Login instance
-     * @param CoreHistory $history Galette history, logs changes
+     * @param Plugins       $plugins Plugins instance
+     * @param Db            $zdb     Database instance
+     * @param Login         $login   Login instance
+     * @param CoreHistory   $history Galette history, logs changes
+     * @param ObjectFactory $factory Object factory
      */
     public function __construct(
         private readonly Plugins $plugins,
         private readonly Db $zdb,
         private readonly Login $login,
-        private readonly CoreHistory $history
+        private readonly CoreHistory $history,
+        private readonly ObjectFactory $factory
     ) {
     }
 
@@ -87,7 +90,7 @@ class Vehicles
         } elseif (!$public && !$this->login->isAdmin() && !$this->login->isStaff()) {
             $members = [$this->login->id];
             if ($this->login->isGroupManager()) {
-                $groups = new Groups($this->zdb, $this->login);
+                $groups = $this->factory->make(Groups::class);
                 $members = array_merge($members, $groups->getManagerUsers() ?: []);
             }
             $select->where->in('a.' . Adherent::PK, $members);
@@ -102,7 +105,7 @@ class Vehicles
 
         $vehicles = [];
         foreach ($rows as $row) {
-            $vehicle = new Auto($this->plugins, $this->zdb, new ArrayObject($row));
+            $vehicle = $this->factory->make(Auto::class, ['args' => new ArrayObject($row)]);
             $id_owner = (int)$row[Adherent::PK];
             if (isset($owners[$id_owner])) {
                 $vehicle->setOwnerMember($owners[$id_owner]);
@@ -458,7 +461,7 @@ class Vehicles
 
         $owners = [];
         foreach ($this->zdb->execute($select) as $row) {
-            $owners[(int)$row[Adherent::PK]] = new Adherent($this->zdb, $row, deps: false);
+            $owners[(int)$row[Adherent::PK]] = $this->factory->make(Adherent::class, ['args' => $row, 'deps' => false]);
         }
         return $owners;
     }

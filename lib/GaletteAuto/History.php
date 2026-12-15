@@ -13,6 +13,7 @@ namespace GaletteAuto;
 use Analog\Analog;
 use ArrayObject;
 use Galette\Core\Db;
+use Galette\Core\ObjectFactory;
 use Galette\Entity\Adherent;
 
 /**
@@ -49,10 +50,15 @@ class History
     /**
      * Default constructor
      *
-     * @param Db   $zdb Database instance
-     * @param ?int $id  history entry's id to load. Defaults to null
+     * @param Db            $zdb     Database instance
+     * @param ObjectFactory $factory Object factory
+     * @param ?int          $id      history entry's id to load. Defaults to null
      */
-    public function __construct(private readonly Db $zdb, ?int $id = null)
+    public function __construct(
+        private readonly Db $zdb,
+        private readonly ObjectFactory $factory,
+        ?int $id = null
+    )
     {
         if ($id !== null) {
             $this->load($id);
@@ -144,9 +150,7 @@ class History
             //associate member to current history entry, once per member
             $id_adh = (int)$entry[Adherent::PK];
             if (!isset($owners[$id_adh])) {
-                $owner = new Adherent($this->zdb);
-                $owner->disableAllDeps()->load($id_adh);
-                $owners[$id_adh] = $owner;
+                $owners[$id_adh] = $this->factory->make(Adherent::class, ['args' => $id_adh, 'deps' => false]);
             }
             $entry['owner'] = $owners[$id_adh];
 
