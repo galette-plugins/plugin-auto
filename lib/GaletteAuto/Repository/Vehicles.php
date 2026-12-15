@@ -12,14 +12,15 @@ namespace GaletteAuto\Repository;
 
 use Analog\Analog;
 use ArrayObject;
+use Galette\Access\AccessControl;
 use Galette\Core\Db;
 use Galette\Core\History as CoreHistory;
 use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins;
 use Galette\Entity\Adherent;
+use Galette\Entity\Group;
 use Galette\Entity\Status;
-use Galette\Repository\Groups;
 use GaletteAuto\Auto;
 use GaletteAuto\Body;
 use GaletteAuto\Brand;
@@ -51,13 +52,15 @@ class Vehicles
      * @param Login         $login   Login instance
      * @param CoreHistory   $history Galette history, logs changes
      * @param ObjectFactory $factory Object factory
+     * @param AccessControl $access  Access control
      */
     public function __construct(
         private readonly Plugins $plugins,
         private readonly Db $zdb,
         private readonly Login $login,
         private readonly CoreHistory $history,
-        private readonly ObjectFactory $factory
+        private readonly ObjectFactory $factory,
+        private readonly AccessControl $access
     ) {
     }
 
@@ -65,8 +68,8 @@ class Vehicles
      * Get vehicles, with their properties and owner, in a few queries
      *
      * Without member nor public restriction, vehicles are the ones current
-     * user manages: every one for staff, the ones of the members of their
-     * groups for group managers, their own ones for others.
+     * user manages: every one when granted to manage vehicles everywhere, the
+     * ones of the members of the groups it is granted on, their own ones.
      *
      * @param ?AutosList $filters Filters
      * @param ?int       $id_adh  Only vehicles of this member
@@ -87,13 +90,15 @@ class Vehicles
             $select->where(['a.' . Adherent::PK => $this->login->id]);
         } elseif ($id_adh !== null) {
             $select->where(['a.' . Adherent::PK => $id_adh]);
-        } elseif (!$public && !$this->login->isAdmin() && !$this->login->isStaff()) {
-            $members = [$this->login->id];
-            if ($this->login->isGroupManager()) {
-                $groups = $this->factory->make(Groups::class);
-                $members = array_merge($members, $groups->getManagerUsers() ?: []);
+        } elseif (!$public) {
+            $scope = $this->access->getGroupScope('auto:manage', $this->login);
+            if ($scope !== null) {
+                $members = [(int)$this->login->id];
+                if ($scope !== []) {
+                    $members = array_merge($members, $this->getGroupsMembers($scope));
+                }
+                $select->where->in('a.' . Adherent::PK, $members);
             }
-            $select->where->in('a.' . Adherent::PK, $members);
         }
 
         $this->proceedCount($select, $filters);
@@ -464,6 +469,25 @@ class Vehicles
             $owners[(int)$row[Adherent::PK]] = $this->factory->make(Adherent::class, ['args' => $row, 'deps' => false]);
         }
         return $owners;
+    }
+
+    /**
+     * Get members of some groups
+     *
+     * @param array<int> $groups Groups identifiers
+     *
+     * @return array<int>
+     */
+    private function getGroupsMembers(array $groups): array
+    {
+        $select = $this->zdb->select(Group::GROUPSUSERS_TABLE);
+        $select->columns([Adherent::PK])->where->in(Group::PK, $groups);
+
+        $members = [];
+        foreach ($this->zdb->execute($select) as $row) {
+            $members[] = (int)$row[Adherent::PK];
+        }
+        return $members;
     }
 
     /**

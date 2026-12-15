@@ -11,12 +11,16 @@ declare(strict_types=1);
 namespace GaletteAuto;
 
 use DI\Attribute\Inject;
+use Galette\Access\AccessControl;
+use Galette\Access\Permission;
+use Galette\Core\Authentication;
 use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\Plugins\DashboardProviderInterface;
 use Galette\Core\Plugins\InstallableInterface;
 use Galette\Core\Plugins\MemberActionProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
+use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Core\Plugins\PreferencesProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Entity\Adherent;
@@ -30,12 +34,53 @@ use Laminas\Db\Metadata\Source\Factory;
  * @author Johan Cwiklinski <johan@x-tnd.be>
  */
 
-class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, DashboardProviderInterface, MemberActionProviderInterface, InstallableInterface, PublicPagesProviderInterface, PreferencesProviderInterface
+class PluginGaletteAuto extends GalettePlugin implements
+    MenuProviderInterface,
+    DashboardProviderInterface,
+    MemberActionProviderInterface,
+    InstallableInterface,
+    PublicPagesProviderInterface,
+    PreferencesProviderInterface,
+    PermissionsProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
     #[Inject]
     private readonly Login $login; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
+    #[Inject]
+    private readonly AccessControl $accessControl; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
+
+    /**
+     * Get the permissions the plugin declares
+     *
+     * Members always manage their own vehicles. Group managers manage the
+     * vehicles of the members of their groups, and models.
+     *
+     * @return array<Permission>
+     */
+    public function getPermissions(): array
+    {
+        return [
+            new Permission(
+                name: 'auto:manage',
+                label: _T('Manage vehicles of other members, and change their owner', 'auto'),
+                level: Authentication::ACCESS_STAFF,
+                managers: true
+            ),
+            new Permission(
+                name: 'auto:models',
+                label: _T('Create and edit vehicles models', 'auto'),
+                level: Authentication::ACCESS_STAFF,
+                managers: true
+            ),
+            new Permission(
+                name: 'auto:configure',
+                label: _T('Manage brands, colors, states, finitions, bodies and transmissions, and remove models', 'auto'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            )
+        ];
+    }
 
     /**
      * Get plugins menus
@@ -48,8 +93,9 @@ class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, 
         $menus = [];
 
         if ($login->isLogged()) {
-            if ($login->isAdmin() || $login->isStaff()) {
-                //reference lists go to the configuration menu, in a section of their own
+            //reference lists go to the configuration menu, in a section of their own
+            $settings = [];
+            if ($this->accessControl->can('auto:configure')) {
                 $settings = [
                     [
                         'label' => _T("Colors list", "auto"),
@@ -76,12 +122,14 @@ class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, 
                         'route' => ['name' => 'brandsList']
                     ],
                 ];
-                if ($login->isAdmin()) {
-                    $settings[] = [
-                        'label' => _T("Preferences", "auto"),
-                        'route' => ['name' => 'autoPreferences']
-                    ];
-                }
+            }
+            if ($login->isAdmin()) {
+                $settings[] = [
+                    'label' => _T("Preferences", "auto"),
+                    'route' => ['name' => 'autoPreferences']
+                ];
+            }
+            if ($settings !== []) {
                 $menus['configuration'] = [
                     'items' => [
                         [
@@ -92,27 +140,30 @@ class PluginGaletteAuto extends GalettePlugin implements MenuProviderInterface, 
                 ];
             }
 
-            if ($login->isAdmin() || $login->isStaff() || $login->isGroupManager()) {
-                //group managers can manage models, but not other properties
+            $items = [];
+            if ($this->accessControl->can('auto:models')) {
+                $items[] = [
+                    'label' => _T("Models list", "auto"),
+                    'route' => [
+                        'name' => 'modelsList',
+                        'aliases' => ['modelAdd', 'modelEdit']
+                    ]
+                ];
+            }
+            if ($this->accessControl->can('auto:manage')) {
+                $items[] = [
+                    'label' => _T("Cars list", "auto"),
+                    'route' => [
+                        'name' => 'vehiclesList',
+                        'aliases' => ['vehicleAdd', 'vehicleEdit']
+                    ]
+                ];
+            }
+            if ($items !== []) {
                 $menus['plugin_auto'] = [
                     'title' => _T("Cars", "auto"),
                     'icon' => 'car',
-                    'items' => [
-                        [
-                            'label' => _T("Models list", "auto"),
-                            'route' => [
-                                'name' => 'modelsList',
-                                'aliases' => ['modelAdd', 'modelEdit']
-                            ]
-                        ],
-                        [
-                            'label' => _T("Cars list", "auto"),
-                            'route' => [
-                                'name' => 'vehiclesList',
-                                'aliases' => ['vehicleAdd', 'vehicleEdit']
-                            ]
-                        ]
-                    ]
+                    'items' => $items
                 ];
             }
 

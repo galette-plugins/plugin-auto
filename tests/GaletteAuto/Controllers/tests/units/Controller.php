@@ -1157,6 +1157,54 @@ class Controller extends GaletteRoutingTestCase
     }
 
     /**
+     * Plugin permissions open vehicles of other members, models and reference lists
+     */
+    public function testPermissions(): void
+    {
+        $this->getMemberOne();
+        $other_vehicle = (string)$this->createVehicle($this->getMemberTwo()->id);
+        $this->logMember($this->dataAdherentOne());
+        $model = ['id' => (string)$this->props['model']];
+        $handle = fn(string $route, array $args = []) => $this->app->handle(
+            $this->createRequest(route_name: $route, route_args: $args)
+        );
+
+        //own vehicles only
+        $this->expectOK($handle('myVehiclesList'));
+        foreach (['vehiclesList', 'modelsList', 'colorsList'] as $route) {
+            $this->expectAuthMiddlewareRefused($handle($route));
+        }
+        $this->expectAccessDenied(
+            $handle('vehicleEdit', ['id' => $other_vehicle]),
+            'Trying to edit vehicle #' . $other_vehicle
+        );
+
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'auto:manage');
+        $test_response = $handle('vehiclesList');
+        $this->expectOK($test_response);
+        $this->assertStringContainsString('Titine', (string)$test_response->getBody());
+        $this->expectOK($handle('vehicleEdit', ['id' => $other_vehicle]));
+        $this->expectAuthMiddlewareRefused($handle('modelsList'));
+
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'auto:models');
+        $test_response = $handle('modelsList');
+        $this->expectOK($test_response);
+        $this->assertStringNotContainsString('/model/remove/', (string)$test_response->getBody());
+        $this->expectOK($handle('modelEdit', $model));
+        $this->expectAuthMiddlewareRefused($handle('removeModel', $model));
+        $this->expectAuthMiddlewareRefused($handle('colorsList'));
+
+        $this->grantToRole(\Galette\Access\Roles::MEMBER, 'auto:configure');
+        $this->expectOK($handle('colorsList'));
+        $this->assertStringContainsString('/model/remove/', (string)$handle('modelsList')->getBody());
+        $this->expectOK($handle('removeModel', $model));
+
+        //preferences stay for administrators
+        $this->expectAuthMiddlewareRefused($handle('autoPreferences'));
+        $this->expectNoLogEntry();
+    }
+
+    /**
      * Scripts of the vehicle form carry the Content Security Policy nonce
      */
     public function testVehicleFormScriptsHaveNonce(): void

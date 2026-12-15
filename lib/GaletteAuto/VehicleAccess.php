@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteAuto;
 
+use Galette\Access\AccessControl;
 use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
 use Galette\Core\Preferences;
@@ -28,11 +29,13 @@ class VehicleAccess
      * @param Login         $login       Login instance
      * @param Preferences   $preferences Preferences instance
      * @param ObjectFactory $factory     Object factory
+     * @param AccessControl $access      Access control
      */
     public function __construct(
         private readonly Login $login,
         private readonly Preferences $preferences,
-        private readonly ObjectFactory $factory
+        private readonly ObjectFactory $factory,
+        private readonly AccessControl $access
     ) {
     }
 
@@ -49,25 +52,19 @@ class VehicleAccess
      */
     public function isManager(): bool
     {
-        return $this->login->isAdmin()
-            || $this->login->isStaff()
-            || $this->login->isGroupManager();
+        return $this->access->can('auto:manage', login: $this->login);
     }
 
     /**
      * Can current user manage vehicles of a member?
      *
-     * Members manage their own vehicles; admins, staff members and managers
-     * of one of the member's groups manage all their vehicles.
+     * Members manage their own vehicles; those granted to manage vehicles,
+     * everywhere or on one of the member's groups, manage all their vehicles.
      *
      * @param int $id_adh Member ID
      */
     public function canManageMember(int $id_adh): bool
     {
-        if ($this->login->isAdmin() || $this->login->isStaff()) {
-            return true;
-        }
-
         if (!$this->login->isLogged() || $id_adh <= 0) {
             return false;
         }
@@ -81,7 +78,7 @@ class VehicleAccess
         if (!$member->load($id_adh)) {
             return false;
         }
-        return $member->canShow($this->login);
+        return $this->access->can('auto:manage', $member, $this->login);
     }
 
     /**

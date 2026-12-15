@@ -6,7 +6,7 @@
 
 {% extends 'page.html.twig' %}
 
-{% set can_change_owner = login.isAdmin() or login.isStaff() or login.isGroupManager() %}
+{% set can_change_owner = can('auto:manage') %}
 
 {% block content %}
     {% if mode == 'new' %}
