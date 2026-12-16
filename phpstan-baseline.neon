@@ -1,0 +1,157 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Auto\:\:check\(\)" is 59, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Auto.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Controllers\\Controller\:\:doAddEditVehicle\(\)" is 29, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Controllers\\Controller\:\:listVehicles\(\)" is 22, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Function file_get_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_get_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Function fopen is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\fopen;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Function fwrite is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\fwrite;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Function rewind is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\rewind;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Parameter \#2 \$data of method Galette\\Controllers\\AbstractController\:\:withJson\(\) expects array\<string, mixed\>, list\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/GaletteAuto/Controllers/Controller.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Controllers\\Crud\\ModelsController\:\:doEdit\(\)" is 16, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Controllers/Crud/ModelsController.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Controllers\\Crud\\PropertiesController\:\:doPropertyEdit\(\)" is 16, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Controllers/Crud/PropertiesController.php
+
+		-
+			message: '#^Class DateTimeImmutable is unsafe to use\. Its methods can return FALSE instead of throwing an exception\. Please add ''use Safe\\DateTimeImmutable;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.class
+			count: 2
+			path: lib/GaletteAuto/Fixtures.php
+
+		-
+			message: '#^Class DateTime is unsafe to use\. Its methods can return FALSE instead of throwing an exception\. Please add ''use Safe\\DateTime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.class
+			count: 1
+			path: lib/GaletteAuto/History.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteAuto\\Repository\\Vehicles\:\:store\(\)" is 22, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteAuto/Repository/Vehicles.php
+
+		-
+			message: '#^Function file_get_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_get_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function file_put_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_put_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function json_decode is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\json_decode;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function md5_file is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\md5_file;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function mkdir is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\mkdir;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function preg_match_all is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\preg_match_all;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function unlink is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\unlink;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
+
+		-
+			message: '#^Function file_put_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_put_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/tests/units/AutoPreferences.php
+
+		-
+			message: '#^Function mkdir is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\mkdir;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/tests/units/AutoPreferences.php
+
+		-
+			message: '#^Function rmdir is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\rmdir;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/tests/units/AutoPreferences.php
+
+		-
+			message: '#^Function unlink is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\unlink;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/GaletteAuto/tests/units/AutoPreferences.php
+
+		-
+			message: '#^You should use assertCount\(\$expectedCount, \$variable\) instead of assertSame\(\$expectedCount, \$variable\-\>count\(\)\)\.$#'
+			identifier: phpunit.assertCount
+			count: 2
+			path: tests/GaletteAuto/tests/units/Fixtures.php
+
+		-
+			message: '#^Function define is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\define;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/TestsBootstrap.php
