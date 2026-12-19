@@ -17,7 +17,10 @@ use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins;
 use Galette\Core\Preferences;
+use Galette\DynamicFields\DynamicField;
 use Galette\Entity\Adherent;
+use Galette\Features\Dynamics;
+use Galette\Interfaces\DynamicsInterface;
 use Psr\Http\Message\UploadedFileInterface;
 
 /**
@@ -25,10 +28,14 @@ use Psr\Http\Message\UploadedFileInterface;
  *
  * @author Johan Cwiklinski <johan@x-tnd.be>
  */
-class Auto
+class Auto implements DynamicsInterface
 {
+    use Dynamics;
+
     public const string TABLE = 'cars';
     public const string PK = 'id_car';
+    /** Dynamic fields form name; never change it, stored values refer to it */
+    public const string DYNAMIC_FORM = 'auto_vehicle';
 
     public const int FUEL_PETROL = 1;
     public const int FUEL_DIESEL = 2;
@@ -104,6 +111,7 @@ class Auto
      * @param Plugins                     $plugins     Plugins
      * @param Db                          $zdb         Database instance
      * @param ObjectFactory               $factory     Object factory
+     * @param Login                       $login       Login instance
      * @param Preferences                 $preferences Preferences instance
      * @param ?ArrayObject<string, mixed> $args        A resultset row to load
      */
@@ -111,6 +119,7 @@ class Auto
         private readonly Plugins $plugins,
         private readonly Db $zdb,
         private readonly ObjectFactory $factory,
+        private readonly Login $login,
         private readonly Preferences $preferences,
         ?ArrayObject $args = null
     ) {
@@ -341,11 +350,12 @@ class Auto
     /**
      * Check posted values validity
      *
-     * @param array<string,mixed> $post   All values to check, basically the $_POST array
-     *                                    after sending the form
-     * @param VehicleAccess       $access Access rules for current user
+     * @param array<string,mixed>                   $post   All values to check, basically the $_POST array
+     *                                                      after sending the form
+     * @param VehicleAccess                         $access Access rules for current user
+     * @param ?array<string, UploadedFileInterface> $files  Uploaded files; required dynamic files are not checked when null
      */
-    public function check(array $post, VehicleAccess $access): bool
+    public function check(array $post, VehicleAccess $access, ?array $files = null): bool
     {
         $this->errors = [];
 
@@ -470,14 +480,15 @@ class Auto
         }//foreach
 
         //delete photo
-        if (isset($post['del_photo'])) {
-            if (!$this->getPicture()->delete()) {
-                $this->errors[]
-                    = _T("An error occurred while trying to delete car's photo", "auto");
-            }
+        if (isset($post['del_photo']) && !$this->getPicture()->delete()) {
+            $this->errors[] = _T("An error occurred while trying to delete car's photo", "auto");
         }
 
-        return count($this->errors) === 0;
+        //fields the type hides or requires are asked for with isDynamicField*()
+        //their errors are added to the list
+        $valid = $this->dynamicsCheck(post: $post, required: [], disabled: [], files: $files);
+
+        return $valid && $this->errors === [];
     }
 
     /**
@@ -590,8 +601,58 @@ class Auto
         if (!$this->picture->upload(request_files: $files, key: 'photo', preferences: $this->preferences)) {
             $this->errors = array_merge($this->errors, $this->picture->uploadErrors());
         }
+        //files of dynamic fields; errors are added to the list
+        $this->dynamicsFiles($files);
 
         return !count($this->errors);
+    }
+
+    /**
+     * Get login dynamic fields are checked against
+     */
+    private function getDynamicsLogin(): Login
+    {
+        return $this->login;
+    }
+
+    /**
+     * Get preferences uploaded files are checked against
+     */
+    private function getDynamicsPreferences(): Preferences
+    {
+        return $this->preferences;
+    }
+
+    /**
+     * Is a dynamic field hidden for the vehicle type?
+     *
+     * @param DynamicField $field Dynamic field
+     */
+    public function isDynamicFieldHidden(DynamicField $field): bool
+    {
+        return $this->type->isHidden(VehicleType::DYNAMIC_PREFIX . $field->getId());
+    }
+
+    /**
+     * Is a dynamic field required for the vehicle type?
+     *
+     * @param DynamicField $field Dynamic field
+     */
+    public function isDynamicFieldRequired(DynamicField $field): bool
+    {
+        return $this->type->isRequired(VehicleType::DYNAMIC_PREFIX . $field->getId());
+    }
+
+    /**
+     * Store dynamic fields values, once the vehicle is stored, in the same transaction
+     *
+     * @throws \RuntimeException
+     */
+    public function storeDynamicFields(): void
+    {
+        if (!$this->dynamicsStore(transaction: true)) {
+            throw new \RuntimeException('Unable to store dynamic fields of vehicle #' . $this->id);
+        }
     }
 
     /**

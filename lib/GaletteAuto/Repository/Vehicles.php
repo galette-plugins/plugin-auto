@@ -18,7 +18,9 @@ use Galette\Core\History as CoreHistory;
 use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins;
+use Galette\DynamicFields\File;
 use Galette\Entity\Adherent;
+use Galette\Entity\DynamicFieldsHandle;
 use Galette\Entity\Group;
 use Galette\Entity\Status;
 use GaletteAuto\Auto;
@@ -212,6 +214,8 @@ class Vehicles
                 $history->load((int)$vehicle->getId());
             }
 
+            $vehicle->storeDynamicFields();
+
             if ($transaction) {
                 $this->zdb->commit();
             }
@@ -277,6 +281,14 @@ class Vehicles
             $delete = $this->zdb->delete(AUTO_PREFIX . History::TABLE);
             $delete->where->in(Auto::PK, $ids);
             $this->zdb->execute($delete);
+
+            //names of dynamic files are built from their values
+            $files = File::getStoredFiles($this->zdb, Auto::DYNAMIC_FORM, $ids);
+            $delete = $this->zdb->delete(DynamicFieldsHandle::TABLE);
+            $delete->where(['field_form' => Auto::DYNAMIC_FORM]);
+            $delete->where->in('item_id', $ids);
+            $this->zdb->execute($delete);
+            $this->zdb->afterCommit(fn() => File::removeFiles($files));
 
             $delete = $this->zdb->delete(AUTO_PREFIX . Auto::TABLE);
             $delete->where->in(Auto::PK, $ids);

@@ -97,6 +97,18 @@ class Fixtures extends GaletteTestCase
         $mopeds = $this->zdb->execute($select)->toArray();
         $this->assertCount(3, $mopeds);
         $this->assertSame([null], array_unique(array_column($mopeds, \GaletteAuto\Body::PK)));
+        //frame number is for two-wheelers, technical inspection is not for mopeds
+        $names = $moped->getDynamicFieldsNames();
+        $this->assertCount(6, $names);
+        $this->assertTrue($moped->isRequired((string)array_search('Numéro de cadre', $names, strict: true)));
+        $this->assertTrue($moped->isHidden((string)array_search('Prochain contrôle technique', $names, strict: true)));
+        $select = $this->zdb->select(\Galette\Entity\DynamicFieldsHandle::TABLE, 'v')
+            ->join(['f' => PREFIX_DB . \Galette\DynamicFields\DynamicField::TABLE], 'f.field_id = v.field_id', ['field_name'])
+            ->where(['v.field_form' => \GaletteAuto\Auto::DYNAMIC_FORM, 'v.item_id' => (int)$mopeds[0][\GaletteAuto\Auto::PK]]);
+        $stored = array_count_values(array_column($this->zdb->execute($select)->toArray(), 'field_name'));
+        $this->assertSame(1, $stored['Numéro de cadre']);
+        $this->assertSame(3, $stored['Travaux effectués']);
+        $this->assertArrayNotHasKey('Prochain contrôle technique', $stored);
         //existing value is reused
         $select = $this->zdb->select(AUTO_PREFIX . \GaletteAuto\Color::TABLE)->where(['color' => 'Rouge']);
         $this->assertSame(1, $this->zdb->execute($select)->count());
@@ -127,6 +139,10 @@ class Fixtures extends GaletteTestCase
         $this->assertSame(0, $this->countRows(\GaletteAuto\Brand::TABLE));
         $this->assertSame(0, $this->countRows(\GaletteAuto\Body::TABLE));
         $this->assertSame(0, $this->countRows(\GaletteAuto\VehicleType::TABLE));
+        foreach ([\Galette\DynamicFields\DynamicField::TABLE, \Galette\Entity\DynamicFieldsHandle::TABLE] as $table) {
+            $select = $this->zdb->select($table)->where(['field_form' => \GaletteAuto\Auto::DYNAMIC_FORM]);
+            $this->assertCount(0, $this->zdb->execute($select));
+        }
         //color that existed before seeding is gone as well: nothing tells it from a fixture one
         $this->assertSame($colors - 1, $this->countRows(\GaletteAuto\Color::TABLE));
     }

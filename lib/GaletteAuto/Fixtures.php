@@ -13,6 +13,7 @@ namespace GaletteAuto;
 use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins\FixturesContext;
 use Galette\Core\Plugins\FixturesProviderInterface;
+use Galette\DynamicFields\DynamicField;
 use Galette\Entity\Adherent;
 use GaletteAuto\Repository\Vehicles;
 use RuntimeException;
@@ -101,6 +102,36 @@ class Fixtures implements FixturesProviderInterface
             'finition' => VehicleType::HIDDEN,
             'seats' => VehicleType::HIDDEN,
             'horsepower' => VehicleType::HIDDEN,
+        ],
+    ];
+
+    /**
+     * Dynamic fields of vehicles, and the modes types give them; optional when not listed
+     *
+     * @var array<string, array{type: int, values?: list<string>, repeat?: int, modes?: array<string, int>}>
+     */
+    private const array DYNAMIC_FIELDS = [
+        'Utilisation' => [
+            'type' => DynamicField::CHOICE,
+            'values' => ['Quotidienne', 'Loisir', 'Collection', 'Compétition'],
+        ],
+        'Numéro de cadre' => [
+            'type' => DynamicField::LINE,
+            'modes' => [
+                'Voiture' => VehicleType::HIDDEN,
+                'Moto' => VehicleType::REQUIRED,
+                'Mobylette' => VehicleType::REQUIRED,
+            ],
+        ],
+        'Prochain contrôle technique' => [
+            'type' => DynamicField::DATE,
+            'modes' => ['Voiture' => VehicleType::REQUIRED, 'Mobylette' => VehicleType::HIDDEN],
+        ],
+        'Véhicule restauré' => ['type' => DynamicField::BOOLEAN],
+        'Travaux effectués' => ['type' => DynamicField::LINE, 'repeat' => 0],
+        'Carte grise' => [
+            'type' => DynamicField::FILE,
+            'modes' => ['Mobylette' => VehicleType::HIDDEN],
         ],
     ];
 
@@ -235,6 +266,9 @@ class Fixtures implements FixturesProviderInterface
             'years' => 38, 'engine_size' => 49, 'member' => 2],
     ];
 
+    /** @var array<string, int> Dynamic fields identifiers, by name */
+    private array $dynamic_fields = [];
+
     /** @var array<class-string<AbstractObject>, array<string, int>> Reference values identifiers */
     private array $values = [];
     /** @var array<string, int> Models identifiers, by "brand/model" */
@@ -266,9 +300,10 @@ class Fixtures implements FixturesProviderInterface
                 $this->values[$class][$value] = $this->getValueId($context, $class, $value);
             }
         }
+        $this->createDynamicFields($context);
         foreach (self::TYPES_FIELDS as $name => $fields) {
             $type = new VehicleType($zdb, $this->values[VehicleType::class][$name]);
-            $type->setFields($fields);
+            $type->setFields($fields + $this->getDynamicFieldsModes($name));
             $type->store();
         }
         foreach (self::MODELS as $brand => $models) {
@@ -290,7 +325,12 @@ class Fixtures implements FixturesProviderInterface
                 ->modify(sprintf('-%d days', ($position * 47) % 300));
             $vehicle = $this->factory->make(
                 Auto::class,
-                ['plugins' => $context->plugins, 'zdb' => $zdb, 'preferences' => $context->preferences]
+                [
+                    'plugins' => $context->plugins,
+                    'zdb' => $zdb,
+                    'login' => $context->login,
+                    'preferences' => $context->preferences
+                ]
             );
             $post = [
                 'name' => $data['name'],
@@ -313,6 +353,7 @@ class Fixtures implements FixturesProviderInterface
                 'transmission' => $this->getSeededId(Transmission::class, $data['transmission'] ?? null),
                 'owner_id' => (string)$context->getMemberId($data['member']),
             ];
+            $post += $this->getDynamicValues($data, $position);
             if (!$vehicle->check($post, $access)) {
                 throw new RuntimeException(sprintf(
                     'Invalid fixture vehicle %s: %s',
@@ -328,6 +369,104 @@ class Fixtures implements FixturesProviderInterface
         }
 
         return sprintf('Created %d vehicles', count(self::VEHICLES));
+    }
+
+    /**
+     * Create missing dynamic fields
+     *
+     * @param FixturesContext $context Fixtures context
+     */
+    private function createDynamicFields(FixturesContext $context): void
+    {
+        $this->dynamic_fields = $this->findDynamicFields($context);
+        foreach (self::DYNAMIC_FIELDS as $name => $definition) {
+            if (isset($this->dynamic_fields[$name])) {
+                continue;
+            }
+            $field = DynamicField::getFieldType($context->zdb, $definition['type']);
+            $stored = $field->store([
+                'field_name' => $name,
+                'field_perm' => DynamicField::USER_WRITE,
+                'form_name' => Auto::DYNAMIC_FORM,
+                'field_repeat' => $definition['repeat'] ?? 1,
+                'fixed_values' => implode("\n", $definition['values'] ?? []),
+            ]);
+            if (!$stored) {
+                throw new RuntimeException(sprintf(
+                    'Unable to store fixture dynamic field %s: %s',
+                    $name,
+                    implode(', ', $field->getErrors())
+                ));
+            }
+            $this->dynamic_fields[$name] = (int)$field->getId();
+        }
+    }
+
+    /**
+     * Find dynamic fields of fixtures
+     *
+     * @param FixturesContext $context Fixtures context
+     *
+     * @return array<string, int> Identifiers, by name
+     */
+    private function findDynamicFields(FixturesContext $context): array
+    {
+        $select = $context->zdb->select(DynamicField::TABLE)->where([
+            'field_form' => Auto::DYNAMIC_FORM,
+            'field_name' => array_keys(self::DYNAMIC_FIELDS),
+        ]);
+        $fields = [];
+        foreach ($context->zdb->execute($select) as $row) {
+            $fields[(string)$row['field_name']] = (int)$row[DynamicField::PK];
+        }
+        return $fields;
+    }
+
+    /**
+     * Get the modes a vehicle type gives to dynamic fields
+     *
+     * @param string $type Type name
+     *
+     * @return array<string, int>
+     */
+    private function getDynamicFieldsModes(string $type): array
+    {
+        $modes = [];
+        foreach (self::DYNAMIC_FIELDS as $name => $definition) {
+            $modes[VehicleType::DYNAMIC_PREFIX . $this->dynamic_fields[$name]]
+                = $definition['modes'][$type] ?? VehicleType::OPTIONAL;
+        }
+        return $modes;
+    }
+
+    /**
+     * Get dynamic fields values of a vehicle, as posted; the ones its type hides are ignored
+     *
+     * @param Vehicle $data     Vehicle data
+     * @param int     $position Vehicle position
+     *
+     * @return array<string, string>
+     */
+    private function getDynamicValues(array $data, int $position): array
+    {
+        $inspection = (new \Safe\DateTimeImmutable('today'))->modify(sprintf('+%d days', ($position * 37) % 700));
+        $values = [
+            'Utilisation' => [(string)($data['years'] > 30 ? 2 : $position % 2)],
+            'Numéro de cadre' => [sprintf('VG%06d', 104729 * ($position + 1) % 1000000)],
+            'Prochain contrôle technique' => [$inspection->format('Y-m-d')],
+            'Travaux effectués' => $data['years'] > 30 ? ['Réfection du moteur', 'Peinture', 'Pneus neufs'] : ['Révision'],
+        ];
+        if ($data['years'] > 30) {
+            $values['Véhicule restauré'] = ['1'];
+        }
+
+        $post = [];
+        foreach ($values as $name => $occurrences) {
+            foreach ($occurrences as $index => $value) {
+                $post[sprintf('info_field_%d_%d', $this->dynamic_fields[$name], $index + 1)] = $value;
+            }
+        }
+        return $post;
     }
 
     /**
@@ -501,6 +640,9 @@ class Fixtures implements FixturesProviderInterface
         }
         if ($ids !== []) {
             $this->getVehicles($context)->remove($ids);
+        }
+        foreach ($this->findDynamicFields($context) as $name => $id) {
+            DynamicField::getFieldType($zdb, self::DYNAMIC_FIELDS[$name]['type'], $id)->remove();
         }
 
         foreach (self::MODELS as $brand => $models) {
