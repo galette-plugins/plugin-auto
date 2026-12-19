@@ -40,7 +40,6 @@ class Routes extends GaletteRoutingTestCase
 
         $expected = [
             'ajaxModels',
-            'autoPreferences',
             'batch-vehicleslist',
             'bodiesList',
             'brandsList',
@@ -72,8 +71,8 @@ class Routes extends GaletteRoutingTestCase
             'removeVehicle',
             'removeVehicles',
             'statesList',
-            'storeAutoPreferences',
             'transmissionsList',
+            'typesList',
             'vehicleAdd',
             'vehicleEdit',
             'vehicleHistory',

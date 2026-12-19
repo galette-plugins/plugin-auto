@@ -42,6 +42,7 @@ return new PluginDefinition(
         'removeModel'       => 'auto:configure',
         'removeModels'      => 'auto:configure',
         'doRemoveModel'     => 'auto:configure',
+        'typesList'         => 'auto:configure',
         'brandsList'        => 'auto:configure',
         'colorsList'        => 'auto:configure',
         'statesList'        => 'auto:configure',
@@ -55,9 +56,7 @@ return new PluginDefinition(
         'propertyShow'      => 'auto:configure',
         'propertyFilter'    => 'auto:configure',
         'removeProperty'    => 'auto:configure',
-        'doRemoveProperty'  => 'auto:configure',
-        'autoPreferences'   => 'admin',
-        'storeAutoPreferences' => 'admin'
+        'doRemoveProperty'  => 'auto:configure'
     ],
-    dbver: 1.2
+    dbver: 1.3
 );
