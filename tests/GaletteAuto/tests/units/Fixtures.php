@@ -45,6 +45,16 @@ class Fixtures extends GaletteTestCase
     }
 
     /**
+     * Get stored vehicles photos
+     *
+     * @return list<string>
+     */
+    private function getStoredPhotos(): array
+    {
+        return \Safe\glob(GALETTE_PHOTOS_PATH . '/auto_photos/*.jpg');
+    }
+
+    /**
      * Test seeding and cleaning fixtures
      */
     public function testFixtures(): void
@@ -69,8 +79,8 @@ class Fixtures extends GaletteTestCase
         );
 
         $fixtures = $this->container->make(\GaletteAuto\Fixtures::class);
-        $this->assertSame('Created 15 vehicles', $fixtures->seedFixtures($context));
-        $this->assertSame(15, $this->countRows(\GaletteAuto\Auto::TABLE));
+        $this->assertSame('Created 22 vehicles', $fixtures->seedFixtures($context));
+        $this->assertSame(22, $this->countRows(\GaletteAuto\Auto::TABLE));
         //existing value is reused
         $select = $this->zdb->select(AUTO_PREFIX . \GaletteAuto\Color::TABLE)->where(['color' => 'Rouge']);
         $this->assertSame(1, $this->zdb->execute($select)->count());
@@ -82,13 +92,19 @@ class Fixtures extends GaletteTestCase
             $this->assertLessThan($today, $row['car_creation_date']);
         }
 
-        //one history entry per vehicle, and a former owner for one of them
-        $this->assertSame(16, $this->countRows(\GaletteAuto\History::TABLE));
+        //one history entry per vehicle, and a former owner for two of them
+        $this->assertSame(24, $this->countRows(\GaletteAuto\History::TABLE));
         $select = $this->zdb->select(AUTO_PREFIX . \GaletteAuto\History::TABLE);
         $select->where->lessThan('history_date', $today);
-        $this->assertSame(16, $this->zdb->execute($select)->count());
+        $this->assertSame(24, $this->zdb->execute($select)->count());
+
+        //some of them have a photo, shipped ones are still there
+        $photos = \Safe\glob(dirname(__DIR__, 4) . '/fixtures/photos/*.jpg');
+        $this->assertCount(9, $photos);
+        $this->assertCount(9, $this->getStoredPhotos());
 
         $fixtures->cleanFixtures($context);
+        $this->assertSame([], $this->getStoredPhotos());
         $this->assertSame(0, $this->countRows(\GaletteAuto\Auto::TABLE));
         $this->assertSame(0, $this->countRows(\GaletteAuto\History::TABLE));
         $this->assertSame(0, $this->countRows(\GaletteAuto\Model::TABLE));

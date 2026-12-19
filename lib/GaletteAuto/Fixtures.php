@@ -16,6 +16,12 @@ use Galette\Core\Plugins\FixturesProviderInterface;
 use Galette\Entity\Adherent;
 use GaletteAuto\Repository\Vehicles;
 use RuntimeException;
+use Slim\Psr7\UploadedFile;
+
+use function Safe\copy;
+use function Safe\filesize;
+use function Safe\tempnam;
+use function Safe\unlink;
 
 /**
  * Sample vehicles for fixture members, run by galette:seed-fixtures
@@ -43,15 +49,16 @@ use RuntimeException;
  *     horsepower: int,
  *     member: int,
  *     comment?: string,
- *     previous_member?: int
+ *     previous_member?: int,
+ *     photo?: string
  * }
  */
 class Fixtures implements FixturesProviderInterface
 {
     /** @var array<class-string<AbstractObject>, list<string>> Reference values */
     private const array VALUES = [
-        Body::class => ['Berline', 'Break', 'Citadine', 'SUV', 'Monospace', 'Utilitaire', 'Cabriolet'],
-        Color::class => ['Blanc', 'Noir', 'Gris métallisé', 'Bleu nuit', 'Rouge', 'Vert anglais', 'Jaune'],
+        Body::class => ['Berline', 'Break', 'Citadine', 'SUV', 'Monospace', 'Utilitaire', 'Cabriolet', 'Coupé'],
+        Color::class => ['Blanc', 'Noir', 'Gris métallisé', 'Bleu nuit', 'Rouge', 'Vert anglais', 'Jaune', 'Crème', 'Bleu ciel'],
         Finition::class => ['Standard', 'Confort', 'Sport', 'Luxe'],
         State::class => ['Neuf', 'Très bon état', 'Bon état', 'À restaurer'],
         Transmission::class => ['Manuelle', 'Automatique'],
@@ -60,11 +67,16 @@ class Fixtures implements FixturesProviderInterface
     /** @var array<string, list<string>> Models, by brand */
     private const array MODELS = [
         'Renault' => ['Clio', 'Mégane', 'Zoé', 'Kangoo', '4L'],
-        'Peugeot' => ['208', '308', '3008', 'Partner'],
+        'Peugeot' => ['208', '308', '3008', 'Partner', '404'],
         'Citroën' => ['C3', 'Berlingo', '2CV'],
-        'Volkswagen' => ['Golf', 'Polo', 'Combi'],
+        'Volkswagen' => ['Golf', 'Polo', 'Combi', 'Coccinelle'],
         'Toyota' => ['Yaris', 'Prius'],
         'Tesla' => ['Model 3'],
+        'Fiat' => ['500'],
+        'Mini' => ['Cooper'],
+        'Lancia' => ['Delta HF Integrale'],
+        'Audi' => ['quattro'],
+        'Subaru' => ['Impreza WRC'],
     ];
 
     /** @var list<Vehicle> Vehicles; years since first registration, member by position */
@@ -78,10 +90,10 @@ class Fixtures implements FixturesProviderInterface
             'state' => 'Très bon état', 'transmission' => 'Automatique', 'years' => 4, 'mileage' => 61200,
             'seats' => 5, 'horsepower' => 7, 'member' => 1],
         ['name' => 'Deuche', 'registration' => 'FX-003-AC', 'brand' => 'Citroën', 'model' => '2CV',
-            'fuel' => Auto::FUEL_PETROL, 'color' => 'Jaune', 'body' => 'Berline', 'finition' => 'Standard',
-            'state' => 'À restaurer', 'transmission' => 'Manuelle', 'years' => 48, 'mileage' => 231000, 'seats' => 4,
-            'horsepower' => 2, 'member' => 2, 'comment' => 'Capote à changer avant la sortie de printemps.',
-            'previous_member' => 5],
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Crème', 'body' => 'Berline', 'finition' => 'Standard',
+            'state' => 'Très bon état', 'transmission' => 'Manuelle', 'years' => 48, 'mileage' => 231000, 'seats' => 4,
+            'horsepower' => 2, 'member' => 2, 'comment' => 'Capote changée avant la sortie de printemps.',
+            'previous_member' => 5, 'photo' => 'citroen-2cv.jpg'],
         ['name' => 'Électron', 'registration' => 'FX-004-AD', 'brand' => 'Renault', 'model' => 'Zoé',
             'fuel' => Auto::FUEL_ELECTRICITY, 'color' => 'Blanc', 'body' => 'Citadine', 'finition' => 'Confort',
             'state' => 'Très bon état', 'transmission' => 'Automatique', 'years' => 3, 'mileage' => 38900,
@@ -103,9 +115,9 @@ class Fixtures implements FixturesProviderInterface
             'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 11, 'mileage' => 198200, 'seats' => 2,
             'horsepower' => 6, 'member' => 8, 'comment' => 'Prêtée pour les déménagements de matériel.'],
         ['name' => 'Quatrelle', 'registration' => 'FX-009-AJ', 'brand' => 'Renault', 'model' => '4L',
-            'fuel' => Auto::FUEL_PETROL, 'color' => 'Bleu nuit', 'body' => 'Citadine', 'finition' => 'Standard',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Jaune', 'body' => 'Citadine', 'finition' => 'Standard',
             'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 41, 'mileage' => 154000, 'seats' => 4,
-            'horsepower' => 4, 'member' => 10, 'previous_member' => 0],
+            'horsepower' => 4, 'member' => 10, 'previous_member' => 0, 'photo' => 'renault-4.jpg'],
         ['name' => 'Fusée', 'registration' => 'FX-010-AK', 'brand' => 'Tesla', 'model' => 'Model 3',
             'fuel' => Auto::FUEL_ELECTRICITY, 'color' => 'Noir', 'body' => 'Berline', 'finition' => 'Luxe',
             'state' => 'Neuf', 'transmission' => 'Automatique', 'years' => 1, 'mileage' => 8200, 'seats' => 5,
@@ -130,6 +142,36 @@ class Fixtures implements FixturesProviderInterface
             'fuel' => Auto::FUEL_PETROL, 'color' => 'Jaune', 'body' => 'Cabriolet', 'finition' => 'Sport',
             'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 6, 'mileage' => 73100, 'seats' => 4,
             'horsepower' => 5, 'member' => 18],
+        ['name' => 'Grand Tourisme', 'registration' => 'FX-021-AW', 'brand' => 'Peugeot', 'model' => '404',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Bleu ciel', 'body' => 'Cabriolet', 'finition' => 'Luxe',
+            'state' => 'Très bon état', 'transmission' => 'Manuelle', 'years' => 61, 'mileage' => 143500, 'seats' => 4,
+            'horsepower' => 9, 'member' => 5, 'photo' => 'peugeot-404.jpg'],
+        ['name' => 'La cox', 'registration' => 'FX-022-AX', 'brand' => 'Volkswagen', 'model' => 'Coccinelle',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Blanc', 'body' => 'Berline', 'finition' => 'Standard',
+            'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 60, 'mileage' => 156000, 'seats' => 4,
+            'horsepower' => 7, 'member' => 9, 'photo' => 'volkswagen-beetle.jpg'],
+        ['name' => 'Pot de yaourt', 'registration' => 'FX-023-AY', 'brand' => 'Fiat', 'model' => '500',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Rouge', 'body' => 'Citadine', 'finition' => 'Standard',
+            'state' => 'Très bon état', 'transmission' => 'Manuelle', 'years' => 56, 'mileage' => 61300, 'seats' => 4,
+            'horsepower' => 3, 'member' => 14, 'comment' => 'Restaurée par son ancien propriétaire.',
+            'previous_member' => 3, 'photo' => 'fiat-500.jpg'],
+        ['name' => 'La british', 'registration' => 'FX-024-AZ', 'brand' => 'Mini', 'model' => 'Cooper',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Vert anglais', 'body' => 'Citadine', 'finition' => 'Sport',
+            'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 59, 'mileage' => 97800, 'seats' => 4,
+            'horsepower' => 6, 'member' => 17, 'photo' => 'mini-cooper.jpg'],
+        ['name' => 'Sanremo', 'registration' => 'FX-025-BA', 'brand' => 'Lancia', 'model' => 'Delta HF Integrale',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Blanc', 'body' => 'Berline', 'finition' => 'Sport',
+            'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 38, 'mileage' => 48700, 'seats' => 2,
+            'horsepower' => 11, 'member' => 19, 'comment' => 'Engagée en rallye historique.',
+            'photo' => 'lancia-delta.jpg'],
+        ['name' => 'Groupe B', 'registration' => 'FX-026-BB', 'brand' => 'Audi', 'model' => 'quattro',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Blanc', 'body' => 'Coupé', 'finition' => 'Sport',
+            'state' => 'Très bon état', 'transmission' => 'Manuelle', 'years' => 43, 'mileage' => 39200, 'seats' => 2,
+            'horsepower' => 12, 'member' => 20, 'photo' => 'audi-quattro.jpg'],
+        ['name' => 'Safari', 'registration' => 'FX-027-BC', 'brand' => 'Subaru', 'model' => 'Impreza WRC',
+            'fuel' => Auto::FUEL_PETROL, 'color' => 'Bleu nuit', 'body' => 'Coupé', 'finition' => 'Sport',
+            'state' => 'Bon état', 'transmission' => 'Manuelle', 'years' => 27, 'mileage' => 27400, 'seats' => 2,
+            'horsepower' => 11, 'member' => 21, 'photo' => 'subaru-impreza.jpg'],
     ];
 
     /** @var array<class-string<AbstractObject>, array<string, int>> Reference values identifiers */
@@ -212,6 +254,9 @@ class Fixtures implements FixturesProviderInterface
             }
             $vehicles->store($vehicle);
             $this->backdate(context: $context, vehicle: $vehicle, data: $data, position: $position);
+            if (isset($data['photo'])) {
+                $this->storePhoto(context: $context, vehicle: $vehicle, photo: $data['photo']);
+            }
         }
 
         return sprintf('Created %d vehicles', count(self::VEHICLES));
@@ -252,6 +297,43 @@ class Fixtures implements FixturesProviderInterface
                 State::PK => $this->values[State::class]['Très bon état'],
             ]);
             $zdb->execute($insert);
+        }
+    }
+
+    /**
+     * Store the photo of a vehicle
+     *
+     * @param FixturesContext $context Fixtures context
+     * @param Auto            $vehicle Stored vehicle
+     * @param string          $photo   File name, see fixtures/photos/README.md
+     */
+    private function storePhoto(FixturesContext $context, Auto $vehicle, string $photo): void
+    {
+        //storing moves the file: work on a copy
+        $file = tempnam(sys_get_temp_dir(), 'galette_auto');
+        try {
+            copy(__DIR__ . '/../../fixtures/photos/' . $photo, $file);
+            $picture = new Picture($context->plugins, (int)$vehicle->getId());
+            $result = $picture->storeFile(
+                new UploadedFile(
+                    fileNameOrStream: $file,
+                    name: $photo,
+                    type: 'image/jpeg',
+                    size: filesize($file),
+                    error: UPLOAD_ERR_OK
+                )
+            );
+            if ($result !== true) {
+                throw new RuntimeException(sprintf(
+                    'Unable to store fixture photo %s: %s',
+                    $photo,
+                    $picture->getErrorMessage((int)$result)
+                ));
+            }
+        } finally {
+            if (file_exists($file)) {
+                unlink($file);
+            }
         }
     }
 
