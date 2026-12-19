@@ -64,10 +64,10 @@ Avant la version 2.3.0, les champs requis étaient déclarés dans un fichier
 valeurs sont importées une seule fois, puis le fichier n'est plus lu : vous
 pouvez le supprimer.
 
-## Photo credits
+## Crédits photos
 
-The cars of the screenshots come from Wikimedia Commons. Photos have been
-resized, and number plates blurred:
+Les voitures des captures d'écran viennent de Wikimedia Commons. Les photos ont
+été réduites, et les plaques d'immatriculation floutées :
 
 * [Citroën
   2CV](https://commons.wikimedia.org/wiki/File:Citroen_2CV_Stormont.jpg),
@@ -76,7 +76,7 @@ resized, and number plates blurred:
   404](https://commons.wikimedia.org/wiki/File:Peugeot_404_Cabriolet_outside_fish_restaurant.jpg),
   Charles01, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 * [Volkswagen
-  Beetle](https://commons.wikimedia.org/wiki/File:Volkswagen_Beetle_1200_%281965%29.jpg),
+  Coccinelle](https://commons.wikimedia.org/wiki/File:Volkswagen_Beetle_1200_%281965%29.jpg),
   SG2012, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 * [Fiat 500](https://commons.wikimedia.org/wiki/File:Fiat_nuova_500_02.JPG), Ad
   Meskens, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
