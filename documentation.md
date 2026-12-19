@@ -42,12 +42,6 @@ There is no particular setup required, you can just enter data in the database.
 
 ## Configure required fields
 
-When adding a new vehicle in database, there are several fields that are required, but that may not fit your needs. In such case, you can define your own required fields: just create a `local_auto_required.inc.php` file in your Galette `config` directory and declare an array of the fields you want to require. As example, if you just want to require name and model for a car, you will need:
+When adding a new vehicle in database, there are several fields that are required, but that may not fit your needs. Administrators choose them from the `Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body, transmission and finition are always required.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Before version 2.3.0, required fields were declared in a `local_auto_required.inc.php` file, in your Galette `config` directory. Its values are imported once, then the file is no longer read: you can remove it.
