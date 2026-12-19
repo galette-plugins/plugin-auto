@@ -43,7 +43,7 @@ restaurée, et vendue à un autre adhérent](images/home/history.png)
   du propriétaire n'apparaît que s'il figure dans la liste publique des
   adhérents.
 
-![La page publique du club : six véhicules, dont un sans le nom de son
+![La page publique du club : neuf véhicules, dont un sans le nom de son
 propriétaire](images/home/public.png)
 
 ## Qui fait quoi ?
