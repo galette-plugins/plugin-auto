@@ -43,8 +43,8 @@ restaurée, et vendue à un autre adhérent](images/home/history.png)
   Le nom du propriétaire n'apparaît que s'il figure dans la liste publique des
   adhérents.
 
-![The public page of the club: nine vehicles, one of them without the name of
-its owner](images/home/public.png)
+![La page publique du club : neuf véhicules, dont un sans le nom de son
+propriétaire](images/home/public.png)
 
 ## Qui fait quoi ?
 
