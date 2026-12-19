@@ -18,6 +18,7 @@ use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\Plugins\DashboardProviderInterface;
 use Galette\Core\Plugins\InstallableInterface;
+use Galette\Core\Plugins\InstallInitInterface;
 use Galette\Core\Plugins\MemberActionProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PermissionsProviderInterface;
@@ -38,6 +39,7 @@ class PluginGaletteAuto extends GalettePlugin implements
     DashboardProviderInterface,
     MemberActionProviderInterface,
     InstallableInterface,
+    InstallInitInterface,
     PublicPagesProviderInterface,
     PermissionsProviderInterface
 {
@@ -311,6 +313,35 @@ class PluginGaletteAuto extends GalettePlugin implements
             && $this->zdb->tableExists(AUTO_PREFIX . State::TABLE)
             && $this->zdb->tableExists(AUTO_PREFIX . Transmission::TABLE)
         ;
+    }
+
+    /**
+     * Create default vehicle types, in the language of the user installing the plugin
+     *
+     * @param Db $zdb Database instance
+     */
+    public function installInit(Db $zdb): void
+    {
+        $types = [
+            _T('Car', 'auto') => [
+                'name' => VehicleType::REQUIRED,
+                'registration' => VehicleType::REQUIRED,
+            ],
+            _T('Motorbike', 'auto') => [
+                'name' => VehicleType::REQUIRED,
+                'registration' => VehicleType::REQUIRED,
+                'body' => VehicleType::HIDDEN,
+                'finition' => VehicleType::HIDDEN,
+                'seats' => VehicleType::HIDDEN,
+            ],
+        ];
+
+        foreach ($types as $name => $fields) {
+            $type = new VehicleType($zdb);
+            $type->setValue((string)$name);
+            $type->setFields($fields);
+            $type->store(new: true);
+        }
     }
 
     /**
