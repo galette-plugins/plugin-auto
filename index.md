@@ -30,7 +30,7 @@ their technical details, and everything that has changed since the first day.
 * **You choose who sees it** Everyone, members only, or the team only.
 * **Privacy first** Registration numbers are never shown there. Owners are named only when they appear in the public members list.
 
-![The public page of the club: six vehicles, one of them without the name of its owner](images/home/public.png)
+![The public page of the club: nine vehicles, one of them without the name of its owner](images/home/public.png)
 
 ## Who does what?
 
