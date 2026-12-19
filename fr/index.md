@@ -1,38 +1,72 @@
 ---
 title: Galette Auto
-description: Plugin pour gérer des clubs automobiles
+description: Toutes les voitures du club, avec leur propriétaire et leur histoire
 ---
 
-Un plugin [Galette](https://galette.eu) pour gérer des voitures et propriétaires
-pour les clubs automobiles.
+Un registre pour les clubs automobiles : les véhicules de vos adhérents, leurs
+photos, leurs caractéristiques, et tout ce qui a changé depuis le premier jour.
 
-Ce plugin fournit une gestion de véhicules pour des clubs automobiles, vous
-pouvez gérer :
+![Les véhicules d'un club de voitures anciennes : photo, propriétaire, marque,
+modèle, année et moteur](images/home/vehicles.png)
 
-* des véhicules (propriétaires, informations diverses, photo, etc),
-* l'historique des modifications des véhicules (propriétaire, couleur, ...)
-* marques,
-* modèles,
-* types de transmission,
-* types de carrosseries,
-* couleurs,
-* finitions,
-* états.
+## Une fiche par véhicule
 
-* [documentation](documentation.html)
-* [bogues et
-  fonctionnalités](https://bugs.galette.eu/projects/galette-plugin-auto)
-* [code source](https://github.com/galette-plugins/plugin-auto)
-* listes de diffusion :
-  [utilisateurs](https://lists.mailman3.com/postorius/lists/galette-users.mailman3.com/),
-  [développeurs](https://lists.mailman3.com/postorius/lists/galette-devel.mailman3.com/)
+* **Tout ce qui compte** Marque, modèle, dates, kilométrage, moteur, numéro de
+  châssis, carburant, et une photo.
+* **Des listes à vous** Marques, modèles, couleurs, états : vous décidez de ce
+  qu'on peut choisir.
+* **Juste ce qu'il faut** Vous choisissez les informations obligatoires, et
+  celles qui peuvent attendre.
 
-Pour l'utiliser, vous avez besoin d'une Galette assez récente — la version
-requise est affichée en haut de cette page — et le plugin lui-même, soit par :
+![La fiche d'une Fiat 500 rouge : sa photo, son propriétaire, sa couleur, son
+état et son immatriculation](images/home/vehicle.png)
 
-* le télécharger à l'aide des boutons en haut de la page,
-* ou utiliser le [code source depuis le
-  dépôt](https://github.com/galette-plugins/plugin-auto), ce qui demandes
-  quelques compétences techniques.
+## Son histoire n'est pas perdue
 
-Voir la [documentation](documentation.html) pour les étapes d'installation.
+* **De la sortie de grange à la restauration** Chaque changement d'état ou de
+  couleur est conservé, avec sa date.
+* **D'un propriétaire à l'autre** La voiture est vendue à un autre adhérent ?
+  Changez le propriétaire, la fiche suit.
+* **Facile à retrouver** Un bouton affiche tout l'historique, au propriétaire
+  aussi.
+
+![L'historique de la Fiat 500 : à restaurer, en restauration, puis rouge et
+restaurée, et vendue à un autre adhérent](images/home/history.png)
+
+## Montrez la collection
+
+* **Une page pour les visiteurs** Les photos, les modèles et les moteurs, sans
+  compte si vous le souhaitez.
+* **Vous choisissez qui la voit** Tout le monde, les adhérents, ou seulement
+  l'équipe.
+* **Respect de la vie privée** Les immatriculations n'y sont jamais affichées. Le nom
+  du propriétaire n'apparaît que s'il figure dans la liste publique des
+  adhérents.
+
+![La page publique du club : six véhicules, dont un sans le nom de son
+propriétaire](images/home/public.png)
+
+## Qui fait quoi ?
+
+### Les adhérents
+
+Ils ajoutent leurs voitures, avec la photo, depuis leur compte. Ils ne modifient
+que les leurs.
+
+### Les responsables de groupe
+
+Ils s'occupent des voitures des adhérents de leurs groupes, et ajoutent les
+modèles manquants.
+
+### Le bureau
+
+Il gère tous les véhicules, et les listes de marques, de couleurs et d'états.
+
+## Prêt à ouvrir le garage ?
+
+Le plugin est né avec l'aide du [Club 404](https://www.leclub404.com/) et du
+[club Fiat 500](http://www.club500.fr/). Il est libre et gratuit, et maintenu
+par l'équipe Galette.
+
+**[Lire la documentation](documentation.html)** [Poser une
+question](https://github.com/galette-plugins/plugin-auto/issues)
