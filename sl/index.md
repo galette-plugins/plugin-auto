@@ -40,8 +40,8 @@ restored, and sold to another member](images/home/history.png)
 * **Privacy first** Registration numbers are never shown there. Owners are named
   only when they appear in the public members list.
 
-![The public page of the club: six vehicles, one of them without the name of its
-owner](images/home/public.png)
+![The public page of the club: nine vehicles, one of them without the name of
+its owner](images/home/public.png)
 
 ## Who does what?
 
