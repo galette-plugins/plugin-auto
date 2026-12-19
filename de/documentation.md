@@ -52,17 +52,11 @@ Datenbank eingeben.
 
 ## Benötigte Felder konfigurieren
 
-Beim Hinzufügen eines neuen Fahrzeugs in der Datenbank gibt es mehrere Felder,
-die benötigt werden, die jedoch nicht Ihren Bedürfnissen entsprechen. In diesem
-Fall können Sie Ihre eigenen benötigten Felder definieren: Erstellen Sie einfach
-ein `local_auto_required.inc.php` in Ihrem Galette `config`-Verzeichnis und
-deklarieren Sie ein Array der Felder, die Sie benötigen. Wenn Sie beispielsweise
-nur Name und Modell für ein Auto benötigen möchten, benötigen Sie:
+When adding a new vehicle in database, there are several fields that are
+required, but that may not fit your needs. Administrators choose them from the
+`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
+transmission and finition are always required.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Before version 2.3.0, required fields were declared in a
+`local_auto_required.inc.php` file, in your Galette `config` directory. Its
+values are imported once, then the file is no longer read: you can remove it.

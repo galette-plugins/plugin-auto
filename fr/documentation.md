@@ -55,9 +55,9 @@ base.
 
 Lors de l'ajout d'un nouveau véhicule en base, plusieurs champs sont requis,
 mais cela peut ne pas correspondre à vos besoins. Les administrateurs les
-choisissent depuis l'entrée `Préférences` du menu `Voitures`. Les modèle, marque,
-dates, couleur, état, carrosserie, transmission et finition sont toujours
-obligatoires.
+choisissent depuis l'entrée `Préférences` du menu `Voitures`. Les modèle,
+marque, dates, couleur, état, carrosserie, transmission et finition sont
+toujours obligatoires.
 
 Avant la version 2.3.0, les champs requis étaient déclarés dans un fichier
 `local_auto_required.inc.php`, dans le dossier `config` de votre Galette. Ses
