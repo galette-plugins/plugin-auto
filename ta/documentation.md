@@ -52,17 +52,11 @@ $ tar xjvf galette-plugin-auto-{version}.tar.bz2
 
 ## தேவையான புலங்களை உள்ளமைக்கவும்
 
-தரவுத்தளத்தில் புதிய வாகனத்தைச் சேர்க்கும் போது, பல துறைகள் தேவைப்படும், ஆனால்
-அது உங்கள் தேவைகளுக்குப் பொருந்தாமல் போகலாம். இதுபோன்ற சந்தர்ப்பங்களில்,
-உங்களுக்குத் தேவையான புலங்களை நீங்கள் வரையறுக்கலாம்: உங்கள் Galette `config`
-கோப்பகத்தில் `local_auto_required.inc.php` கோப்பை உருவாக்கி, உங்களுக்குத்
-தேவைப்படும் புலங்களின் வரிசையை அறிவிக்கவும். உதாரணமாக, நீங்கள் ஒரு காருக்கு
-பெயர் மற்றும் மாதிரி தேவை என்றால், உங்களுக்கு இது தேவைப்படும்:
+When adding a new vehicle in database, there are several fields that are
+required, but that may not fit your needs. Administrators choose them from the
+`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
+transmission and finition are always required.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Before version 2.3.0, required fields were declared in a
+`local_auto_required.inc.php` file, in your Galette `config` directory. Its
+values are imported once, then the file is no longer read: you can remove it.

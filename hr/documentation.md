@@ -49,15 +49,11 @@ Nisu potrebne posebne postavke; možete odmah unositi podatke u bazu.
 
 ## Podešavanje obveznih polja
 
-Pri dodavanju vozila neka su polja obvezna, što možda ne odgovara vašim
-potrebama. Možete zadati vlastita obvezna polja: u Galetteovoj mapi `config`
-izradite datoteku `local_auto_required.inc.php` i definirajte niz željenih
-polja. Ako želite da obvezni budu samo naziv i model, unesite:
+When adding a new vehicle in database, there are several fields that are
+required, but that may not fit your needs. Administrators choose them from the
+`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
+transmission and finition are always required.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Before version 2.3.0, required fields were declared in a
+`local_auto_required.inc.php` file, in your Galette `config` directory. Its
+values are imported once, then the file is no longer read: you can remove it.

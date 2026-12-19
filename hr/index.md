@@ -1,38 +1,68 @@
 ---
 title: Galette Auto
-description: Dodatak za upravljanje automobilskim klubovima
+description: Every car of the club, with its owner and its story
 ---
 
-Dodatak za [Galette](https://galette.eu) za upravljanje vozilima i njihovim
-vlasnicima u automobilskim klubovima.
+A register for automobile clubs: the vehicles of your members, their photos,
+their technical details, and everything that has changed since the first day.
 
-Dodatak omogućuje automobilskim klubovima upravljanje:
+![The vehicles of a classic car club: photo, owner, brand, model, year and
+engine](images/home/vehicles.png)
 
-* vozilima (vlasnik, razni podaci, fotografija i slično),
-* poviješću izmjena vozila (vlasnik, boja i slično),
-* markama,
-* modelima,
-* vrstama mjenjača,
-* vrstama karoserije,
-* bojama,
-* paketima opreme,
-* stanjima vozila.
+## A record for each vehicle
 
-* [dokumentacija](documentation.html)
-* [pogreške i nove
-  funkcije](https://bugs.galette.eu/projects/galette-plugin-auto)
-* [izvorni kod](https://github.com/galette-plugins/plugin-auto)
-* popisi za e-poštu:
-  [korisnici](https://lists.mailman3.com/postorius/lists/galette-users.mailman3.com/),
-  [razvojni
-  tim](https://lists.mailman3.com/postorius/lists/galette-devel.mailman3.com/)
+* **All that matters** Brand, model, dates, mileage, engine, chassis number,
+  fuel, and a photo.
+* **Lists that are yours** Brands, models, colours, states: you decide what can
+  be chosen.
+* **As much as you need** You choose which details are required, and which can
+  wait.
 
-Potrebna je dovoljno nova verzija Galettea; tražena verzija navedena je na vrhu
-stranice. Sam dodatak možete nabaviti:
+![The record of a red Fiat 500: its photo, owner, colour, state and registration
+number](images/home/vehicle.png)
 
-* preuzimanjem putem gumba na vrhu stranice,
-* ili uporabom [izvornog koda iz
-  repozitorija](https://github.com/galette-plugins/plugin-auto), za što je
-  potrebno tehničko znanje.
+## Its story is not lost
 
-Upute za instalaciju potražite u [dokumentaciji](documentation.html).
+* **From barn find to restored** Each change of state or colour is kept, with
+  its date.
+* **From one owner to the next** The car is sold to another member? Change the
+  owner, the record follows.
+* **Easy to look up** One button shows the whole history, to the owner too.
+
+![The history of the Fiat 500: to restore, being restored, then red and
+restored, and sold to another member](images/home/history.png)
+
+## Show the collection
+
+* **A page for visitors** Photos, models and engines, without an account if you
+  wish.
+* **You choose who sees it** Everyone, members only, or the team only.
+* **Privacy first** Registration numbers are never shown there. Owners are named
+  only when they appear in the public members list.
+
+![The public page of the club: six vehicles, one of them without the name of its
+owner](images/home/public.png)
+
+## Who does what?
+
+### Members
+
+They add their own cars, with the photo, from their account. They only change
+their own.
+
+### Group managers
+
+They look after the cars of the members of their groups, and add missing models.
+
+### Staff members
+
+They manage every vehicle, and the lists of brands, colours and states.
+
+## Ready to open the garage?
+
+The plugin was born with the help of [Club 404](https://www.leclub404.com/) and
+of the [Fiat 500 club](http://www.club500.fr/). It is free and open source, and
+maintained by the Galette team.
+
+**[Read the documentation](documentation.html)** [Ask a
+question](https://github.com/galette-plugins/plugin-auto/issues)

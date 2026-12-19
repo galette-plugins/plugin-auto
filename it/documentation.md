@@ -52,16 +52,11 @@ dati nel database.
 
 ## Configura i campi necessari
 
-Quando aggiungi un nuovo veicolo nel database, ci sono diversi campi necessari,
-ma che potrebbero non interessarti. In questi casi, puoi definire i tuoi campi
-personalizzati: crea un file `local_auto_required.inc.php` nella cartella
-`config` di Galette e dichiara un vettore di campi di cui necessiti. Per
-esempio, se hai bisogno solo il nome e il modello di un'auto, avrai bisogno di:
+When adding a new vehicle in database, there are several fields that are
+required, but that may not fit your needs. Administrators choose them from the
+`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
+transmission and finition are always required.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Before version 2.3.0, required fields were declared in a
+`local_auto_required.inc.php` file, in your Galette `config` directory. Its
+values are imported once, then the file is no longer read: you can remove it.

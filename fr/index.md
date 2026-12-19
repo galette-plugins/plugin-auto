@@ -39,14 +39,14 @@ restaurée, et vendue à un autre adhérent](images/home/history.png)
   compte si vous le souhaitez.
 * **Vous choisissez qui la voit** Tout le monde, les adhérents, ou seulement
   l'équipe.
-* **Respect de la vie privée** Les immatriculations n'y sont jamais affichées. Le nom
-  du propriétaire n'apparaît que s'il figure dans la liste publique des
+* **Respect de la vie privée** Les immatriculations n'y sont jamais affichées.
+  Le nom du propriétaire n'apparaît que s'il figure dans la liste publique des
   adhérents.
 
 ![La page publique du club : neuf véhicules, dont un sans le nom de son
 propriétaire](images/home/public.png)
 
-## Qui fait quoi ?
+## Qui fait quoi ?
 
 ### Les adhérents
 
@@ -62,7 +62,7 @@ modèles manquants.
 
 Il gère tous les véhicules, et les listes de marques, de couleurs et d'états.
 
-## Prêt à ouvrir le garage ?
+## Prêt à ouvrir le garage ?
 
 Le plugin est né avec l'aide du [Club 404](https://www.leclub404.com/) et du
 [club Fiat 500](http://www.club500.fr/). Il est libre et gratuit, et maintenu
