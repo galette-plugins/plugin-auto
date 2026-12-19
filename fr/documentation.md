@@ -54,16 +54,12 @@ base.
 ## Configuration des champs requis
 
 Lors de l'ajout d'un nouveau véhicule en base, plusieurs champs sont requis,
-mais cela peut ne pas correspondre à vos besoins. Si tel est le cas, vous pouvez
-définir vos propres champs requis : créez simplement un fichier
-`local_auto_required.inc.php` dans le dossier `config` de votre Galette et
-déclarez-y un tableau des champs que vous voulez requérir. Par exemple, si vous
-souhaitez juste que les nom et modèle soient obligatoires, vous aurez :
+mais cela peut ne pas correspondre à vos besoins. Les administrateurs les
+choisissent depuis l'entrée `Préférences` du menu `Voitures`. Les modèle, marque,
+dates, couleur, état, carrosserie, transmission et finition sont toujours
+obligatoires.
 
-```php
-<?php
-return array(
-     'name'  => 1,
-     'model' => 1
-);
-```
+Avant la version 2.3.0, les champs requis étaient déclarés dans un fichier
+`local_auto_required.inc.php`, dans le dossier `config` de votre Galette. Ses
+valeurs sont importées une seule fois, puis le fichier n'est plus lu : vous
+pouvez le supprimer.
