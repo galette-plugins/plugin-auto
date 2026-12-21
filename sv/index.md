@@ -1,68 +1,67 @@
 ---
 title: Galette Auto
-description: Every car of the club, with its owner and its story
+description: Alla klubbens bilar med ägare och historia
 ---
 
-A register for automobile clubs: the vehicles of your members, their photos,
-their technical details, and everything that has changed since the first day.
+Ett register för bilklubbar: medlemmarnas fordon, bilder, tekniska uppgifter och
+allt som ändrats sedan första dagen.
 
-![The vehicles of a classic car club: photo, owner, brand, model, year and
-engine](images/home/vehicles.png)
+![Veteranbilsklubbens fordon med bild, ägare, märke, modell, årsmodell och
+motor](images/home/vehicles.png)
 
-## A record for each vehicle
+## En post för varje fordon
 
-* **All that matters** Brand, model, dates, mileage, engine, chassis number,
-  fuel, and a photo.
-* **Lists that are yours** Brands, models, colours, states: you decide what can
-  be chosen.
-* **As much as you need** You choose which details are required, and which can
-  wait.
+* **Allt väsentligt** Märke, modell, datum, körsträcka, motor, chassinummer,
+  bränsle och bild.
+* **Egna listor** Märken, modeller, färger och skick: du bestämmer alternativen.
+* **Så mycket som behövs** Du väljer vilka uppgifter som krävs och vilka som kan
+  vänta.
 
-![The record of a red Fiat 500: its photo, owner, colour, state and registration
-number](images/home/vehicle.png)
+![Posten för en röd Fiat 500 med bild, ägare, färg, skick och
+registreringsnummer](images/home/vehicle.png)
 
-## Its story is not lost
+## Historiken bevaras
 
-* **From barn find to restored** Each change of state or colour is kept, with
-  its date.
-* **From one owner to the next** The car is sold to another member? Change the
-  owner, the record follows.
-* **Easy to look up** One button shows the whole history, to the owner too.
+* **Från lada till renoverad bil** Varje ändring av skick eller färg sparas med
+  datum.
+* **Från ägare till ägare** Säljs bilen till en annan medlem? Byt ägare så
+  följer posten med.
+* **Enkel överblick** En knapp visar hela historiken, även för ägaren.
 
-![The history of the Fiat 500: to restore, being restored, then red and
-restored, and sold to another member](images/home/history.png)
+![Fiat 500:s historia: från renoveringsobjekt till pågående renovering, sedan
+röd och renoverad och såld till en annan medlem](images/home/history.png)
 
-## Show the collection
+## Visa samlingen
 
-* **A page for visitors** Photos, models and engines, without an account if you
-  wish.
-* **You choose who sees it** Everyone, members only, or the team only.
-* **Privacy first** Registration numbers are never shown there. Owners are named
-  only when they appear in the public members list.
+* **En sida för besökare** Bilder, modeller och motorer, utan konto om du vill.
+* **Du väljer vem som ser** Alla, bara medlemmar eller bara personalen.
+* **Integritet först** Registreringsnummer visas aldrig där. Ägarna namnges bara
+  om de visas i den offentliga medlemslistan.
 
-![The public page of the club: nine vehicles, one of them without the name of
-its owner](images/home/public.png)
+![Klubbens offentliga sida med nio fordon, ett utan ägarens
+namn](images/home/public.png)
 
-## Who does what?
+## Vem gör vad?
 
-### Members
+### Medlemmar
 
-They add their own cars, with the photo, from their account. They only change
-their own.
+De lägger till sina egna bilar med bild från sitt konto. De ändrar bara sina
+egna.
 
-### Group managers
+### Gruppansvariga
 
-They look after the cars of the members of their groups, and add missing models.
+De sköter fordonen för medlemmarna i sina grupper och lägger till modeller som
+saknas.
 
-### Staff members
+### Personal
 
-They manage every vehicle, and the lists of brands, colours and states.
+De hanterar alla fordon och listorna över märken, färger och skick.
 
-## Ready to open the garage?
+## Redo att öppna garaget?
 
-The plugin was born with the help of [Club 404](https://www.leclub404.com/) and
-of the [Fiat 500 club](http://www.club500.fr/). It is free and open source, and
-maintained by the Galette team.
+Insticksmodulen kom till med hjälp av [Club 404](https://www.leclub404.com/) och
+[Fiat 500-klubben](http://www.club500.fr/). Den är fri programvara med öppen
+källkod och underhålls av Galette-teamet.
 
-**[Read the documentation](documentation.html)** [Ask a
-question](https://github.com/galette-plugins/plugin-auto/issues)
+**[Läs dokumentationen](documentation.html)** [Ställ en
+fråga](https://github.com/galette-plugins/plugin-auto/issues)
