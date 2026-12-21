@@ -1,68 +1,70 @@
 ---
 title: Galette Avto
-description: Every car of the club, with its owner and its story
+description: Vsak avtomobil v klubu – z lastnikom in svojo zgodbo
 ---
 
-A register for automobile clubs: the vehicles of your members, their photos,
-their technical details, and everything that has changed since the first day.
+Evidenca za avtomobilske klube: vozila vaših članov, njihove fotografije,
+tehnični podatki in vse spremembe od samega začetka.
 
-![The vehicles of a classic car club: photo, owner, brand, model, year and
-engine](images/home/vehicles.png)
+![Vozila kluba ljubiteljev klasičnih avtomobilov: fotografija, lastnik, znamka,
+model, letnik in motor](images/home/vehicles.png)
 
-## A record for each vehicle
+## Zapis za vsako vozilo
 
-* **All that matters** Brand, model, dates, mileage, engine, chassis number,
-  fuel, and a photo.
-* **Lists that are yours** Brands, models, colours, states: you decide what can
-  be chosen.
-* **As much as you need** You choose which details are required, and which can
-  wait.
+* **Vse, kar je pomembno** Znamka, model, datumi, prevoženi kilometri, motor,
+  številka šasije, vrsta goriva in fotografija.
+* **Seznami po vaši meri** Znamke, modeli, barve, stanja – sami določite, kaj je
+  na voljo za izbiro.
+* **Prilagojeno vašim potrebam** Sami izberete, kateri podatki so obvezni in
+  kateri lahko počakajo.
 
-![The record of a red Fiat 500: its photo, owner, colour, state and registration
-number](images/home/vehicle.png)
+![Zapis o rdečem Fiatu 500: fotografija, lastnik, barva, stanje in registrska
+številka](images/home/vehicle.png)
 
-## Its story is not lost
+## Zgodba, ki ne gre v pozabo
 
-* **From barn find to restored** Each change of state or colour is kept, with
-  its date.
-* **From one owner to the next** The car is sold to another member? Change the
-  owner, the record follows.
-* **Easy to look up** One button shows the whole history, to the owner too.
+* **Od najdbe v skednju do obnovljenega vozila** Vsaka sprememba stanja ali
+  barve se zabeleži skupaj z datumom.
+* **Od enega lastnika do drugega** Je avtomobil prodan drugemu članu? Preprosto
+  spremenite lastnika, zapis pa ostane.
+* **Preprost pregled** Z enim klikom si lahko ogledate celotno zgodovino – to
+  velja tudi za lastnika.
 
-![The history of the Fiat 500: to restore, being restored, then red and
-restored, and sold to another member](images/home/history.png)
+![Zgodovina Fiata 500: od vozila za obnovo in poteka obnove do rdečega,
+obnovljenega avtomobila, ki je bil nato prodan drugemu
+članu](images/home/history.png)
 
-## Show the collection
+## Predstavite svojo zbirko
 
-* **A page for visitors** Photos, models and engines, without an account if you
-  wish.
-* **You choose who sees it** Everyone, members only, or the team only.
-* **Privacy first** Registration numbers are never shown there. Owners are named
-  only when they appear in the public members list.
+* **Stran za obiskovalce** Fotografije, modeli in motorji – po želji tudi brez
+  zahteve po prijavi.
+* **Vi določate, kdo vidi vsebino** Vsi, samo člani ali zgolj člani ekipe.
+* **Zasebnost na prvem mestu** Registrske številke niso nikoli prikazane. Imena
+  lastnikov so vidna le, če so ti navedeni na javnem seznamu članov.
 
-![The public page of the club: nine vehicles, one of them without the name of
-its owner](images/home/public.png)
+![Javna stran kluba: devet vozil, pri enem od njih ime lastnika ni
+navedeno](images/home/public.png)
 
-## Who does what?
+## Kdo kaj počne?
 
-### Members
+### Člani
 
-They add their own cars, with the photo, from their account. They only change
-their own.
+Prek svojega uporabniškega računa dodajajo lastna vozila in njihove fotografije.
+Spreminjajo lahko le podatke o svojih vozilih.
 
-### Group managers
+### Vodje skupin
 
-They look after the cars of the members of their groups, and add missing models.
+Skrbijo za vozila članov v svojih skupinah in dodajajo manjkajoče modele.
 
-### Staff members
+### Osebje (administratorji)
 
-They manage every vehicle, and the lists of brands, colours and states.
+Upravljajo vsa vozila ter sezname znamk, barv in stanj.
 
-## Ready to open the garage?
+## Ste pripravljeni odpreti garažo?
 
-The plugin was born with the help of [Club 404](https://www.leclub404.com/) and
-of the [Fiat 500 club](http://www.club500.fr/). It is free and open source, and
-maintained by the Galette team.
+Vtičnik je nastal s pomočjo [Club 404](https://www.leclub404.com/) in [Fiat 500
+club](http://www.club500.fr/). Je brezplačen, odprtokoden in ga vzdržuje ekipa
+Galette.
 
-**[Read the documentation](documentation.html)** [Ask a
-question](https://github.com/galette-plugins/plugin-auto/issues)
+**[Preberite dokumentacijo](documentation.html)** [Postavite
+vprašanje](https://github.com/galette-plugins/plugin-auto/issues)
