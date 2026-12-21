@@ -7,14 +7,17 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-21 09:48+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/galette/auto-"
+"plugin/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteAuto/Controllers/PreferencesController.php:48
 msgid "Cars preferences"
@@ -191,7 +194,7 @@ msgstr ""
 #: ../templates/default/public_vehicles_list.html.twig:57
 #: ../templates/default/vehicles.html.twig:34
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: ../lib/GaletteAuto/Auto.php:113 ../templates/default/model.html.twig:19
 #: ../templates/default/vehicles_list.html.twig:12
@@ -201,7 +204,7 @@ msgstr ""
 #: ../templates/default/public_vehicles_list.html.twig:69
 #: ../templates/default/vehicles.html.twig:60
 msgid "Model"
-msgstr ""
+msgstr "Mall"
 
 #: ../lib/GaletteAuto/Auto.php:114 ../templates/default/history.html.twig:21
 #: ../templates/default/history.html.twig:48 ../templates/default/vehicles.html.twig:193
@@ -239,7 +242,7 @@ msgstr ""
 #: ../lib/GaletteAuto/Auto.php:122 ../templates/default/vehicles.html.twig:285
 #: ../templates/default/vehicles.html.twig:290
 msgid "Comment"
-msgstr ""
+msgstr "Kommentar"
 
 #: ../lib/GaletteAuto/Auto.php:123 ../lib/GaletteAuto/Color.php:30
 #: ../templates/default/history.html.twig:24 ../templates/default/history.html.twig:49
@@ -541,7 +544,7 @@ msgstr ""
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:111
 msgid "Preferences"
-msgstr ""
+msgstr "Inställningar"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
