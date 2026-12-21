@@ -1,36 +1,36 @@
 ---
-title: Documentation
-description: Plugin to manage Automobile clubs
+title: Dokumentation
+description: Insticksmodul för att hantera bilklubbar
 ---
 
-This plugin provides vehicles management for automobile clubs, you can manage:
+Insticksmodulen hjälper bilklubbar att hantera:
 
-* vehicles (owner, several information, photo, etc),
-* vehicle history modification (owner, color, ...),
-* brands,
-* models,
-* transmission types,
-* body types,
-* colors,
-* finitions,
-* states.
+* fordon (ägare, uppgifter, bild med mera),
+* ändringar i fordonshistoriken (ägare, färg ...),
+* märken,
+* modeller,
+* växellådstyper,
+* karosstyper,
+* färger,
+* utrustningsnivåer,
+* skick.
 
-This plugin has been initially developed in collaboration with Anatole from
-[Club 404](https://www.leclub404.com/), and François from [club Fiat
-500](http://www.club500.fr/). A big thanks to them for their precious help
-during plugin development :)
+Insticksmodulen utvecklades ursprungligen tillsammans med Anatole från [Club
+404](https://www.leclub404.com/) och François från [club Fiat
+500](http://www.club500.fr/). Stort tack för er värdefulla hjälp under
+utvecklingen :)
 
 ## Installation
 
-First of all, download the plugin:
+Hämta först insticksmodulen:
 
-* [Get latest Auto
-  plugin!](https://github.com/galette-plugins/plugin-auto/releases/latest)
-* [Get Auto plugin nightly
-  build!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
+* [Hämta senaste
+  Auto-insticksmodulen!](https://github.com/galette-plugins/plugin-auto/releases/latest)
+* [Hämta nattbygget av
+  Auto-insticksmodulen!](https://galette.eu/download/plugins/galette-plugin-auto-dev.tar.bz2)
 
-Extract the downloaded archive in Galette `plugins` directory. For example,
-under linux (replacing `{url}` and `{version}` with correct values):
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du
+till exempel göra så här och ersätta `{url}` och `{version}` med rätt värden:
 
 ```bash
 $ cd /var/www/html/galette/plugins
@@ -38,31 +38,31 @@ $ wget {url}
 $ tar xjvf galette-plugin-auto-{version}.tar.bz2
 ```
 
-## Database initialisation
+## Initiera databasen
 
-In order to work, this plugin requires several tables in the database. See
-[Galette plugins management
-interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes
+gränssnitt för
+insticksmoduler](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
 
-And this is finished; Auto plugin is installed :)
+Klart, Auto-insticksmodulen är installerad :)
 
-There is no particular setup required, you can just enter data in the database.
+Ingen särskild konfiguration krävs. Du kan börja ange data i databasen.
 
-## Configure required fields
+## Konfigurera obligatoriska fält
 
-When adding a new vehicle in database, there are several fields that are
-required, but that may not fit your needs. Administrators choose them from the
-`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
-transmission and finition are always required.
+När ett nytt fordon läggs till finns flera obligatoriska fält som kanske inte
+passar dina behov. Administratörer väljer dem via `Inställningar` i menyn
+`Bilar`. Modell, märke, datum, färg, skick, kaross, växellåda och
+utrustningsnivå är alltid obligatoriska.
 
-Before version 2.3.0, required fields were declared in a
-`local_auto_required.inc.php` file, in your Galette `config` directory. Its
-values are imported once, then the file is no longer read: you can remove it.
+Före version 2.3.0 angavs obligatoriska fält i filen
+`local_auto_required.inc.php` i Galettes katalog `config`. Värdena importeras en
+gång och filen läses sedan inte längre. Du kan ta bort den.
 
-## Photo credits
+## Bildkällor
 
-The cars of the screenshots come from Wikimedia Commons. Photos have been
-resized, and number plates blurred:
+Bilarna på skärmbilderna kommer från Wikimedia Commons. Bilderna har
+storleksändrats och registreringsskyltarna suddats:
 
 * [Citroën
   2CV](https://commons.wikimedia.org/wiki/File:Citroen_2CV_Stormont.jpg),
