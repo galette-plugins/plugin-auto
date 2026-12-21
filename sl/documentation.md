@@ -50,19 +50,21 @@ Ni potrebna posebna nastavitev, podatke lahko le vnesete v bazo podatkov.
 
 ## Konfigurirajte obvezna polja
 
-When adding a new vehicle in database, there are several fields that are
-required, but that may not fit your needs. Administrators choose them from the
-`Preferences` entry of the `Cars` menu. Model, brand, dates, color, state, body,
-transmission and finition are always required.
+Pri dodajanju novega vozila v zbirko podatkov je treba izpolniti več obveznih
+polj, ki pa morda ne ustrezajo povsem vašim potrebam. Skrbniki lahko ta polja
+določijo v razdelku `Nastavitve` (Preferences) v meniju `Vozila` (Cars). Polja
+za model, znamko, datume, barvo, stanje, karoserijo, menjalnik in opremo so
+vedno obvezna.
 
-Before version 2.3.0, required fields were declared in a
-`local_auto_required.inc.php` file, in your Galette `config` directory. Its
-values are imported once, then the file is no longer read: you can remove it.
+Pred različico 2.3.0 so bila obvezna polja določena v datoteki
+`local_auto_required.inc.php`, ki se nahaja v mapi `config` vaše namestitve
+sistema Galette. Vrednosti iz te datoteke se uvozijo le enkrat, nato pa se
+datoteka ne bere več; lahko jo torej izbrišete.
 
-## Photo credits
+## Avtorstvo fotografij
 
-The cars of the screenshots come from Wikimedia Commons. Photos have been
-resized, and number plates blurred:
+Vozila na posnetkih zaslona so iz zbirke Wikimedia Commons. Fotografije so bile
+pomanjšane, registrske tablice pa zamegljene:
 
 * [Citroën
   2CV](https://commons.wikimedia.org/wiki/File:Citroen_2CV_Stormont.jpg),
