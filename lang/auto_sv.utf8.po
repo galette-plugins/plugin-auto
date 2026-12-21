@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: 2026-12-21 10:00+0000\n"
+"PO-Revision-Date: 2026-12-21 21:59+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/galette/auto-"
@@ -269,7 +269,7 @@ msgstr "Växellåda"
 #: ../lib/GaletteAuto/Auto.php:127 ../lib/GaletteAuto/Body.php:30
 #: ../templates/default/vehicles.html.twig:215
 msgid "Body"
-msgstr "Kaross"
+msgstr "Brödtext"
 
 #: ../lib/GaletteAuto/Auto.php:128 ../templates/default/vehicles.html.twig:275
 msgid "Fuel"
