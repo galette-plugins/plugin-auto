@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: 2026-12-18 15:50+0000\n"
+"PO-Revision-Date: 2026-12-21 21:59+0000\n"
 "Last-Translator: Jože Felicijan <felicijan@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/galette/auto-"
@@ -265,7 +265,7 @@ msgstr "Barva"
 #: ../templates/default/history.html.twig:50
 #: ../templates/default/vehicles.html.twig:186
 msgid "State"
-msgstr "Država"
+msgstr "Stanje"
 
 #: ../lib/GaletteAuto/Auto.php:125 ../lib/GaletteAuto/Finition.php:30
 #: ../templates/default/vehicles.html.twig:241
@@ -582,7 +582,7 @@ msgstr "Avtomobili"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:111
 msgid "Preferences"
-msgstr "Izbire"
+msgstr "Nastavitve"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:151
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:179
