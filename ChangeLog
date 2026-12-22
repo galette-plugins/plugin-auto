@@ -1,5 +1,5 @@
 * Unreleased - 2.4.0
-- Galette 1.4 compatible
+- Galette 2.0 compatible
 - Permissions to manage vehicles of other members and to create and edit models, given to staff members and to group managers on their groups; to manage brands and other reference lists and to remove models, given to staff members
 - Vehicles pictures are stored on disk only
 - Public vehicles page moves to /plugins/auto/public/vehicles
