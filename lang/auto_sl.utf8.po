@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: 2026-12-21 21:59+0000\n"
+"PO-Revision-Date: 2026-12-22 18:37+0000\n"
 "Last-Translator: Jože Felicijan <felicijan@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/galette/auto-"
@@ -226,7 +226,7 @@ msgstr "Datum prve registracije"
 
 #: ../lib/GaletteAuto/Auto.php:116 ../templates/default/vehicles.html.twig:74
 msgid "First circulation date"
-msgstr "Datum prvega obtoka"
+msgstr "Letnik"
 
 #: ../lib/GaletteAuto/Auto.php:117 ../templates/default/vehicles.html.twig:81
 msgid "Mileage"
@@ -242,7 +242,7 @@ msgstr "Konjske moči"
 
 #: ../lib/GaletteAuto/Auto.php:120 ../templates/default/vehicles.html.twig:262
 msgid "Engine size"
-msgstr "Velikost motorja"
+msgstr "Prostornina motorja"
 
 #: ../lib/GaletteAuto/Auto.php:121 ../templates/default/vehicles.html.twig:248
 msgid "Chassis number"
@@ -275,12 +275,12 @@ msgstr "Končna obdelava"
 #: ../lib/GaletteAuto/Auto.php:126 ../lib/GaletteAuto/Transmission.php:30
 #: ../templates/default/vehicles.html.twig:228
 msgid "Transmission"
-msgstr "Prenos"
+msgstr "Menjalnik"
 
 #: ../lib/GaletteAuto/Auto.php:127 ../lib/GaletteAuto/Body.php:30
 #: ../templates/default/vehicles.html.twig:215
 msgid "Body"
-msgstr "Telo sporočila"
+msgstr "Vrsta vozila"
 
 #: ../lib/GaletteAuto/Auto.php:128 ../templates/default/vehicles.html.twig:275
 msgid "Fuel"
@@ -308,7 +308,7 @@ msgstr "Elektrika"
 
 #: ../lib/GaletteAuto/Auto.php:222
 msgid "Bio"
-msgstr "Življenjepis"
+msgstr "Biodizel"
 
 #: ../lib/GaletteAuto/Auto.php:349
 msgid "- Maximum size for %field is %maxsize (current %cursize)!"
@@ -377,7 +377,7 @@ msgstr "Pri poskusu odstranjevanja barve je prišlo do napake :/"
 #: ../lib/GaletteAuto/Finition.php:38
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:72
 msgid "Finitions list"
-msgstr "Seznam končanih"
+msgstr "Razred vozila"
 
 #: ../lib/GaletteAuto/Finition.php:46
 msgid "Add new finition"
