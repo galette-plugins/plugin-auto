@@ -15,7 +15,6 @@ use Analog\Analog;
 use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
-use Galette\Core\Plugins;
 use Galette\Core\Preferences;
 use Galette\Entity\Adherent;
 use Psr\Http\Message\UploadedFileInterface;
@@ -98,14 +97,12 @@ class Auto
     /**
      * Default constructor
      *
-     * @param Plugins                     $plugins     Plugins
      * @param Db                          $zdb         Database instance
      * @param ObjectFactory               $factory     Object factory
      * @param Preferences                 $preferences Preferences instance
      * @param ?ArrayObject<string, mixed> $args        A resultset row to load
      */
     public function __construct(
-        private readonly Plugins $plugins,
         private readonly Db $zdb,
         private readonly ObjectFactory $factory,
         private readonly Preferences $preferences,
@@ -480,7 +477,7 @@ class Auto
     public function handleFiles(array $files): bool
     {
         $this->errors = [];
-        $this->picture = new Picture($this->plugins, (int)$this->id);
+        $this->picture = new Picture((int)$this->id);
         if (!$this->picture->upload(request_files: $files, key: 'photo', preferences: $this->preferences)) {
             $this->errors = array_merge($this->errors, $this->picture->uploadErrors());
         }
@@ -737,7 +734,7 @@ class Auto
      */
     public function getPicture(): Picture
     {
-        $this->picture ??= new Picture($this->plugins, $this->id);
+        $this->picture ??= new Picture($this->id);
         return $this->picture;
     }
 

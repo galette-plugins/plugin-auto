@@ -17,7 +17,6 @@ use Galette\Core\Db;
 use Galette\Core\History as CoreHistory;
 use Galette\Core\Login;
 use Galette\Core\ObjectFactory;
-use Galette\Core\Plugins;
 use Galette\Entity\Adherent;
 use Galette\Entity\Group;
 use Galette\Entity\Status;
@@ -47,7 +46,6 @@ class Vehicles
     /**
      * Constructor
      *
-     * @param Plugins       $plugins Plugins instance
      * @param Db            $zdb     Database instance
      * @param Login         $login   Login instance
      * @param CoreHistory   $history Galette history, logs changes
@@ -55,7 +53,6 @@ class Vehicles
      * @param AccessControl $access  Access control
      */
     public function __construct(
-        private readonly Plugins $plugins,
         private readonly Db $zdb,
         private readonly Login $login,
         private readonly CoreHistory $history,
@@ -261,7 +258,7 @@ class Vehicles
                     . ' (' . $vehicle[Brand::FIELD] . ' ' . $vehicle[Model::FIELD] . ')';
                 $infos .= $str_v . "\n";
 
-                $picture = new Picture($this->plugins, (int)$vehicle[Auto::PK]);
+                $picture = new Picture((int)$vehicle[Auto::PK]);
                 if ($picture->hasPicture()) {
                     $pictures[$str_v] = $picture;
                 }

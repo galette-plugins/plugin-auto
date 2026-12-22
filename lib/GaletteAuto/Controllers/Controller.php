@@ -184,7 +184,7 @@ class Controller extends AbstractPluginController
             //not allowed: serve default picture
             $id = null;
         }
-        $picture = new Picture($this->plugins, $id);
+        $picture = new Picture($id);
 
         $response = $response->withHeader('Content-Type', $picture->getMime())
             ->withHeader('Content-Transfer-Encoding', 'binary')
