@@ -225,7 +225,7 @@ class Fixtures implements FixturesProviderInterface
                 ->modify(sprintf('-%d days', ($position * 47) % 300));
             $vehicle = $this->factory->make(
                 Auto::class,
-                ['plugins' => $context->plugins, 'zdb' => $zdb, 'preferences' => $context->preferences]
+                ['zdb' => $zdb, 'preferences' => $context->preferences]
             );
             $post = [
                 'name' => $data['name'],
@@ -313,7 +313,7 @@ class Fixtures implements FixturesProviderInterface
         $file = tempnam(sys_get_temp_dir(), 'galette_auto');
         try {
             copy(__DIR__ . '/../../fixtures/photos/' . $photo, $file);
-            $picture = new Picture($context->plugins, (int)$vehicle->getId());
+            $picture = new Picture((int)$vehicle->getId());
             $result = $picture->storeFile(
                 new UploadedFile(
                     fileNameOrStream: $file,
@@ -397,7 +397,6 @@ class Fixtures implements FixturesProviderInterface
         return $this->factory->make(
             Vehicles::class,
             [
-                'plugins' => $context->plugins,
                 'zdb' => $context->zdb,
                 'login' => $context->login,
                 'history' => $context->history

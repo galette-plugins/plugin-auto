@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace GaletteAuto;
 
 use Galette\Core\Picture as GalettePicture;
-use Galette\Core\Plugins;
 
 /**
  * Vehicle picture handling
@@ -23,10 +22,9 @@ class Picture extends GalettePicture
     /**
      * Default constructor.
      *
-     * @param Plugins    $plugins Plugins
-     * @param mixed|null $id_adh  ID of the member
+     * @param mixed|null $id_adh ID of the member
      */
-    public function __construct(private readonly Plugins $plugins, mixed $id_adh = null)
+    public function __construct(mixed $id_adh = null)
     {
         $this->store_path = GALETTE_PHOTOS_PATH . '/auto_photos/';
         parent::__construct($id_adh);
@@ -42,9 +40,6 @@ class Picture extends GalettePicture
         $this->format = 'png';
         $this->mime = 'image/png';
         $this->has_picture = false;
-        $this->setDefaultPath(
-            $this->plugins->getTemplatesPathFromName('Galette Auto')
-            . '/../../webroot/images/1f698.png'
-        );
+        $this->setDefaultPath(__DIR__ . '/../../webroot/images/1f698.png');
     }
 }
