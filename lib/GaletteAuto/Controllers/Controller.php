@@ -16,7 +16,6 @@ use Analog\Analog;
 use Galette\Repository\Members;
 use GaletteAuto\AbstractObject;
 use GaletteAuto\Auto;
-use GaletteAuto\AutoPreferences;
 use GaletteAuto\Body;
 use GaletteAuto\Brand;
 use GaletteAuto\Color;
@@ -26,6 +25,7 @@ use GaletteAuto\Model;
 use GaletteAuto\Picture;
 use GaletteAuto\State;
 use GaletteAuto\Transmission;
+use GaletteAuto\VehicleType;
 use GaletteAuto\VehicleAccess;
 use Laminas\Db\ResultSet\ResultSet;
 use Slim\Psr7\Request;
@@ -76,14 +76,6 @@ class Controller extends AbstractPluginController
             [_T("You do not have enough privileges.", "auto")],
             $this->routeparser->urlFor('myVehiclesList')
         );
-    }
-
-    /**
-     * Get plugin preferences
-     */
-    protected function getAutoPreferences(): AutoPreferences
-    {
-        return new AutoPreferences($this->preferences);
     }
 
     /**
@@ -408,6 +400,27 @@ class Controller extends AbstractPluginController
     }
 
     /**
+     * Get members the owner of a vehicle is chosen from, for the dropdown
+     *
+     * @param Auto $auto Vehicle
+     *
+     * @return array<string, mixed>
+     */
+    private function getMembersParams(Auto $auto): array
+    {
+        $members = $this->factory->make(Members::class);
+        $list = $members->getDropdownMembers($auto->getOwnerId() > 0 ? $auto->getOwnerId() : null);
+        $params = [
+            'filters'   => $members->getFilters(),
+            'count'     => $members->getCount()
+        ];
+        if (count($list)) {
+            $params['list'] = $list;
+        }
+        return $params;
+    }
+
+    /**
      * Show add/edit route
      *
      * @param string   $action Either 'add' or 'edit'
@@ -435,11 +448,18 @@ class Controller extends AbstractPluginController
             }
         }
 
+        /** @var array<int, VehicleType> $types */
+        $types = $this->getProperties(VehicleType::class);
+        if ($is_new && count($types) === 1) {
+            //no choice to make
+            $auto->setType($types[0]);
+        }
+
         //values from a failed submission
         $form = 'auto_vehicle_' . ($auto->getId() ?? 'new');
         $values = $this->pullFormValues($form);
         if ($values !== null) {
-            $auto->check($values, $this->getAccess(), $this->getAutoPreferences());
+            $auto->check($values, $this->getAccess());
         }
         $kept_files = $this->pullFormFiles($form);
 
@@ -462,6 +482,13 @@ class Controller extends AbstractPluginController
             'require_dialog'    => true,
             'car'               => $auto,
             'models'            => $models->getList($auto->getModel()->getBrand()->getId()),
+            'types'             => $types,
+            //fields modes of every type, for the form to follow the chosen one
+            'types_fields'      => array_combine(
+                array_map(fn(VehicleType $type): int => (int)$type->getId(), $types),
+                array_map(fn(VehicleType $type): array => $type->getFields(), $types)
+            ),
+            'hidden'            => $auto->getType()->getHidden(),
             'brands'            => $this->getProperties(Brand::class),
             'colors'            => $this->getProperties(Color::class),
             'bodies'            => $this->getProperties(Body::class),
@@ -470,26 +497,11 @@ class Controller extends AbstractPluginController
             'states'            => $this->getProperties(State::class),
             'fuels'             => $auto->listFuels(),
             'time'              => time(),
-            'required'          => $this->getAutoPreferences()->getRequired(),
+            'required'          => $auto->getType()->getRequired(),
             'warning_detected'  => $this->keptFilesWarnings($kept_files)
         ];
 
-        // members
-        $m = $this->factory->make(Members::class);
-        $oid = null;
-        if ($auto->getOwnerId() > 0) {
-            $oid = $auto->getOwnerId();
-        }
-        $members = $m->getDropdownMembers($oid);
-
-        $params['members'] = [
-            'filters'   => $m->getFilters(),
-            'count'     => $m->getCount()
-        ];
-
-        if (count($members)) {
-            $params['members']['list'] = $members;
-        }
+        $params['members'] = $this->getMembersParams($auto);
         $params['autocomplete'] = true;
 
         // display page
@@ -553,7 +565,7 @@ class Controller extends AbstractPluginController
             }
         }
 
-        $res = $auto->check($post, $this->getAccess(), $this->getAutoPreferences());
+        $res = $auto->check($post, $this->getAccess());
         if ($res !== true) {
             $error_detected = $auto->getErrors();
         }

@@ -56,13 +56,13 @@ class PluginGaletteAuto extends GaletteTestCase
         $this->logSuperAdmin();
         $this->assertSame(
             [
+                'typesList',
                 'colorsList',
                 'statesList',
                 'finitionsList',
                 'bodiesList',
                 'transmissionsList',
                 'brandsList',
-                'autoPreferences',
                 'modelsList',
                 'vehiclesList',
             ],
@@ -129,12 +129,5 @@ class PluginGaletteAuto extends GaletteTestCase
     {
         $plugin = $this->container->get(\GaletteAuto\PluginGaletteAuto::class);
         $this->assertNull($plugin->getLegacyDbVersion());
-
-        //MariaDB reports the lookup of the pictures table, dropped in 1.2
-        $this->expected_mysql_warnings[] = new \ArrayObject([
-            'Level' => 'Error',
-            'Code' => 1146,
-            'Message' => "regex:/Table '.*" . PREFIX_DB . "auto_pictures' doesn't exist/",
-        ]);
     }
 }

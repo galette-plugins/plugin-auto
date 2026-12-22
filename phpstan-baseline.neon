@@ -1,7 +1,7 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Cognitive complexity for "GaletteAuto\\Auto\:\:check\(\)" is 59, keep it under 15$#'
+			message: '#^Cognitive complexity for "GaletteAuto\\Auto\:\:check\(\)" is 52, keep it under 15$#'
 			identifier: complexity.functionLike
 			count: 1
 			path: lib/GaletteAuto/Auto.php
@@ -119,30 +119,6 @@ parameters:
 			identifier: theCodingMachineSafe.function
 			count: 2
 			path: tests/GaletteAuto/Controllers/tests/units/Controller.php
-
-		-
-			message: '#^Function file_put_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_put_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: tests/GaletteAuto/tests/units/AutoPreferences.php
-
-		-
-			message: '#^Function mkdir is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\mkdir;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: tests/GaletteAuto/tests/units/AutoPreferences.php
-
-		-
-			message: '#^Function rmdir is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\rmdir;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: tests/GaletteAuto/tests/units/AutoPreferences.php
-
-		-
-			message: '#^Function unlink is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\unlink;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: tests/GaletteAuto/tests/units/AutoPreferences.php
 
 		-
 			message: '#^You should use assertCount\(\$expectedCount, \$variable\) instead of assertSame\(\$expectedCount, \$variable\-\>count\(\)\)\.$#'

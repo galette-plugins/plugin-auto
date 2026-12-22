@@ -4,6 +4,10 @@
 - Vehicles pictures are stored on disk only
 - Public vehicles page moves to /plugins/auto/public/vehicles
 - Photos for sample vehicles, and some classic and rally cars
+- Vehicle types (cars, motorbikes, mopeds...); each type sets which fields are hidden, optional or required. This replaces the required fields preferences: existing vehicles become cars, and keep them
+- Color, state, body, transmission, finition and dates of vehicles can be optional
+- Two-stroke mix fuel
+- Vehicles lists can be sorted on type
 
 * 2026-10-03 - 2.3.0
 - Galette 1.3 compatible
