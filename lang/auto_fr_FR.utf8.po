@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: fr_FR@euro\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
-"POT-Creation-Date: 2026-10-01 12:32+0200\n"
+"POT-Creation-Date: 2026-12-22 13:46+0100\n"
 "PO-Revision-Date: 2026-10-01 12:37+0000\n"
 "Last-Translator: Johan Cwiklinski <trasher@x-tnd.be>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/galette/auto-"
@@ -28,198 +28,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.10.dev0\n"
 
-#: ../lib/GaletteAuto/Controllers/PreferencesController.php:48
-msgid "Cars preferences"
-msgstr "Préférences de Cars"
-
-#: ../lib/GaletteAuto/Controllers/PreferencesController.php:76
-msgid "Preferences have been successfully stored!"
-msgstr "Les préférences ont été sauvegardées avec succès !"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:74
-msgid "You do not have enough privileges."
-msgstr "Vous n'avez pas assez de privilèges."
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:288
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:101
-msgid "Cars list"
-msgstr "Liste des voitures"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:290
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:121
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:197
-msgid "My cars"
-msgstr "Mes véhicules"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:292
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:227
-msgid "Member's cars"
-msgstr "Véhicules de l'adhérent"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:297
-msgid "Vehicles list"
-msgstr "Liste des véhicules"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:387
-msgid "New vehicle"
-msgstr "Nouveau véhicule"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:388
-#, php-format
-msgid "Change vehicle '%s'"
-msgstr "Modifier le véhicule « %s »"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:504
-msgid "- An error has occurred while saving vehicle in the database."
-msgstr ""
-"- Une erreur est survenue lors de l'enregistrement du véhicule dans la base."
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:506
-msgid "Vehicle has been saved!"
-msgstr "Le véhicule a été enregistré !"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:569
-#, php-format
-msgid "History of car #%d"
-msgstr "Historique de la voiture #%d"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:628
-#: ../lib/GaletteAuto/Controllers/Controller.php:703
-msgid "Vehicle"
-msgstr "Véhicule"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:631
-#, php-format
-msgid "Remove vehicle %1$s"
-msgstr "Supprimer le véhicule %1$s"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:655
-msgid "No vehicle was selected, please check at least one name."
-msgstr ""
-"Aucun véhicule n'a été sélectionné, veuillez en sélectionner au moins un."
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:705
-msgid "Remove vehicles"
-msgstr "Suppression véhicules"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:709
-#, php-format
-msgid "You are about to remove %count vehicle."
-msgid_plural "You are about to remove %count vehicles."
-msgstr[0] "Vous êtes sur le point de supprimer %count véhicule."
-msgstr[1] "Vous êtes sur le point de supprimer %count véhicules."
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:751
-msgid "An error occurred trying to remove vehicles :/"
-msgstr "Une erreur est survenue lors de la suppression des véhicules :/"
-
-#: ../lib/GaletteAuto/Controllers/Controller.php:761
-#, php-format
-msgid "%count vehicles have been successfully deleted."
-msgstr "%count véhicules ont été supprimés avec succès."
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:245
-msgid "New"
-msgstr "Nouveau"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:251
-#, php-format
-msgid "Change '%s'"
-msgstr "Modifier « %s »"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:318
-#: ../lib/GaletteAuto/Model.php:186
-msgid "- You must provide a value!"
-msgstr "- Vous devez fournir une valeur !"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:329
-msgid "New %property has been added!"
-msgstr "La %property a été enregistrée !"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:330
-msgid "%property has been saved!"
-msgstr "%property a été enregistrée !"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:338
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:248
-msgid "- An error occurred while saving record. Please try again."
-msgstr ""
-"- Une erreur est survenue lors de l'enregistrement. Veuillez essayer à "
-"nouveau."
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:386
-#, php-format
-msgid "Show '%s' brand"
-msgstr "Afficher la marque « %s »"
-
-#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:440
-#, php-format
-msgid "Remove %1$s %2$s"
-msgstr "Supprimer %1$s %2$s"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:112
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:94
-msgid "Models list"
-msgstr "Liste des modèles"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:185
-#, php-format
-msgid "Change model '%s'"
-msgstr "Modifier le modèle « %s »"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:189
-msgid "New model"
-msgstr "Nouveau modèle"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:240
-msgid "New model has been added!"
-msgstr "Le modèle a été ajouté !"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:241
-msgid "Model has been saved!"
-msgstr "Le modèle a été enregistré !"
-
-#. TRANS: first parameter is the number of models
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:333
-#, php-format
-msgid "Remove %1$s model"
-msgid_plural "Remove %1$s models"
-msgstr[0] "Suppression de %1$s modèle"
-msgstr[1] "Suppression de %1$s modèles"
-
-#. TRANS: first parameter is the model name
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:341
-#, php-format
-msgid "Remove model \"%1$s\""
-msgstr "Supprimer le modèle «%1$s»"
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:370
-msgid "This model is used by one or more vehicles, it cannot be deleted."
-msgstr ""
-"Ce modèle est utilisé par un ou plusieurs véhicules, il ne peut être "
-"supprimé."
-
-#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:375
-msgid "An error occurred while deleting model."
-msgstr "Une erreur est survenue lors de la suppression du modèle."
-
 #: ../lib/GaletteAuto/Auto.php:112
-#: ../templates/default/vehicles_list.html.twig:12
-#: ../templates/default/vehicles_list.html.twig:63
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:57
 #: ../templates/default/vehicles.html.twig:34
+#: ../templates/default/vehicles_list.html.twig:12
+#: ../templates/default/vehicles_list.html.twig:63
 msgid "Name"
 msgstr "Nom"
 
 #: ../lib/GaletteAuto/Auto.php:113 ../templates/default/model.html.twig:19
-#: ../templates/default/vehicles_list.html.twig:12
-#: ../templates/default/vehicles_list.html.twig:66
 #: ../templates/default/models_list.html.twig:21
 #: ../templates/default/models_list.html.twig:50
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:69
 #: ../templates/default/vehicles.html.twig:60
+#: ../templates/default/vehicles_list.html.twig:12
+#: ../templates/default/vehicles_list.html.twig:66
 msgid "Model"
 msgstr "Modèle"
 
@@ -352,106 +177,7 @@ msgid "An error occurred while trying to delete car's photo"
 msgstr ""
 "Une erreur est survenue lors de la suppression de la photo de du véhicule"
 
-#: ../lib/GaletteAuto/Color.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:64
-msgid "Colors list"
-msgstr "Liste des couleurs"
-
-#: ../lib/GaletteAuto/Color.php:46
-msgid "Add new color"
-msgstr "Ajouter une nouvelle couleur"
-
-#: ../lib/GaletteAuto/Color.php:59
-#, php-format
-msgid "%count color"
-msgid_plural "%count colors"
-msgstr[0] "%count couleur"
-msgstr[1] "%count couleurs"
-
-#: ../lib/GaletteAuto/Color.php:71
-#, php-format
-msgid "%1$s color has been successfully deleted."
-msgid_plural "%1$s colors have been successfully deleted."
-msgstr[0] "%1$s couleur a été supprimée avec succès."
-msgstr[1] "%1$s couleurs ont été supprimées avec succès."
-
-#: ../lib/GaletteAuto/Color.php:81
-msgid "This color is used by one or more vehicles, it cannot be deleted."
-msgstr ""
-"Cette couleur est utilisée par un ou plusieurs véhicules, elle ne peut être "
-"supprimée."
-
-#: ../lib/GaletteAuto/Color.php:89
-msgid "An error occurred trying to remove color :/"
-msgstr "Une erreur est survenue lors de la suppression de la couleur :/"
-
-#: ../lib/GaletteAuto/Finition.php:38
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:72
-msgid "Finitions list"
-msgstr "Liste des finitions"
-
-#: ../lib/GaletteAuto/Finition.php:46
-msgid "Add new finition"
-msgstr "Ajouter une finition"
-
-#: ../lib/GaletteAuto/Finition.php:59
-#, php-format
-msgid "%count finition"
-msgid_plural "%count finitions"
-msgstr[0] "%count finition"
-msgstr[1] "%count finitions"
-
-#: ../lib/GaletteAuto/Finition.php:71
-#, php-format
-msgid "%1$s finition has been successfully deleted."
-msgid_plural "%1$s finitions have been successfully deleted."
-msgstr[0] "%1$s finition a été supprimée avec succès."
-msgstr[1] "%1$s finitions ont été supprimées avec succès."
-
-#: ../lib/GaletteAuto/Finition.php:81
-msgid "This finition is used by one or more vehicles, it cannot be deleted."
-msgstr ""
-"Cette finition est utilisée par un ou plusieurs véhicules, elle ne peut être "
-"supprimée."
-
-#: ../lib/GaletteAuto/Finition.php:89
-msgid "An error occurred trying to remove finition :/"
-msgstr "Une erreur est survenue lors de la suppression de la finition :/"
-
-#: ../lib/GaletteAuto/Transmission.php:38
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:80
-msgid "Transmissions list"
-msgstr "Liste des transmissions"
-
-#: ../lib/GaletteAuto/Transmission.php:46
-msgid "Add new transmission"
-msgstr "Ajouter une transmission"
-
-#: ../lib/GaletteAuto/Transmission.php:59
-#, php-format
-msgid "%count transmission"
-msgid_plural "%count transmissions"
-msgstr[0] "%count transmission"
-msgstr[1] "%count transmissions"
-
-#: ../lib/GaletteAuto/Transmission.php:71
-#, php-format
-msgid "%1$s transmission has been successfully deleted."
-msgid_plural "%1$s transmissions have been successfully deleted."
-msgstr[0] "%1$s transmission a été supprimée avec succès."
-msgstr[1] "%1$s transmissions ont été supprimées avec succès."
-
-#: ../lib/GaletteAuto/Transmission.php:81
-msgid ""
-"This transmission is used by one or more vehicles, it cannot be deleted."
-msgstr ""
-"Cette transmission est utilisée par un ou plusieurs véhicules, elle ne peut "
-"être supprimée."
-
-#: ../lib/GaletteAuto/Transmission.php:89
-msgid "An error occurred trying to remove transmission :/"
-msgstr "Une erreur est survenue lors de la suppression de la transmission :/"
-
-#: ../lib/GaletteAuto/Body.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:76
+#: ../lib/GaletteAuto/Body.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:113
 msgid "Bodies list"
 msgstr "Liste des carrosseries"
 
@@ -466,67 +192,35 @@ msgid_plural "%count bodies"
 msgstr[0] "%count carrosserie"
 msgstr[1] "%count carrosseries"
 
-#: ../lib/GaletteAuto/Body.php:71
+#: ../lib/GaletteAuto/Body.php:72
 #, php-format
 msgid "%1$s body has been successfully deleted."
 msgid_plural "%1$s bodies have been successfully deleted."
 msgstr[0] "%1$s carrosserie a été supprimée avec succès."
 msgstr[1] "%1$s carrosseries ont été supprimées avec succès."
 
-#: ../lib/GaletteAuto/Body.php:81
+#: ../lib/GaletteAuto/Body.php:86
 msgid "This body is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 "Cette carrosserie est utilisée par un ou plusieurs véhicules, elle ne peut "
 "être supprimée."
 
-#: ../lib/GaletteAuto/Body.php:89
+#: ../lib/GaletteAuto/Body.php:94
 msgid "An error occurred trying to remove body :/"
 msgstr "Une erreur est survenue lors de la suppression de la carrosserie :/"
 
-#: ../lib/GaletteAuto/State.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:68
-msgid "States list"
-msgstr "Liste des états"
-
-#: ../lib/GaletteAuto/State.php:46
-msgid "Add new state"
-msgstr "Ajouter un nouvel état"
-
-#: ../lib/GaletteAuto/State.php:59
-#, php-format
-msgid "%count state"
-msgid_plural "%count states"
-msgstr[0] "%count statut"
-msgstr[1] "%count statuts"
-
-#: ../lib/GaletteAuto/State.php:71
-#, php-format
-msgid "%1$s state has been successfully deleted."
-msgid_plural "%1$s states have been successfully deleted."
-msgstr[0] "%1$s status a été supprimé avec succès."
-msgstr[1] "%1$s status ont été supprimés avec succès."
-
-#: ../lib/GaletteAuto/State.php:81
-msgid "This state is used by one or more vehicles, it cannot be deleted."
-msgstr ""
-"Ce status est utilisé par un ou plusieurs véhicules, il ne peut être "
-"supprimé."
-
-#: ../lib/GaletteAuto/State.php:89
-msgid "An error occurred trying to remove state :/"
-msgstr "Une erreur est survenue lors de la suppression du status :/"
-
 #: ../lib/GaletteAuto/Brand.php:30 ../templates/default/model.html.twig:34
-#: ../templates/default/vehicles_list.html.twig:12
-#: ../templates/default/vehicles_list.html.twig:65
 #: ../templates/default/models_list.html.twig:21
 #: ../templates/default/models_list.html.twig:51
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:68
 #: ../templates/default/vehicles.html.twig:47
+#: ../templates/default/vehicles_list.html.twig:12
+#: ../templates/default/vehicles_list.html.twig:65
 msgid "Brand"
 msgstr "Marque"
 
-#: ../lib/GaletteAuto/Brand.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:84
+#: ../lib/GaletteAuto/Brand.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:121
 msgid "Brands list"
 msgstr "Liste des marques"
 
@@ -542,55 +236,402 @@ msgid_plural "%count brands"
 msgstr[0] "%count marque"
 msgstr[1] "%count marques"
 
-#: ../lib/GaletteAuto/Brand.php:71
+#: ../lib/GaletteAuto/Brand.php:72
 #, php-format
 msgid "%1$s brand has been successfully deleted."
 msgid_plural "%1$s brands have been successfully deleted."
 msgstr[0] "%1$s marque a été supprimé avec succès."
 msgstr[1] "%1$s marques ont été supprimées avec succès."
 
-#: ../lib/GaletteAuto/Brand.php:81
+#: ../lib/GaletteAuto/Brand.php:86
 msgid "This brand is used by one or more vehicles, it cannot be deleted."
 msgstr ""
 "Cette marque est utilisée par un ou plusieurs véhicules, elle ne peut être "
 "supprimée."
 
-#: ../lib/GaletteAuto/Brand.php:89
+#: ../lib/GaletteAuto/Brand.php:94
 msgid "An error occurred trying to remove brand :/"
 msgstr "Une erreur est survenue lors de la suppression de la marque :/"
 
-#: ../lib/GaletteAuto/Repository/Vehicles.php:174
-msgid "New car added"
-msgstr "Nouveau véhicule ajouté"
+#: ../lib/GaletteAuto/Color.php:38 ../lib/GaletteAuto/PluginGaletteAuto.php:101
+msgid "Colors list"
+msgstr "Liste des couleurs"
 
-#: ../lib/GaletteAuto/Repository/Vehicles.php:183
-msgid "Car updated"
-msgstr "Véhicule mis à jour"
+#: ../lib/GaletteAuto/Color.php:46
+msgid "Add new color"
+msgstr "Ajouter une nouvelle couleur"
 
-#: ../lib/GaletteAuto/Repository/Vehicles.php:263
-msgid "Vehicle picture deleted"
-msgstr "Photo du véhicule supprimée"
+#: ../lib/GaletteAuto/Color.php:59
+#, php-format
+msgid "%count color"
+msgid_plural "%count colors"
+msgstr[0] "%count couleur"
+msgstr[1] "%count couleurs"
 
-#: ../lib/GaletteAuto/Repository/Vehicles.php:278
-msgid "Delete vehicles cards"
-msgstr "Supprimer les fiches des véhicules"
+#: ../lib/GaletteAuto/Color.php:72
+#, php-format
+msgid "%1$s color has been successfully deleted."
+msgid_plural "%1$s colors have been successfully deleted."
+msgstr[0] "%1$s couleur a été supprimée avec succès."
+msgstr[1] "%1$s couleurs ont été supprimées avec succès."
 
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:53
-msgid "Cars"
-msgstr "Voitures"
+#: ../lib/GaletteAuto/Color.php:86
+msgid "This color is used by one or more vehicles, it cannot be deleted."
+msgstr ""
+"Cette couleur est utilisée par un ou plusieurs véhicules, elle ne peut être "
+"supprimée."
 
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:111
+#: ../lib/GaletteAuto/Color.php:94
+msgid "An error occurred trying to remove color :/"
+msgstr "Une erreur est survenue lors de la suppression de la couleur :/"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:76
+msgid "You do not have enough privileges."
+msgstr "Vous n'avez pas assez de privilèges."
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:337
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:155
+msgid "Cars list"
+msgstr "Liste des voitures"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:339
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:175
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:252
+msgid "My cars"
+msgstr "Mes véhicules"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:341
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:282
+msgid "Member's cars"
+msgstr "Véhicules de l'adhérent"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:346
+msgid "Vehicles list"
+msgstr "Liste des véhicules"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:447
+msgid "New vehicle"
+msgstr "Nouveau véhicule"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:448
+#, php-format
+msgid "Change vehicle '%s'"
+msgstr "Modifier le véhicule « %s »"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:571
+msgid "- An error has occurred while saving vehicle in the database."
+msgstr ""
+"- Une erreur est survenue lors de l'enregistrement du véhicule dans la base."
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:573
+msgid "Vehicle has been saved!"
+msgstr "Le véhicule a été enregistré !"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:643
+#, php-format
+msgid "History of car #%d"
+msgstr "Historique de la voiture #%d"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:711
+#: ../lib/GaletteAuto/Controllers/Controller.php:796
+msgid "Vehicle"
+msgstr "Véhicule"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:714
+#, php-format
+msgid "Remove vehicle %1$s"
+msgstr "Supprimer le véhicule %1$s"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:743
+msgid "No vehicle was selected, please check at least one name."
+msgstr ""
+"Aucun véhicule n'a été sélectionné, veuillez en sélectionner au moins un."
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:798
+msgid "Remove vehicles"
+msgstr "Suppression véhicules"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:803
+#, php-format
+msgid "You are about to remove %count vehicle."
+msgid_plural "You are about to remove %count vehicles."
+msgstr[0] "Vous êtes sur le point de supprimer %count véhicule."
+msgstr[1] "Vous êtes sur le point de supprimer %count véhicules."
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:854
+msgid "An error occurred trying to remove vehicles :/"
+msgstr "Une erreur est survenue lors de la suppression des véhicules :/"
+
+#: ../lib/GaletteAuto/Controllers/Controller.php:864
+#, php-format
+msgid "%count vehicles have been successfully deleted."
+msgstr "%count véhicules ont été supprimés avec succès."
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:143
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:146
+msgid "Models list"
+msgstr "Liste des modèles"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:225
+#, php-format
+msgid "Change model '%s'"
+msgstr "Modifier le modèle « %s »"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:229
+msgid "New model"
+msgstr "Nouveau modèle"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:290
+msgid "New model has been added!"
+msgstr "Le modèle a été ajouté !"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:291
+msgid "Model has been saved!"
+msgstr "Le modèle a été enregistré !"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:298
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:433
+msgid "- An error occurred while saving record. Please try again."
+msgstr ""
+"- Une erreur est survenue lors de l'enregistrement. Veuillez essayer à "
+"nouveau."
+
+#. TRANS: first parameter is the number of models
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:382
+#, php-format
+msgid "Remove %1$s model"
+msgid_plural "Remove %1$s models"
+msgstr[0] "Suppression de %1$s modèle"
+msgstr[1] "Suppression de %1$s modèles"
+
+#. TRANS: first parameter is the model name
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:390
+#, php-format
+msgid "Remove model \"%1$s\""
+msgstr "Supprimer le modèle «%1$s»"
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:419
+msgid "This model is used by one or more vehicles, it cannot be deleted."
+msgstr ""
+"Ce modèle est utilisé par un ou plusieurs véhicules, il ne peut être "
+"supprimé."
+
+#: ../lib/GaletteAuto/Controllers/Crud/ModelsController.php:424
+msgid "An error occurred while deleting model."
+msgstr "Une erreur est survenue lors de la suppression du modèle."
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:325
+msgid "New"
+msgstr "Nouveau"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:331
+#, php-format
+msgid "Change '%s'"
+msgstr "Modifier « %s »"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:413
+#: ../lib/GaletteAuto/Model.php:184
+msgid "- You must provide a value!"
+msgstr "- Vous devez fournir une valeur !"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:424
+msgid "New %property has been added!"
+msgstr "La %property a été enregistrée !"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:425
+msgid "%property has been saved!"
+msgstr "%property a été enregistrée !"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:486
+#, php-format
+msgid "Show '%s' brand"
+msgstr "Afficher la marque « %s »"
+
+#: ../lib/GaletteAuto/Controllers/Crud/PropertiesController.php:544
+#, php-format
+msgid "Remove %1$s %2$s"
+msgstr "Supprimer %1$s %2$s"
+
+#: ../lib/GaletteAuto/Controllers/PreferencesController.php:53
+msgid "Cars preferences"
+msgstr "Préférences de Cars"
+
+#: ../lib/GaletteAuto/Controllers/PreferencesController.php:86
+msgid "Preferences have been successfully stored!"
+msgstr "Les préférences ont été sauvegardées avec succès !"
+
+#: ../lib/GaletteAuto/Finition.php:38
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:109
+msgid "Finitions list"
+msgstr "Liste des finitions"
+
+#: ../lib/GaletteAuto/Finition.php:46
+msgid "Add new finition"
+msgstr "Ajouter une finition"
+
+#: ../lib/GaletteAuto/Finition.php:59
+#, php-format
+msgid "%count finition"
+msgid_plural "%count finitions"
+msgstr[0] "%count finition"
+msgstr[1] "%count finitions"
+
+#: ../lib/GaletteAuto/Finition.php:72
+#, php-format
+msgid "%1$s finition has been successfully deleted."
+msgid_plural "%1$s finitions have been successfully deleted."
+msgstr[0] "%1$s finition a été supprimée avec succès."
+msgstr[1] "%1$s finitions ont été supprimées avec succès."
+
+#: ../lib/GaletteAuto/Finition.php:86
+msgid "This finition is used by one or more vehicles, it cannot be deleted."
+msgstr ""
+"Cette finition est utilisée par un ou plusieurs véhicules, elle ne peut être "
+"supprimée."
+
+#: ../lib/GaletteAuto/Finition.php:94
+msgid "An error occurred trying to remove finition :/"
+msgstr "Une erreur est survenue lors de la suppression de la finition :/"
+
+#: ../lib/GaletteAuto/Model.php:178
+msgid "- You must select a brand!"
+msgstr "- Vous devez sélectionner une marque !"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:66
+msgid "Manage vehicles of other members, and change their owner"
+msgstr "Gérer les véhicules des autres adhérents, et changer leur propriétaire"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:72
+msgid "Create and edit vehicles models"
+msgstr "Créer et modifier des modèles de véhicules"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:78
+msgid ""
+"Manage brands, colors, states, finitions, bodies and transmissions, and "
+"remove models"
+msgstr ""
+"Gérer les marques, couleurs, états, finitions, carrosseries et "
+"transmissions, et supprimer des modèles"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:105 ../lib/GaletteAuto/State.php:38
+msgid "States list"
+msgstr "Liste des états"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:117
+#: ../lib/GaletteAuto/Transmission.php:38
+msgid "Transmissions list"
+msgstr "Liste des transmissions"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:128
 msgid "Preferences"
 msgstr "Préférences"
 
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:151
-#: ../lib/GaletteAuto/PluginGaletteAuto.php:179
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:136
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:164
+msgid "Cars"
+msgstr "Voitures"
+
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:206
+#: ../lib/GaletteAuto/PluginGaletteAuto.php:234
 msgid "Vehicles"
 msgstr "Véhicules"
 
-#: ../lib/GaletteAuto/Model.php:180
-msgid "- You must select a brand!"
-msgstr "- Vous devez sélectionner une marque !"
+#: ../lib/GaletteAuto/Repository/Vehicles.php:179
+msgid "New car added"
+msgstr "Nouveau véhicule ajouté"
+
+#: ../lib/GaletteAuto/Repository/Vehicles.php:188
+msgid "Car updated"
+msgstr "Véhicule mis à jour"
+
+#: ../lib/GaletteAuto/Repository/Vehicles.php:282
+msgid "Delete vehicles cards"
+msgstr "Supprimer les fiches des véhicules"
+
+#: ../lib/GaletteAuto/Repository/Vehicles.php:315
+msgid "Vehicle picture deleted"
+msgstr "Photo du véhicule supprimée"
+
+#: ../lib/GaletteAuto/State.php:46
+msgid "Add new state"
+msgstr "Ajouter un nouvel état"
+
+#: ../lib/GaletteAuto/State.php:59
+#, php-format
+msgid "%count state"
+msgid_plural "%count states"
+msgstr[0] "%count statut"
+msgstr[1] "%count statuts"
+
+#: ../lib/GaletteAuto/State.php:72
+#, php-format
+msgid "%1$s state has been successfully deleted."
+msgid_plural "%1$s states have been successfully deleted."
+msgstr[0] "%1$s status a été supprimé avec succès."
+msgstr[1] "%1$s status ont été supprimés avec succès."
+
+#: ../lib/GaletteAuto/State.php:86
+msgid "This state is used by one or more vehicles, it cannot be deleted."
+msgstr ""
+"Ce status est utilisé par un ou plusieurs véhicules, il ne peut être "
+"supprimé."
+
+#: ../lib/GaletteAuto/State.php:94
+msgid "An error occurred trying to remove state :/"
+msgstr "Une erreur est survenue lors de la suppression du status :/"
+
+#: ../lib/GaletteAuto/Transmission.php:46
+msgid "Add new transmission"
+msgstr "Ajouter une transmission"
+
+#: ../lib/GaletteAuto/Transmission.php:59
+#, php-format
+msgid "%count transmission"
+msgid_plural "%count transmissions"
+msgstr[0] "%count transmission"
+msgstr[1] "%count transmissions"
+
+#: ../lib/GaletteAuto/Transmission.php:72
+#, php-format
+msgid "%1$s transmission has been successfully deleted."
+msgid_plural "%1$s transmissions have been successfully deleted."
+msgstr[0] "%1$s transmission a été supprimée avec succès."
+msgstr[1] "%1$s transmissions ont été supprimées avec succès."
+
+#: ../lib/GaletteAuto/Transmission.php:86
+msgid ""
+"This transmission is used by one or more vehicles, it cannot be deleted."
+msgstr ""
+"Cette transmission est utilisée par un ou plusieurs véhicules, elle ne peut "
+"être supprimée."
+
+#: ../lib/GaletteAuto/Transmission.php:94
+msgid "An error occurred trying to remove transmission :/"
+msgstr "Une erreur est survenue lors de la suppression de la transmission :/"
+
+#: ../templates/default/history.html.twig:18
+#: ../templates/default/history.html.twig:36
+#: ../templates/default/public_vehicles_list.html.twig:14
+#: ../templates/default/public_vehicles_list.html.twig:67
+#: ../templates/default/vehicles.html.twig:149
+#: ../templates/default/vehicles.html.twig:160
+#: ../templates/default/vehicles_list.html.twig:12
+#: ../templates/default/vehicles_list.html.twig:64
+msgid "Owner"
+msgstr "Propriétaire"
+
+#: ../templates/default/history.html.twig:57
+msgid "no history entries"
+msgstr "aucune entrée dans l'historique"
+
+# Chaîne Javascript !
+#: ../templates/default/history_modal.js.twig:13
+msgid "Car's history"
+msgstr "Historique de la voiture"
+
+#: ../templates/default/history_modal.js.twig:23
+msgid "An error occurred displaying history :("
+msgstr "Une erreur est survenue lors de l'affichage de l'historique :("
 
 #: ../templates/default/model.html.twig:25
 #: ../templates/default/vehicles.html.twig:39
@@ -609,58 +650,6 @@ msgstr ""
 msgid "Add a brand"
 msgstr "Ajouter une marque"
 
-#: ../templates/default/vehicles_list.html.twig:12
-#: ../templates/default/vehicles_list.html.twig:64
-#: ../templates/default/public_vehicles_list.html.twig:14
-#: ../templates/default/public_vehicles_list.html.twig:67
-#: ../templates/default/history.html.twig:18
-#: ../templates/default/history.html.twig:36
-#: ../templates/default/vehicles.html.twig:149
-#: ../templates/default/vehicles.html.twig:160
-msgid "Owner"
-msgstr "Propriétaire"
-
-#: ../templates/default/vehicles_list.html.twig:108
-msgid "No vehicle selected"
-msgstr "Aucun véhicule sélectionné"
-
-#: ../templates/default/vehicles_list.html.twig:108
-msgid ""
-"Please make sure to select at least one vehicle from the list to perform "
-"this action."
-msgstr ""
-"Assurez-vous de sélectionner au moins un véhicule dans la liste avant "
-"d’effectuer cette action."
-
-#: ../templates/default/vehicles_list.html.twig:31
-#: ../templates/default/public_vehicles_list.html.twig:33
-#, php-format
-msgid "%count vehicle"
-msgid_plural "%count vehicles"
-msgstr[0] "%count véhicule"
-msgstr[1] "%count véhicules"
-
-#: ../templates/default/vehicles_list.html.twig:47
-msgid "Add new vehicle"
-msgstr "Ajouter un nouveau véhicule"
-
-#: ../templates/default/vehicles_list.html.twig:69
-msgid "Edit %vehicle"
-msgstr "Modifier %vehicle"
-
-#: ../templates/default/vehicles_list.html.twig:74
-msgid "%vehiclename: remove from database"
-msgstr "%vehiclename : supprimer de la base"
-
-#: ../templates/default/vehicles_list.html.twig:96
-msgid "No car has been registered yet for your account."
-msgstr "Aucun véhicule n'a été enregistré pour votre compte."
-
-#: ../templates/default/vehicles_list.html.twig:96
-#: ../templates/default/public_vehicles_list.html.twig:90
-msgid "No car in the database"
-msgstr "Aucun véhicule dans la base"
-
 #: ../templates/default/models_list.html.twig:27
 #, php-format
 msgid "%count model"
@@ -677,20 +666,50 @@ msgstr "Ajouter un nouveau modèle"
 msgid "Edit %property"
 msgstr "Modifier %property"
 
-#: ../templates/default/models_list.html.twig:55
+#: ../templates/default/models_list.html.twig:56
 #: ../templates/default/object_list.html.twig:52
 msgid "%property: remove from database"
 msgstr "%property : supprimer de la base"
 
-#: ../templates/default/models_list.html.twig:59
+#: ../templates/default/models_list.html.twig:61
 #: ../templates/default/object_list.html.twig:56
 msgid "no record found"
 msgstr "aucun enregistrement trouvé"
+
+#: ../templates/default/object_show.html.twig:24
+#, php-format
+msgid "Registered models for the brand '%s'"
+msgstr "Modèles enregistrés pour la marque « %s »"
+
+#: ../templates/default/object_show.html.twig:40
+#, php-format
+msgid "The brand '%s' does not have any registered model at this time."
+msgstr "La marque « %s » ne possède pas de modèles à l'heure actuelle."
+
+#: ../templates/default/preferences.html.twig:12
+msgid "Required fields"
+msgstr "Champs obligatoires"
+
+#: ../templates/default/preferences.html.twig:13
+msgid ""
+"Model, brand, dates, color, state, body, transmission and finition are "
+"always required."
+msgstr ""
+"Modèle, marque, dattes, couleur, état, corps, transmission et finition sont "
+"toujours requis."
 
 #: ../templates/default/public_vehicles_list.html.twig:14
 #: ../templates/default/public_vehicles_list.html.twig:70
 msgid "Description"
 msgstr "Description"
+
+#: ../templates/default/public_vehicles_list.html.twig:33
+#: ../templates/default/vehicles_list.html.twig:31
+#, php-format
+msgid "%count vehicle"
+msgid_plural "%count vehicles"
+msgstr[0] "%count véhicule"
+msgstr[1] "%count véhicules"
 
 #: ../templates/default/public_vehicles_list.html.twig:60
 #: ../templates/default/vehicles.html.twig:132
@@ -712,40 +731,10 @@ msgstr "%1$s cc"
 msgid "%1$s hp"
 msgstr "%1$s chevaux"
 
-#: ../templates/default/object_show.html.twig:24
-#, php-format
-msgid "Registered models for the brand '%s'"
-msgstr "Modèles enregistrés pour la marque « %s »"
-
-#: ../templates/default/object_show.html.twig:40
-#, php-format
-msgid "The brand '%s' does not have any registered model at this time."
-msgstr "La marque « %s » ne possède pas de modèles à l'heure actuelle."
-
-#: ../templates/default/history.html.twig:57
-msgid "no history entries"
-msgstr "aucune entrée dans l'historique"
-
-#: ../templates/default/preferences.html.twig:12
-msgid "Required fields"
-msgstr "Champs obligatoires"
-
-#: ../templates/default/preferences.html.twig:13
-msgid ""
-"Model, brand, dates, color, state, body, transmission and finition are "
-"always required."
-msgstr ""
-"Modèle, marque, dattes, couleur, état, corps, transmission et finition sont "
-"toujours requis."
-
-# Chaîne Javascript !
-#: ../templates/default/history_modal.js.twig:13
-msgid "Car's history"
-msgstr "Historique de la voiture"
-
-#: ../templates/default/history_modal.js.twig:23
-msgid "An error occurred displaying history :("
-msgstr "Une erreur est survenue lors de l'affichage de l'historique :("
+#: ../templates/default/public_vehicles_list.html.twig:90
+#: ../templates/default/vehicles_list.html.twig:96
+msgid "No car in the database"
+msgstr "Aucun véhicule dans la base"
 
 #: ../templates/default/vehicles.html.twig:24
 #: ../templates/default/vehicles.html.twig:52
@@ -800,6 +789,34 @@ msgstr "Choisissez une finition"
 #: ../templates/default/vehicles.html.twig:267
 msgid "Choose a fuel"
 msgstr "Choisissez un carburant"
+
+#: ../templates/default/vehicles_list.html.twig:108
+msgid "No vehicle selected"
+msgstr "Aucun véhicule sélectionné"
+
+#: ../templates/default/vehicles_list.html.twig:108
+msgid ""
+"Please make sure to select at least one vehicle from the list to perform "
+"this action."
+msgstr ""
+"Assurez-vous de sélectionner au moins un véhicule dans la liste avant "
+"d’effectuer cette action."
+
+#: ../templates/default/vehicles_list.html.twig:47
+msgid "Add new vehicle"
+msgstr "Ajouter un nouveau véhicule"
+
+#: ../templates/default/vehicles_list.html.twig:69
+msgid "Edit %vehicle"
+msgstr "Modifier %vehicle"
+
+#: ../templates/default/vehicles_list.html.twig:74
+msgid "%vehiclename: remove from database"
+msgstr "%vehiclename : supprimer de la base"
+
+#: ../templates/default/vehicles_list.html.twig:96
+msgid "No car has been registered yet for your account."
+msgstr "Aucun véhicule n'a été enregistré pour votre compte."
 
 #~ msgid "- No id provided for modifying this record! (internal)"
 #~ msgstr ""
