@@ -15,7 +15,7 @@ return new PluginDefinition(
     desc: 'Plugin to manage Automobile clubs', //Short description
     author: 'Johan Cwiklinski',                //Author
     version: '2.3.0',                          //Version
-    compver: '1.4.0',                          //Galette compatible version
+    compver: '2.0.0',                          //Galette compatible version
     route: 'auto',                             //routing name
     date: '2026-10-03',                        //Release date
     acls: [                                    //routes permissions
