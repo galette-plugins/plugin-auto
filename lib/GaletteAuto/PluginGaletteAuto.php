@@ -16,7 +16,9 @@ use Galette\Access\Permission;
 use Galette\Core\Authentication;
 use Galette\Core\Db;
 use Galette\Core\Login;
+use Galette\Core\ObjectFactory;
 use Galette\Core\Plugins\DashboardProviderInterface;
+use Galette\Core\Plugins\DynamicFormsProviderInterface;
 use Galette\Core\Plugins\InstallableInterface;
 use Galette\Core\Plugins\InstallInitInterface;
 use Galette\Core\Plugins\MemberActionProviderInterface;
@@ -25,8 +27,10 @@ use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Entity\Adherent;
 use Galette\Core\GalettePlugin;
+use Galette\Interfaces\DynamicsInterface;
 use Laminas\Db\Metadata\Object\ConstraintObject;
 use Laminas\Db\Metadata\Source\Factory;
+use Slim\Routing\RouteParser;
 
 /**
  * Galette Auto plugin main class
@@ -41,6 +45,7 @@ class PluginGaletteAuto extends GalettePlugin implements
     InstallableInterface,
     InstallInitInterface,
     PublicPagesProviderInterface,
+    DynamicFormsProviderInterface,
     PermissionsProviderInterface
 {
     #[Inject]
@@ -49,6 +54,8 @@ class PluginGaletteAuto extends GalettePlugin implements
     private readonly Login $login; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
     #[Inject]
     private readonly AccessControl $accessControl; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
+    #[Inject]
+    private readonly ObjectFactory $factory; //@phpstan-ignore property.uninitializedReadonly,property.onlyRead (injected from DI)
 
     /**
      * Get the permissions the plugin declares
@@ -219,6 +226,57 @@ class PluginGaletteAuto extends GalettePlugin implements
     public function getPublicPageLabel(string $id): string
     {
         return _T("Vehicles", "auto");
+    }
+
+    /**
+     * Get the dynamic fields forms the plugin declares
+     *
+     * @return array<string, class-string>
+     */
+    public function getDynamicForms(): array
+    {
+        return [Auto::DYNAMIC_FORM => Auto::class];
+    }
+
+    /**
+     * Get the label of a declared dynamic fields form
+     *
+     * @param string $form Form name
+     */
+    public function getDynamicFormLabel(string $form): string
+    {
+        return _T("Vehicles", "auto");
+    }
+
+    /**
+     * Get a vehicle, if the user can manage its owner
+     *
+     * @param string $form  Form name
+     * @param int    $id    Vehicle identifier
+     * @param Login  $login Current user
+     */
+    public function getDynamicFormObject(string $form, int $id, Login $login): ?DynamicsInterface
+    {
+        $vehicle = $this->factory->make(Auto::class, ['login' => $login]);
+        if (!$vehicle->load($id)) {
+            return null;
+        }
+
+        $access = $this->factory->make(VehicleAccess::class, ['login' => $login]);
+        return $access->canManageMember((int)$vehicle->getOwnerId()) ? $vehicle : null;
+    }
+
+    /**
+     * Get the vehicles list, to go back to when a file cannot be sent
+     *
+     * @param string      $form        Form name
+     * @param int         $id          Vehicle identifier
+     * @param RouteParser $routeparser Route parser
+     */
+    public function getDynamicFormReturnUrl(string $form, int $id, RouteParser $routeparser): string
+    {
+        $access = $this->factory->make(VehicleAccess::class);
+        return $routeparser->urlFor($access->isManager() ? 'vehiclesList' : 'myVehiclesList');
     }
 
     /**
