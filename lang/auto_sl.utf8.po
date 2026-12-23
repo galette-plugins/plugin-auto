@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-01 12:32+0200\n"
-"PO-Revision-Date: 2026-12-22 18:37+0000\n"
+"PO-Revision-Date: 2026-12-23 12:49+0000\n"
 "Last-Translator: Jože Felicijan <felicijan@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/galette/auto-"
@@ -201,7 +201,7 @@ msgstr "Pri brisanju modela je prišlo do napake."
 #: ../templates/default/public_vehicles_list.html.twig:57
 #: ../templates/default/vehicles.html.twig:34
 msgid "Name"
-msgstr "Ime"
+msgstr "Ime in priimek"
 
 #: ../lib/GaletteAuto/Auto.php:113 ../templates/default/model.html.twig:19
 #: ../templates/default/vehicles_list.html.twig:12
@@ -636,10 +636,10 @@ msgstr "Za izvedbo tega dejanja izberite vsaj eno vozilo s seznama."
 #, php-format
 msgid "%count vehicle"
 msgid_plural "%count vehicles"
-msgstr[0] "%count vozil"
-msgstr[1] "%count vozilo"
-msgstr[2] "%count vozil"
-msgstr[3] "%count vozila"
+msgstr[0] "%count vozilo"
+msgstr[1] "%count vozila"
+msgstr[2] "%count vozila"
+msgstr[3] "%count vozil"
 
 #: ../templates/default/vehicles_list.html.twig:47
 msgid "Add new vehicle"
