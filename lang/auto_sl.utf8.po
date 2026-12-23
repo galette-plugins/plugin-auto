@@ -8,9 +8,9 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-12-22 13:46+0100\n"
-"PO-Revision-Date: 2026-12-23 12:49+0000\n"
-"Last-Translator: Jože Felicijan "
-"<felicijan@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-24 04:12+0000\n"
+"Last-Translator: Jože Felicijan <felicijan@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/galette/auto-"
 "plugin/sl/>\n"
 "Language: sl\n"
@@ -496,17 +496,19 @@ msgstr "- Izbrati morate blagovno znamko!"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:66
 msgid "Manage vehicles of other members, and change their owner"
-msgstr ""
+msgstr "Upravljajte vozila drugih članov in spreminjajte njihovega lastnika"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:72
 msgid "Create and edit vehicles models"
-msgstr ""
+msgstr "Ustvarite in urejajte modele vozil"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:78
 msgid ""
 "Manage brands, colors, states, finitions, bodies and transmissions, and "
 "remove models"
 msgstr ""
+"Upravljajte znamke, barve, stanja, izvedbe, karoserije in menjalnike ter "
+"odstranite modele"
 
 #: ../lib/GaletteAuto/PluginGaletteAuto.php:105 ../lib/GaletteAuto/State.php:38
 msgid "States list"
