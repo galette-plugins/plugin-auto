@@ -14,12 +14,14 @@ use Galette\Controllers\Attributes\Route;
 use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
 use GaletteAuto\AbstractObject;
+use GaletteAuto\Auto;
 use GaletteAuto\Body;
 use GaletteAuto\Brand;
 use GaletteAuto\Color;
 use GaletteAuto\Finition;
 use GaletteAuto\State;
 use GaletteAuto\Transmission;
+use GaletteAuto\VehicleType;
 use Slim\Exception\HttpNotFoundException;
 use Slim\Psr7\Request;
 use Slim\Psr7\Response;
@@ -40,6 +42,31 @@ class PropertiesController extends AbstractPluginController
      */
     #[Inject("Plugin Galette Auto")]
     protected array $module_info;
+
+    /**
+     * List brands
+     *
+     * @param string|null     $option One of 'page' or 'order'
+     * @param string|int|null $value  Value of the option
+     */
+    #[Route(
+        name: 'typesList',
+        pattern: '/types[/{option:page|order}/{value:\d+}]'
+    )]
+    public function typesList(
+        Request $request,
+        Response $response,
+        ?string $option = null,
+        string|int|null $value = null
+    ): Response {
+        return $this->propertiesList(
+            request: $request,
+            response: $response,
+            obj: new VehicleType($this->zdb),
+            option: $option,
+            value: $value
+        );
+    }
 
     /**
      * List brands
@@ -253,7 +280,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'propertyFilter',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/filter',
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/filter',
         methods: 'POST'
     )]
     public function filter(Request $request, Response $response, string $property): Response
@@ -287,7 +314,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'propertyAdd',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/add'
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/add'
     )]
     public function propertyAdd(Request $request, Response $response, string $property): Response
     {
@@ -309,7 +336,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'propertyEdit',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/edit/{id:\d+}'
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/edit/{id:\d+}'
     )]
     public function propertyEdit(
         Request $request,
@@ -332,10 +359,13 @@ class PropertiesController extends AbstractPluginController
             );
         }
 
-        //value from a failed submission
+        //values from a failed submission
         $values = $this->pullFormValues('auto_' . $property . '_' . ($object->getId() ?? 'new'));
         if ($values !== null) {
             $object->setValue((string)($values['value'] ?? ''));
+            if ($object instanceof VehicleType) {
+                $object->setFields((array)($values['fields'] ?? []));
+            }
         }
 
         $params = [
@@ -344,6 +374,16 @@ class PropertiesController extends AbstractPluginController
             'obj'           => $object,
             'set'           => $property,
         ];
+
+        if ($object instanceof VehicleType) {
+            $auto = $this->factory->make(Auto::class);
+            $labels = [];
+            foreach (VehicleType::FIELDS as $field) {
+                $labels[$field] = $auto->getPropName($field);
+            }
+            $params['fields_labels'] = $labels;
+            $params['fields_modes'] = VehicleType::getModes();
+        }
 
         // display page
         $this->view->render(
@@ -361,7 +401,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'doPropertyAdd',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/add',
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/add',
         methods: 'POST'
     )]
     public function doPropertyAdd(
@@ -387,7 +427,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'doPropertyEdit',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/edit/{id:\d+}',
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/edit/{id:\d+}',
         methods: 'POST'
     )]
     public function doPropertyEdit(
@@ -409,10 +449,15 @@ class PropertiesController extends AbstractPluginController
         }
 
         $value = $post[$object->getField()] ?? null;
+        $posted = ['value' => (string)($value ?? '')];
         if ($value == null) {
             $error_detected[] = _T("- You must provide a value!", "auto");
         } else {
             $object->setValue($value);
+        }
+        if ($object instanceof VehicleType) {
+            $posted['fields'] = (array)($post['fields'] ?? []);
+            $object->setFields($posted['fields']);
         }
 
         if (count($error_detected) == 0) {
@@ -437,21 +482,10 @@ class PropertiesController extends AbstractPluginController
         $route = $object::getListRoute($this->routeparser);
 
         if (count($error_detected) > 0) {
-            $this->keepFormValues(
-                'auto_' . $property . '_' . ($is_new ? 'new' : (int)$id),
-                ['value' => (string)($value ?? '')]
-            );
-            if ($is_new) {
-                $route = $this->routeparser->urlFor('propertyAdd', ['property' => $property]);
-            } else {
-                $route = $this->routeparser->urlFor(
-                    'propertyEdit',
-                    [
-                        'property' => $property,
-                        'id' => (string)$id
-                    ]
-                );
-            }
+            $this->keepFormValues('auto_' . $property . '_' . ($is_new ? 'new' : (int)$id), $posted);
+            $route = $is_new
+                ? $this->routeparser->urlFor('propertyAdd', ['property' => $property])
+                : $this->routeparser->urlFor('propertyEdit', ['property' => $property, 'id' => (string)$id]);
 
             foreach ($error_detected as $error) {
                 $this->flash->addMessage(
@@ -518,7 +552,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'removeProperty',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/remove/{id:\d+}'
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/remove/{id:\d+}'
     )]
     public function removeProperty(Request $request, Response $response, string $property, int $id): Response
     {
@@ -564,7 +598,7 @@ class PropertiesController extends AbstractPluginController
      */
     #[Route(
         name: 'doRemoveProperty',
-        pattern: '/{property:brand|color|state|finition|body|transmission}/remove[/{id:\d+}]',
+        pattern: '/{property:brand|color|state|finition|body|transmission|type}/remove[/{id:\d+}]',
         methods: 'POST'
     )]
     public function doRemoveProperty(Request $request, Response $response, string $property, ?int $id = null): Response

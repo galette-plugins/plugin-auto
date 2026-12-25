@@ -21,7 +21,6 @@ use Galette\Core\Plugins\InstallableInterface;
 use Galette\Core\Plugins\MemberActionProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PermissionsProviderInterface;
-use Galette\Core\Plugins\PreferencesProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Entity\Adherent;
 use Galette\Core\GalettePlugin;
@@ -40,7 +39,6 @@ class PluginGaletteAuto extends GalettePlugin implements
     MemberActionProviderInterface,
     InstallableInterface,
     PublicPagesProviderInterface,
-    PreferencesProviderInterface,
     PermissionsProviderInterface
 {
     #[Inject]
@@ -75,7 +73,7 @@ class PluginGaletteAuto extends GalettePlugin implements
             ),
             new Permission(
                 name: 'auto:configure',
-                label: _T('Manage brands, colors, states, finitions, bodies and transmissions, and remove models', 'auto'),
+                label: _T('Manage vehicle types, brands, colors, states, finitions, bodies and transmissions, and remove models', 'auto'),
                 level: Authentication::ACCESS_STAFF,
                 group: false
             )
@@ -97,6 +95,10 @@ class PluginGaletteAuto extends GalettePlugin implements
             $settings = [];
             if ($this->accessControl->can('auto:configure')) {
                 $settings = [
+                    [
+                        'label' => _T("Vehicle types list", "auto"),
+                        'route' => ['name' => 'typesList']
+                    ],
                     [
                         'label' => _T("Colors list", "auto"),
                         'route' => ['name' => 'colorsList']
@@ -121,12 +123,6 @@ class PluginGaletteAuto extends GalettePlugin implements
                         'label' => _T("Brands list", "auto"),
                         'route' => ['name' => 'brandsList']
                     ],
-                ];
-            }
-            if ($login->isAdmin()) {
-                $settings[] = [
-                    'label' => _T("Preferences", "auto"),
-                    'route' => ['name' => 'autoPreferences']
                 ];
             }
             if ($settings !== []) {
@@ -181,17 +177,6 @@ class PluginGaletteAuto extends GalettePlugin implements
         }
 
         return $menus;
-    }
-
-
-    /**
-     * Get the preferences the plugin declares
-     *
-     * @return array<string, array<string, mixed>>
-     */
-    public function getPreferences(): array
-    {
-        return AutoPreferences::getSchema();
     }
 
     /**
@@ -332,7 +317,8 @@ class PluginGaletteAuto extends GalettePlugin implements
      * Version of tables installed before plugins versions were recorded
      *
      * Vehicles of a removed member are removed along since 1.1; pictures
-     * table has been dropped in 1.2, when pictures were stored on disk only.
+     * table has been dropped in 1.2, when pictures were stored on disk only;
+     * vehicles have a type since 1.3.
      */
     public function getLegacyDbVersion(): ?float
     {
@@ -347,9 +333,9 @@ class PluginGaletteAuto extends GalettePlugin implements
                 return 1.0;
             }
         }
-        if ($this->zdb->tableExists(AUTO_PREFIX . 'pictures')) {
-            return 1.1;
+        if ($this->zdb->tableExists(AUTO_PREFIX . VehicleType::TABLE)) {
+            return null;
         }
-        return null;
+        return $this->zdb->tableExists(AUTO_PREFIX . 'pictures') ? 1.1 : 1.2;
     }
 }
