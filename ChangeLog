@@ -8,6 +8,7 @@
 - Color, state, body, transmission, finition and dates of vehicles can be optional
 - Two-stroke mix fuel
 - Vehicles lists can be sorted on type
+- Car and motorbike vehicle types are created on install
 
 * 2026-10-03 - 2.3.0
 - Galette 1.3 compatible
