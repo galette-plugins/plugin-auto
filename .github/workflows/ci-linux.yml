@@ -33,5 +33,7 @@ jobs:
     uses: galette/.github/.github/workflows/plugin-tests.yml@main
     with:
       tests-path: tests/GaletteAuto/
+      dockerhub-username: ${{ vars.DOCKERHUB_USERNAME }}
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
