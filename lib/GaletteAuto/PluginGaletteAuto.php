@@ -331,25 +331,49 @@ class PluginGaletteAuto extends GalettePlugin implements
     /**
      * Version of tables installed before plugins versions were recorded
      *
-     * Vehicles of a removed member are removed along since 1.1; pictures
-     * table has been dropped in 1.2, when pictures were stored on disk only.
+     * Since 1.1, vehicles of a removed member are removed along, and foreign
+     * keys are named on MySQL; pictures table has been dropped in 1.2, when
+     * pictures were stored on disk only.
      */
     public function getLegacyDbVersion(): ?float
     {
-        $metadata = Factory::createSourceFromAdapter($this->zdb->db);
-        /** @var ConstraintObject $constraint */
-        foreach ($metadata->getConstraints(PREFIX_DB . AUTO_PREFIX . Auto::TABLE) as $constraint) {
-            if (
-                $constraint->isForeignKey()
-                && $constraint->getColumns() === [Adherent::PK]
-                && $constraint->getDeleteRule() !== 'CASCADE'
-            ) {
-                return 1.0;
+        if ($this->zdb->isPostgres()) {
+            $metadata = Factory::createSourceFromAdapter($this->zdb->db);
+            /** @var ConstraintObject $constraint */
+            foreach ($metadata->getConstraints(PREFIX_DB . AUTO_PREFIX . Auto::TABLE) as $constraint) {
+                if (
+                    $constraint->isForeignKey()
+                    && $constraint->getColumns() === [Adherent::PK]
+                    && $constraint->getDeleteRule() !== 'CASCADE'
+                ) {
+                    return 1.0;
+                }
             }
+        } elseif (!self::hasNamedForeignKeys($this->zdb)) {
+            return 1.0;
         }
         if ($this->zdb->tableExists(AUTO_PREFIX . 'pictures')) {
             return 1.1;
         }
         return null;
+    }
+
+    /**
+     * Do MySQL foreign keys have the names given since 1.1?
+     *
+     * Laminas metadata are not used: MariaDB 12 names keys "1", "2"... in every
+     * table, and they mix up the ones of all tables.
+     *
+     * @param Db $zdb Database instance
+     */
+    public static function hasNamedForeignKeys(Db $zdb): bool
+    {
+        $table = PREFIX_DB . AUTO_PREFIX . Auto::TABLE;
+        $keys = $zdb->queryRows(
+            'SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS'
+            . " WHERE TABLE_SCHEMA = DATABASE() AND CONSTRAINT_TYPE = 'FOREIGN KEY'"
+            . " AND TABLE_NAME = '$table' AND CONSTRAINT_NAME = '{$table}_id_adh_fkey'"
+        );
+        return $keys->count() > 0;
     }
 }

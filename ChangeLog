@@ -4,6 +4,7 @@
 - Vehicles pictures are stored on disk only
 - Public vehicles page moves to /plugins/auto/public/vehicles
 - Photos for sample vehicles, and some classic and rally cars
+- Fix database update on MariaDB 12, when several instances share the database and plugin was installed before 2.3.0
 
 * 2026-10-03 - 2.3.0
 - Galette 1.3 compatible
