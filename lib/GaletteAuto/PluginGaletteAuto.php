@@ -253,7 +253,7 @@ class PluginGaletteAuto extends GalettePlugin implements
                 'route' => [
                     'name' => 'myVehiclesList'
                 ],
-                'icon' => 'oncoming_automobile'
+                'image' => 'images/dashboard.svg'
             ]
         ];
     }
