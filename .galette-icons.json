@@ -1,0 +1,6 @@
+{
+    "version": "1.2.0",
+    "icons": {
+        "webroot/images/dashboard.svg": "plugins/auto"
+    }
+}

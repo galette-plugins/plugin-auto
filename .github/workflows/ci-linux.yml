@@ -37,3 +37,13 @@ jobs:
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  icons:
+    name: Check drawings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Same version as in .galette-icons.json
+      - name: Compare drawings with galette/icons
+        uses: galette/icons@1.2.0
