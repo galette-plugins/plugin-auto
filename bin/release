@@ -416,6 +416,7 @@ def add_libs(rel_name, galette_archive):
     # development only, nothing a Galette installation needs
     todrop = [
         '.docheader',
+        '.galette-icons.json',
         '.gitignore',
         '.php-cs-fixer.dist.php',
         '.phpcs.xml',
