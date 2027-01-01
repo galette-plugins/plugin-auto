@@ -99,7 +99,15 @@
                 {{ _T("Car's photo", "auto") }}
             </div>
             <div class="active content">
-                <img src="{% if car.getId() %}{{ url_for("vehiclePhoto", {"id": car.getId()}) }}{% else %}{{ url_for("vehiclePhoto") }}{% endif %}" class="picture" width="{{ car.picture.getOptimalWidth() }}" height="{{ car.picture.getOptimalHeight() }}" alt="{{ _T("Car's photo", "auto") }}"/><br/>
+                {% set picture = car.picture %}
+                {# a photo that is stored larger than it is displayed can be enlarged #}
+                {% if car.hasPicture() and (picture.getWidth() > picture.getOptimalWidth() or picture.getHeight() > picture.getOptimalHeight()) %}
+                <a href="{{ url_for("vehiclePhoto", {"id": car.getId(), "size": "full"}) }}" class="fullimage" title="{{ _T("View full size photo") }}">
+                    <img src="{{ url_for("vehiclePhoto", {"id": car.getId()}) }}" srcset="{{ url_for("vehiclePhoto", {"id": car.getId(), "size": "thumb2x"}) }} 2x" class="picture" width="{{ picture.getOptimalWidth() }}" height="{{ picture.getOptimalHeight() }}" alt="{{ _T("Car's photo", "auto") }}"/>
+                </a><br/>
+                {% else %}
+                <img src="{% if car.getId() %}{{ url_for("vehiclePhoto", {"id": car.getId()}) }}{% else %}{{ url_for("vehiclePhoto") }}{% endif %}" class="picture" width="{{ picture.getOptimalWidth() }}" height="{{ picture.getOptimalHeight() }}" alt="{{ _T("Car's photo", "auto") }}"/><br/>
+                {% endif %}
                 {% if car.hasPicture() %}
                     {% include "components/forms/checkbox.html.twig" with {
                         id: 'del_photo',

@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace GaletteAuto\Controllers;
 
 use Galette\Controllers\Attributes\Route;
+use Galette\Core\PictureSize;
 use Galette\Middleware\PublicPages;
 use Analog\Analog;
 use Galette\Repository\Members;
@@ -171,20 +172,33 @@ class Controller extends AbstractPluginController
     /**
      * Vehicle photo
      *
-     * @param ?int $id Vehicle id
+     * @param ?int    $id   Vehicle id
+     * @param ?string $size Requested size; the displayed one when missing
      */
     #[Route(
         name: 'vehiclePhoto',
-        pattern: '/vehicle/photo[/{id:\d+}]',
+        pattern: '/vehicle/photo[/{id:\d+}[/{size:thumb|thumb2x|full}]]',
         requiresAuth: false
     )]
-    public function vehiclePhoto(Request $request, Response $response, ?int $id = null): Response
+    public function vehiclePhoto(Request $request, Response $response, ?int $id = null, ?string $size = null): Response
     {
         if ($id !== null && !$this->canViewVehicle($id)) {
             //not allowed: serve default picture
             $id = null;
         }
         $picture = new Picture($id);
+
+        $size = PictureSize::tryFrom((string)$size) ?? PictureSize::Thumb;
+        if ($id === null || !$this->canManageVehicles([$id])) {
+            //the stored photo is for those who manage the vehicle, the public page shows smaller ones
+            if ($size === PictureSize::Full) {
+                $size = PictureSize::Thumb2x;
+            }
+            //not even when its smaller version cannot be made
+            if (!$picture->fitsIn($size) && $picture->getPath($size) === $picture->getPath()) {
+                $picture = new Picture();
+            }
+        }
 
         $response = $response->withHeader('Content-Type', $picture->getMime())
             ->withHeader('Content-Transfer-Encoding', 'binary')
@@ -193,7 +207,7 @@ class Controller extends AbstractPluginController
             ->withHeader('Pragma', 'public');
 
         $stream = fopen('php://memory', 'r+');
-        fwrite($stream, file_get_contents($picture->getPath()));
+        fwrite($stream, file_get_contents($picture->getPath($size)));
         rewind($stream);
 
         return $response->withBody(new \Slim\Psr7\Stream($stream));
