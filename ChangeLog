@@ -2,6 +2,7 @@
 - Galette 2.0 compatible
 - Permissions to manage vehicles of other members and to create and edit models, given to staff members and to group managers on their groups; to manage brands and other reference lists and to remove models, given to staff members
 - Vehicles pictures are stored on disk only
+- Vehicles photos are stored up to the size set in Galette; they are sharper on high density screens, and a click on the photo of the vehicle form displays it at full size
 - Public vehicles page moves to /plugins/auto/public/vehicles
 - Photos for sample vehicles, and some classic and rally cars
 - Fix database update on MariaDB 12, when several instances share the database and plugin was installed before 2.3.0

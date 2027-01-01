@@ -528,14 +528,38 @@ class Controller extends GaletteRoutingTestCase
     /**
      * Get vehicle photo checksum as current user
      *
+     * The photo is asked at twice the size it is displayed at: small enough,
+     * the stored one is served as is.
+     *
      * @param int $car_id Vehicle ID
      */
     private function getPhoto(int $car_id): string
     {
-        $request = $this->createRequest('vehiclePhoto', ['id' => (string)$car_id]);
+        $request = $this->createRequest('vehiclePhoto', ['id' => (string)$car_id, 'size' => 'thumb2x']);
         $test_response = $this->app->handle($request);
         $this->assertSame(200, $test_response->getStatusCode());
         return md5((string)$test_response->getBody());
+    }
+
+    /**
+     * Get the size of a vehicle photo, as current user
+     *
+     * @param int     $car_id Vehicle ID
+     * @param ?string $size   Requested size
+     *
+     * @return array{int, int}
+     */
+    private function getPhotoSize(int $car_id, ?string $size = null): array
+    {
+        $args = ['id' => (string)$car_id];
+        if ($size !== null) {
+            $args['size'] = $size;
+        }
+        $test_response = $this->app->handle($this->createRequest('vehiclePhoto', $args));
+        $this->assertSame(200, $test_response->getStatusCode());
+        $this->assertSame('image/jpeg', $test_response->getHeaderLine('Content-Type'));
+        [$width, $height] = \Safe\getimagesizefromstring((string)$test_response->getBody());
+        return [$width, $height];
     }
 
     /**
@@ -616,6 +640,105 @@ class Controller extends GaletteRoutingTestCase
                     unlink($file);
                 }
             }
+        }
+    }
+
+    /**
+     * Vehicle photo is served at the size it is displayed at, twice that size
+     * for high density screens, and as it is stored to those who manage the vehicle
+     */
+    public function testVehiclePhotoSizes(): void
+    {
+        $member_two = $this->getMemberTwo();
+        $car_id = $this->createVehicle($member_two->id);
+        $dir = GALETTE_PHOTOS_PATH . '/auto_photos/';
+        if (!is_dir($dir)) {
+            \Safe\mkdir($dir, 0o755, recursive: true);
+        }
+        //800x400
+        \Safe\copy(GALETTE_ROOT . '../tests/fake_image.jpg', $dir . $car_id . '.jpg');
+
+        try {
+            //owner
+            $this->logMember($this->dataAdherentTwo());
+            $this->assertSame([200, 100], $this->getPhotoSize($car_id));
+            $this->assertSame([200, 100], $this->getPhotoSize($car_id, 'thumb'));
+            $this->assertSame([400, 200], $this->getPhotoSize($car_id, 'thumb2x'));
+            $this->assertSame([800, 400], $this->getPhotoSize($car_id, 'full'));
+            $this->assertFileExists($dir . 'thumbs/' . $car_id . '_200.jpg');
+            $this->assertFileExists($dir . 'thumbs/' . $car_id . '_400.jpg');
+
+            //enlarged from the form, and sharper on high density screens
+            $body = (string)$this->app->handle($this->createRequest('vehicleEdit', ['id' => (string)$car_id]))->getBody();
+            $photo = $this->routeparser->urlFor('vehiclePhoto', ['id' => (string)$car_id]);
+            $this->assertStringContainsString('<a href="' . $photo . '/full" class="fullimage"', $body);
+            $this->assertStringContainsString('src="' . $photo . '" srcset="' . $photo . '/thumb2x 2x"', $body);
+            $this->assertStringContainsString('width="200" height="100"', $body);
+            $this->login->logout();
+
+            //visitors of the public page get the sizes it displays
+            $this->setPublicVehicles(\Galette\Enums\PublicPageVisibility::Everyone);
+            $this->assertSame([200, 100], $this->getPhotoSize($car_id));
+            $this->assertSame([400, 200], $this->getPhotoSize($car_id, 'thumb2x'));
+            $this->assertSame([400, 200], $this->getPhotoSize($car_id, 'full'));
+
+            //nor do they get the stored photo when a smaller version cannot be made
+            $blocker = $dir . 'thumbs/' . $car_id . '_400.jpg';
+            \Safe\unlink($blocker);
+            \Safe\mkdir($blocker);
+            try {
+                $response = $this->app->handle(
+                    $this->createRequest('vehiclePhoto', ['id' => (string)$car_id, 'size' => 'full'])
+                );
+                $this->assertSame(
+                    \Safe\file_get_contents((new \GaletteAuto\Picture())->getPath()),
+                    (string)$response->getBody()
+                );
+                $this->expectLogEntry(\Analog\Analog::WARNING, 'Unable to make a smaller version of');
+            } finally {
+                \Safe\rmdir($blocker);
+            }
+
+            //smaller versions are removed with the vehicle
+            $this->logMember($this->dataAdherentTwo());
+            $request = $this->createRequest('doRemoveVehicle', ['id' => (string)$car_id], 'POST')->withParsedBody([
+                'id' => (string)$car_id,
+                'confirm' => '1',
+                'redirect_uri' => $this->routeparser->urlFor('myVehiclesList'),
+            ]);
+            $this->assertSame(301, $this->app->handle($request)->getStatusCode());
+            $this->expectFlashData(['success_detected' => ['1 vehicles have been successfully deleted.']]);
+            $this->assertSame([], \Safe\glob($dir . 'thumbs/' . $car_id . '_*'));
+            $this->assertFileDoesNotExist($dir . $car_id . '.jpg');
+        } finally {
+            foreach ([$dir . $car_id . '.jpg', ...\Safe\glob($dir . 'thumbs/' . $car_id . '_*')] as $file) {
+                if (file_exists($file)) {
+                    \Safe\unlink($file);
+                }
+            }
+        }
+    }
+
+    /**
+     * A photo that is not stored larger than it is displayed is not enlarged
+     */
+    public function testSmallVehiclePhotoIsNotEnlarged(): void
+    {
+        $member_two = $this->getMemberTwo();
+        $car_id = $this->createVehicle($member_two->id);
+        $dir = GALETTE_PHOTOS_PATH . '/auto_photos/';
+        if (!is_dir($dir)) {
+            \Safe\mkdir($dir, 0o755, recursive: true);
+        }
+        \Safe\imagepng(\Safe\imagecreatetruecolor(150, 100), $dir . $car_id . '.png');
+
+        try {
+            $this->logMember($this->dataAdherentTwo());
+            $body = (string)$this->app->handle($this->createRequest('vehicleEdit', ['id' => (string)$car_id]))->getBody();
+            $this->assertStringNotContainsString('class="fullimage"', $body);
+            $this->assertStringContainsString('width="150" height="100"', $body);
+        } finally {
+            \Safe\unlink($dir . $car_id . '.png');
         }
     }
 
