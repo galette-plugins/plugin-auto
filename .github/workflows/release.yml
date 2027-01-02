@@ -31,6 +31,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # waits for an approval: the tag alone publishes nothing
+    environment: release
     steps:
       # The default branch, not the tag: bin/release archives the tag's tree
       # (git archive <tag>) but the tooling that does it has to be the current
