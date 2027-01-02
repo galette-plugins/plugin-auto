@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - develop
+      - '*.x'
     tags:
       - '*'
   pull_request:
@@ -65,7 +66,7 @@ jobs:
           repository: galette/galette
           path: galette-core
           fetch-depth: 1
-          ref: develop
+          ref: master
 
       - name: Checkout plugin
         uses: actions/checkout@v7
@@ -177,6 +178,7 @@ jobs:
       - name: Build Galette
         uses: galette/.github/actions/build-galette@main
         with:
+          galette-ref: master
           php-version: ${{ matrix.php-version }}
 
       - name: Checkout plugin
@@ -263,6 +265,7 @@ jobs:
       - name: Build Galette
         uses: galette/.github/actions/build-galette@main
         with:
+          galette-ref: master
           php-version: '8.4'
 
       - name: Checkout plugin
