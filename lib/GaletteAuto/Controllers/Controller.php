@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace GaletteAuto\Controllers;
 
 use Galette\Controllers\Attributes\Route;
-use Galette\Core\PictureSize;
 use Galette\Middleware\PublicPages;
 use Analog\Analog;
 use Galette\Repository\Members;
@@ -24,7 +23,6 @@ use GaletteAuto\Color;
 use GaletteAuto\Finition;
 use GaletteAuto\History;
 use GaletteAuto\Model;
-use GaletteAuto\Picture;
 use GaletteAuto\State;
 use GaletteAuto\Transmission;
 use GaletteAuto\VehicleAccess;
@@ -32,7 +30,6 @@ use Laminas\Db\ResultSet\ResultSet;
 use Slim\Psr7\Request;
 use Slim\Psr7\Response;
 use Galette\Controllers\AbstractPluginController;
-use Galette\Entity\Adherent;
 use GaletteAuto\Filters\ModelsList;
 use GaletteAuto\Filters\AutosList;
 use GaletteAuto\Repository\Models;
@@ -140,23 +137,6 @@ class Controller extends AbstractPluginController
     }
 
     /**
-     * Can current user see a vehicle?
-     *
-     * @param int $id Vehicle ID
-     */
-    protected function canViewVehicle(int $id): bool
-    {
-        $select = $this->zdb->select(AUTO_PREFIX . Auto::TABLE);
-        $select->columns([Adherent::PK])->where([Auto::PK => $id]);
-        $row = $this->zdb->execute($select)->current();
-        if ($row === null) {
-            return false;
-        }
-        return $this->getAccess()->canViewVehicles()
-            || $this->getAccess()->canManageMember((int)$row[Adherent::PK]);
-    }
-
-    /**
      * Get the vehicles list to go back to after an action on a vehicle
      *
      * @param int $id_adh Vehicle owner ID
@@ -167,50 +147,6 @@ class Controller extends AbstractPluginController
             return $this->routeparser->urlFor('myVehiclesList');
         }
         return $this->routeparser->urlFor('vehiclesList');
-    }
-
-    /**
-     * Vehicle photo
-     *
-     * @param ?int    $id   Vehicle id
-     * @param ?string $size Requested size; the displayed one when missing
-     */
-    #[Route(
-        name: 'vehiclePhoto',
-        pattern: '/vehicle/photo[/{id:\d+}[/{size:thumb|thumb2x|full}]]',
-        requiresAuth: false
-    )]
-    public function vehiclePhoto(Request $request, Response $response, ?int $id = null, ?string $size = null): Response
-    {
-        if ($id !== null && !$this->canViewVehicle($id)) {
-            //not allowed: serve default picture
-            $id = null;
-        }
-        $picture = new Picture($id);
-
-        $size = PictureSize::tryFrom((string)$size) ?? PictureSize::Thumb;
-        if ($id === null || !$this->canManageVehicles([$id])) {
-            //the stored photo is for those who manage the vehicle, the public page shows smaller ones
-            if ($size === PictureSize::Full) {
-                $size = PictureSize::Thumb2x;
-            }
-            //not even when its smaller version cannot be made
-            if (!$picture->fitsIn($size) && $picture->getPath($size) === $picture->getPath()) {
-                $picture = new Picture();
-            }
-        }
-
-        $response = $response->withHeader('Content-Type', $picture->getMime())
-            ->withHeader('Content-Transfer-Encoding', 'binary')
-            ->withHeader('Expires', '0')
-            ->withHeader('Cache-Control', 'must-revalidate')
-            ->withHeader('Pragma', 'public');
-
-        $stream = fopen('php://memory', 'r+');
-        fwrite($stream, file_get_contents($picture->getPath($size)));
-        rewind($stream);
-
-        return $response->withBody(new \Slim\Psr7\Stream($stream));
     }
 
     /**

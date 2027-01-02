@@ -720,6 +720,43 @@ class Controller extends GaletteRoutingTestCase
     }
 
     /**
+     * A photo the browser already has is not sent again, as long as it may be seen
+     */
+    public function testKnownVehiclePhotoIsNotSentAgain(): void
+    {
+        $car_id = $this->createVehicle($this->getMemberTwo()->id);
+        $this->storePicture($car_id);
+        $request = $this->createRequest('vehiclePhoto', ['id' => (string)$car_id]);
+
+        try {
+            $this->logMember($this->dataAdherentTwo());
+            $response = $this->app->handle($request);
+            $this->assertSame(200, $response->getStatusCode());
+            $etag = $response->getHeaderLine('ETag');
+            $this->assertNotSame('', $etag);
+
+            $request = $request->withHeader('If-None-Match', $etag);
+            $response = $this->app->handle($request);
+            $this->assertSame(304, $response->getStatusCode());
+            $this->assertSame('', (string)$response->getBody());
+
+            //rights are checked again: visitors get the default picture
+            $this->login->logout();
+            $response = $this->app->handle($request);
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertSame(
+                \Safe\file_get_contents((new \GaletteAuto\Picture())->getPath()),
+                (string)$response->getBody()
+            );
+        } finally {
+            $dir = GALETTE_PHOTOS_PATH . '/auto_photos/';
+            foreach ([$dir . $car_id . '.png', ...\Safe\glob($dir . 'thumbs/' . $car_id . '_*')] as $file) {
+                \Safe\unlink($file);
+            }
+        }
+    }
+
+    /**
      * A photo that is not stored larger than it is displayed is not enlarged
      */
     public function testSmallVehiclePhotoIsNotEnlarged(): void

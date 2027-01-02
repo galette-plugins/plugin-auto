@@ -19,30 +19,6 @@ parameters:
 			path: lib/GaletteAuto/Controllers/Controller.php
 
 		-
-			message: '#^Function file_get_contents is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\file_get_contents;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: lib/GaletteAuto/Controllers/Controller.php
-
-		-
-			message: '#^Function fopen is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\fopen;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: lib/GaletteAuto/Controllers/Controller.php
-
-		-
-			message: '#^Function fwrite is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\fwrite;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: lib/GaletteAuto/Controllers/Controller.php
-
-		-
-			message: '#^Function rewind is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\rewind;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
-			identifier: theCodingMachineSafe.function
-			count: 1
-			path: lib/GaletteAuto/Controllers/Controller.php
-
-		-
 			message: '#^Parameter \#2 \$data of method Galette\\Controllers\\AbstractController\:\:withJson\(\) expects array\<string, mixed\>, list\<array\<string, mixed\>\> given\.$#'
 			identifier: argument.type
 			count: 1
